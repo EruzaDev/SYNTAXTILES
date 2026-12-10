@@ -19,21 +19,38 @@ func check_components(exercise: Dictionary, assignments: Array) -> Dictionary:
 			candidates.append(alternative.assignments)
 	var actual := _canonical(assignments)
 	var correct := false
-	var matched: Array = []
+	var reference: Array = expected
+	var best_matches := -1
 	for candidate in candidates:
+		var remaining_candidate := _canonical(candidate)
+		var matches := 0
+		for key in actual:
+			var index := remaining_candidate.find(key)
+			if index >= 0:
+				matches += 1
+				remaining_candidate.remove_at(index)
+		if matches > best_matches:
+			best_matches = matches
+			reference = candidate
 		if actual == _canonical(candidate):
 			correct = true
-			matched = candidate
+			reference = candidate
 			break
+	var unmatched := _canonical(reference)
+	var submission_results: Array = []
+	for assignment in assignments:
+		var key: String = _canonical([assignment])[0]
+		var index := unmatched.find(key)
+		submission_results.append(index >= 0)
+		if index >= 0: unmatched.remove_at(index)
 	var remaining := _canonical(assignments)
 	var item_results: Array = []
-	var reference: Array = matched if correct else expected
 	for item in reference:
 		var key: String = _canonical([item])[0]
 		var index := remaining.find(key)
 		item_results.append({"id": item.get("id", ""), "correct": index >= 0})
 		if index >= 0: remaining.remove_at(index)
-	return {"correct": correct, "correction": expected.duplicate(true), "item_results": item_results, "extra_count": remaining.size()}
+	return {"correct": correct, "correction": reference.duplicate(true), "item_results": item_results, "submission_results": submission_results, "extra_count": remaining.size()}
 
 
 func check_justification(question: Dictionary, choice_id: String) -> Dictionary:
@@ -49,7 +66,23 @@ func _canonical(assignments: Array) -> Array:
 		if not item is Dictionary:
 			result.append("INVALID")
 		else:
-			result.append(JSON.stringify([item.get("scope_id"), item.get("role"), item.get("ranges")]))
+			var ranges: Variant = item.get("ranges")
+			var normalized: Array = []
+			if not ranges is Array:
+				result.append("INVALID")
+				continue
+			var valid := true
+			for segment in ranges:
+				if not segment is Array or segment.size() != 2:
+					valid = false
+					break
+				var start: Variant = segment[0]
+				var end: Variant = segment[1]
+				if not (start is int or start is float) or not (end is int or end is float) or not is_finite(float(start)) or not is_finite(float(end)) or float(start) != floor(float(start)) or float(end) != floor(float(end)):
+					valid = false
+					break
+				normalized.append([int(start), int(end)])
+			result.append(JSON.stringify([item.get("scope_id"), item.get("role"), normalized]) if valid else "INVALID")
 	result.sort()
 	return result
 

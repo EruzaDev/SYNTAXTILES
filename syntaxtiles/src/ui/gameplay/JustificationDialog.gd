@@ -42,10 +42,12 @@ func present(question: Dictionary, initially_correct: bool) -> void:
 	var group := ButtonGroup.new()
 	for entry in question.get("choices", []):
 		var tile = CHOICE.instantiate()
-		tile.custom_minimum_size = Vector2(0, 86)
+		var chars_per_line := maxi(12, int((get_viewport().get_visible_rect().size.x - 150.0) / 8.0))
+		var estimated_lines := ceili(float(str(entry.text).length()) / chars_per_line)
+		tile.custom_minimum_size = Vector2(0, maxi(86, estimated_lines * 20 + 22))
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.choice_text = entry.text
-		tile.get_node("Label").add_theme_font_size_override("font_size", 15)
+		tile.get_node("Label").add_theme_font_size_override("font_size", 14)
 		tile.button_group = group
 		tile.toggled.connect(_on_selected.bind(entry.id))
 		_choices.add_child(tile)

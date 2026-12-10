@@ -23,6 +23,6 @@ Tiles must read as dimensional ceramic pieces and slots as recessed surfaces. A 
 
 An active round uses an immutable snapshot of the selected published exercise and its scoring configuration. Corrections are display data, never replacements for original submissions. The provisional score rules are documented in `REQUIREMENTS.md`; they are not research-approved measurement rules.
 
-## Stage 1 development preview
+## Stage 1–2 development preview
 
-`res://tools/preview/Stage1Preview.tscn` runs the synthetic Stage 1 fixture. A valid drop checks the original clause answer, gives feedback, shows corrections, and requires an authored reasoning choice; correct justification locks the stage and displays a Stage 2 entry placeholder. The fixture and its reasoning are development drafts, not adviser-approved learning content. The normal Start Game route still reports that no lesson is published. Active-lesson selection and the full student flow remain to be implemented.
+`res://tools/preview/Stage1Preview.tscn` runs the synthetic fixture through Stages 1 and 2. A valid clause drop checks the original answer, gives feedback, shows corrections, and requires reasoning. Stage 2 allows scoped token selection and physical label placement, without grading until Submit; its mandatory justification locks the stage and displays a Stage 3 entry placeholder. The fixture and its reasoning are development drafts, not adviser-approved learning content. The normal Start Game route still reports that no lesson is published. Active-lesson selection and the full student flow remain to be implemented.

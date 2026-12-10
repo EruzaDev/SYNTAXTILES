@@ -37,7 +37,7 @@ func submit_answer(answer: Variant) -> Dictionary:
 	elif _stage == 3 and answer is String: checked = _validator.check_structure(_exercise, answer)
 	else: return _error("invalid answer type")
 	var original: Variant = answer.duplicate(true) if answer is Array else answer
-	_attempt.stages.append({"stage": _stage, "original": original, "correct": checked.correct, "correction": checked.correction, "item_results": checked.get("item_results", []), "extra_count": checked.get("extra_count", 0), "justification_attempts": []})
+	_attempt.stages.append({"stage": _stage, "original": original, "correct": checked.correct, "correction": checked.correction, "item_results": checked.get("item_results", []), "submission_results": checked.get("submission_results", []), "extra_count": checked.get("extra_count", 0), "justification_attempts": []})
 	_state = "justification"
 	return _result({"feedback": checked.duplicate(true)})
 

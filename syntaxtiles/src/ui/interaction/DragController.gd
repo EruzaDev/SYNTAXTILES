@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Emits placement intent only. The owning screen decides legality and scoring.
 signal drop_requested(tile: Control, socket: Control)
 signal drag_cancelled(tile: Control)
+signal tile_selected(tile: Control)
 
 @export var finger_offset := Vector2(0, -68)
 @export var drag_threshold := 10.0
@@ -82,7 +83,7 @@ func _begin(position: Vector2) -> void:
 		_return_tween.kill()
 		_preview.remove_meta("returning")
 		_preview.visible = false
-	if _selected:
+	if is_instance_valid(_selected):
 		var target := _find_socket(position)
 		if target:
 			var selected := _selected
@@ -91,6 +92,8 @@ func _begin(position: Vector2) -> void:
 			drop_requested.emit(selected, target)
 			return
 		_selected.set_visual_state("resting")
+		_selected = null
+	else:
 		_selected = null
 	_tile = _find_tile(position)
 	_pressed_at = position
@@ -131,6 +134,7 @@ func _end(position: Vector2) -> void:
 	else:
 		_selected = _tile
 		_selected.set_visual_state("lifted")
+		tile_selected.emit(_selected)
 	_clear_drag()
 
 

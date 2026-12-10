@@ -2,6 +2,7 @@ extends Control
 
 signal exit_requested
 signal stage_two_entered
+signal stage_three_entered
 
 const SESSION = preload("res://src/application/RoundSession.gd")
 const TILE = preload("res://src/ui/components/PhysicalTile.tscn")
@@ -12,6 +13,7 @@ const ICON = preload("res://src/ui/components/IconButton.tscn")
 const PROGRESS_TRAY = preload("res://src/ui/components/StageProgressTray.tscn")
 const DRAG = preload("res://src/ui/interaction/DragController.tscn")
 const DIALOG = preload("res://src/ui/gameplay/JustificationDialog.tscn")
+const COMPONENT_STAGE = preload("res://src/ui/gameplay/ComponentStage.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const ART := {"independent": "res://assets/clauses/glossy_independent_clause_tile.png", "dependent": "res://assets/clauses/glossy_purple_dependent_clause_tile.png", "both": "res://assets/clauses/ic_dc_both_tile.png"}
 
@@ -39,6 +41,12 @@ var _progress_labels: Array[Label] = []
 var _level_label: Label
 var _stage_points := 20
 var _justification_points := 10
+var _stage_index := 1
+var _stage2_locked := false
+var _stack: VBoxContainer
+var _board: Control
+var _clause_bank: Control
+var _component_stage: VBoxContainer
 
 
 func _ready() -> void:
@@ -85,12 +93,16 @@ func _timeout() -> void:
 	session.interrupt("timed_out")
 	_drag.set_interaction_enabled(false)
 	_dialog.visible = false
+	if is_instance_valid(_component_stage): _component_stage.set_locked(true)
 	_notice.text = "Time is up. This attempt is incomplete."
 
 
 func _on_drop(tile: Control, target: Control) -> void:
 	if _timer_running and Time.get_ticks_msec() >= _deadline:
 		_timeout()
+		return
+	if _stage_index == 2:
+		if _active and not _stage2_locked and is_instance_valid(_component_stage): _component_stage.handle_drop(tile, target)
 		return
 	if not _active or _locked or target != _socket or not _socket.accepts_tiles: return
 	var result: Dictionary = session.submit_answer(tile.tile_id)
@@ -119,12 +131,13 @@ func _on_justification(choice_id: String) -> void:
 	if _timer_running and Time.get_ticks_msec() >= _deadline:
 		_timeout()
 		return
-	if not _dialog.visible or _locked: return
+	if not _dialog.visible or (_stage_index == 1 and _locked) or (_stage_index == 2 and _stage2_locked): return
+	var current_stage := _stage_index
 	var result: Dictionary = session.submit_justification(choice_id)
 	if not result.ok: return
 	_dialog.show_feedback(result.feedback.correct, result.feedback.hint)
 	if not result.feedback.correct: return
-	var attempts: Array = session.snapshot().attempt.stages[0].justification_attempts
+	var attempts: Array = session.snapshot().attempt.stages[current_stage - 1].justification_attempts
 	if attempts.size() == 1:
 		_score += _justification_points
 		_update_score()
@@ -132,14 +145,75 @@ func _on_justification(choice_id: String) -> void:
 	if feedback_delay > 0: await get_tree().create_timer(feedback_delay).timeout
 	if expected_epoch != _epoch: return
 	_dialog.visible = false
+	if current_stage == 2:
+		_enter_stage_three()
+		return
 	_locked = true
-	_timer_running = false
 	_show_slot(str(session.snapshot().attempt.stages[0].correction), "locked")
+	_enter_stage_two()
+
+
+func _enter_stage_two() -> void:
+	_stage_index = 2
 	_stage_label.text = "STAGE 2 • IDENTIFY COMPONENTS"
+	_level_label.text = _level_label.text.replace("ROUND 1 / 3", "ROUND 2 / 3")
 	_progress_labels[0].text = "1. CLAUSES\nLOCKED"
 	_progress_labels[1].text = "2. PARTS\nACTIVE"
-	_notice.text = "Stage 1 complete and locked. Stage 2 is the next development milestone."
+	_board.visible = false
+	_socket.visible = false
+	_clause_bank.visible = false
+	_notice.text = "Select words, then drag a tile. Add part links spans."
+	_component_stage = COMPONENT_STAGE.new()
+	_stack.add_child(_component_stage)
+	_component_stage.setup(_exercise)
+	_component_stage.submit_requested.connect(_submit_components)
+	_active = true
+	_drag.set_interaction_enabled(true)
 	stage_two_entered.emit()
+
+
+func _submit_components(assignments: Array) -> void:
+	if _timer_running and Time.get_ticks_msec() >= _deadline:
+		_timeout()
+		return
+	if _stage_index != 2 or not _active or _stage2_locked: return
+	var result: Dictionary = session.submit_answer(assignments)
+	if not result.ok: return
+	_active = false
+	_epoch += 1
+	var expected_epoch := _epoch
+	_drag.set_interaction_enabled(false)
+	_component_stage.set_locked(true)
+	_component_stage.show_feedback(assignments, result.feedback.submission_results)
+	_notice.text = "Correct!" if result.feedback.correct else "Review the corrected labels."
+	if result.feedback.correct:
+		_score += _stage_points
+		_update_score()
+	if feedback_delay > 0: await get_tree().create_timer(feedback_delay).timeout
+	if expected_epoch != _epoch: return
+	_component_stage.show_correction(result.feedback.correction)
+	var question: Dictionary = {}
+	for entry in _exercise.justifications:
+		if int(entry.stage) == 2: question = entry
+	_dialog.present(question, result.feedback.correct)
+
+
+func _enter_stage_three() -> void:
+	_stage2_locked = true
+	_stage_index = 3
+	_timer_running = false
+	_active = false
+	_component_stage.allow_scope_review()
+	_stage_label.text = "STAGE 3 • SENTENCE STRUCTURE"
+	_level_label.text = _level_label.text.replace("ROUND 2 / 3", "ROUND 3 / 3")
+	_progress_labels[1].text = "2. PARTS\nLOCKED"
+	_progress_labels[2].text = "3. STRUCTURE\nACTIVE"
+	_notice.text = "Stage 2 complete and locked. Stage 3 is the next milestone."
+	stage_three_entered.emit()
+
+
+func _on_tile_selected(tile: Control) -> void:
+	if _stage_index == 2 and is_instance_valid(_component_stage): _component_stage.select_placement(tile)
 
 
 func _show_slot(id: String, state: String) -> void:
@@ -176,6 +250,7 @@ func _build() -> void:
 	for key in ["margin_top", "margin_bottom"]: margin.add_theme_constant_override(key, 12)
 	add_child(margin)
 	var stack := VBoxContainer.new()
+	_stack = stack
 	stack.add_theme_constant_override("separation", 8)
 	margin.add_child(stack)
 	_preview_badge = Label.new()
@@ -237,6 +312,7 @@ func _build() -> void:
 		tray.get_child(i).add_child(badge)
 		_progress_labels.append(badge)
 	var board = BOARD.instantiate()
+	_board = board
 	board.custom_minimum_size.y = 150
 	stack.add_child(board)
 	_sentence = board.get_node("Margin/Scroll/Sentence")
@@ -259,6 +335,7 @@ func _build() -> void:
 	_notice.add_theme_constant_override("shadow_offset_y", 2)
 	stack.add_child(_notice)
 	var bank := HBoxContainer.new()
+	_clause_bank = bank
 	bank.alignment = BoxContainer.ALIGNMENT_CENTER
 	bank.add_theme_constant_override("separation", 8)
 	stack.add_child(bank)
@@ -273,6 +350,7 @@ func _build() -> void:
 	add_child(_drag)
 	_drag.set_interaction_enabled(false)
 	_drag.drop_requested.connect(_on_drop)
+	_drag.tile_selected.connect(_on_tile_selected)
 	_dialog = DIALOG.instantiate()
 	add_child(_dialog)
 	_dialog.choice_submitted.connect(_on_justification)
