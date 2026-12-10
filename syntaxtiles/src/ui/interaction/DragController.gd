@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Emits placement intent only. The owning screen decides legality and scoring.
 signal drop_requested(tile: Control, socket: Control)
 signal drag_cancelled(tile: Control)
+signal tile_selected(tile: Control)
 
 @export var finger_offset := Vector2(0, -68)
 @export var drag_threshold := 10.0
@@ -17,6 +18,16 @@ var _pressed_at := Vector2.ZERO
 var _dragging := false
 var _selected: Control
 var _return_tween: Tween
+
+
+func set_interaction_enabled(enabled: bool) -> void:
+	if not enabled:
+		_cancel()
+		_touches.clear()
+		_touch_id = -1
+		_touch_interrupted = false
+		_mouse_active = false
+	set_process_input(enabled)
 
 
 func _ready() -> void:
@@ -72,14 +83,17 @@ func _begin(position: Vector2) -> void:
 		_return_tween.kill()
 		_preview.remove_meta("returning")
 		_preview.visible = false
-	if _selected:
+	if is_instance_valid(_selected):
 		var target := _find_socket(position)
 		if target:
-			drop_requested.emit(_selected, target)
-			_selected.set_visual_state("snapped")
+			var selected := _selected
 			_selected = null
+			selected.set_visual_state("snapped")
+			drop_requested.emit(selected, target)
 			return
 		_selected.set_visual_state("resting")
+		_selected = null
+	else:
 		_selected = null
 	_tile = _find_tile(position)
 	_pressed_at = position
@@ -95,6 +109,7 @@ func _move(position: Vector2, touch: bool) -> void:
 		_preview.size = _tile.size * 1.08
 		_preview.visible = true
 		_tile.set_visual_state("dragging")
+		_tile.visible = false
 	if _dragging:
 		var preview_position := position + (finger_offset if touch else Vector2.ZERO)
 		_preview.position = preview_position - _preview.size / 2
@@ -106,8 +121,12 @@ func _end(position: Vector2) -> void:
 	if not is_instance_valid(_tile): return
 	if _dragging:
 		if is_instance_valid(_socket):
-			drop_requested.emit(_tile, _socket)
-			_tile.set_visual_state("snapped")
+			var dropped := _tile
+			var target := _socket
+			dropped.set_visual_state("snapped")
+			_clear_drag()
+			drop_requested.emit(dropped, target)
+			return
 		else:
 			drag_cancelled.emit(_tile)
 			_tile.set_visual_state("resting")
@@ -115,6 +134,7 @@ func _end(position: Vector2) -> void:
 	else:
 		_selected = _tile
 		_selected.set_visual_state("lifted")
+		tile_selected.emit(_selected)
 	_clear_drag()
 
 
@@ -129,6 +149,7 @@ func _cancel() -> void:
 
 func _clear_drag() -> void:
 	_set_socket(null)
+	if is_instance_valid(_tile): _tile.visible = true
 	_tile = null
 	_dragging = false
 	if not _preview.has_meta("returning"): _preview.visible = false

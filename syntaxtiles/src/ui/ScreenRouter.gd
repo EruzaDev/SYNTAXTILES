@@ -5,6 +5,7 @@ extends Control
 ## gameplay state, persistence, or teacher editing logic.
 
 signal route_requested(route: int)
+signal development_preview_requested
 
 const NavigationStateScript := preload("res://src/core/navigation/NavigationState.gd")
 
@@ -22,6 +23,13 @@ func _ready() -> void:
 	how_to_play_button.pressed.connect(_request_route.bind(NavigationStateScript.Route.HOW_TO_PLAY))
 	teacher_mode_button.pressed.connect(_request_route.bind(NavigationStateScript.Route.TEACHER_MODE))
 	level_map_button.pressed.connect(_request_route.bind(NavigationStateScript.Route.LEVEL_MAP))
+	if OS.is_debug_build():
+		var preview := Button.new()
+		preview.name = "DevelopmentPreview"
+		preview.text = "Development Preview (Stages 1–2)"
+		preview.custom_minimum_size.y = 48
+		preview.pressed.connect(func() -> void: development_preview_requested.emit())
+		start_game_button.get_parent().add_child(preview)
 
 
 func present(route: int) -> void:

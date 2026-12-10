@@ -23,6 +23,8 @@ Set `GODOT_BIN` or pass `-GodotPath` to the smoke script on another machine.
 
 To regenerate the Phase 02 derivatives (requires Pillow): `python syntaxtiles/tools/process_assets.py`. Source art is retained in `Assets/` and mirrored to `assets_raw/`. Inspect `docs/asset_audit/processed_manifest.json` and its warnings. For a development-only gallery, run Godot with `--path syntaxtiles res://tools/gallery/ComponentGallery.tscn`; it is not linked from the student shell.
 
+In a debug build, run the project and choose **Development Preview (Stages 1–2)** from the menu, or launch `Godot --path syntaxtiles res://tools/preview/Stage1Preview.tscn`. The preview uses a clearly labeled, unapproved synthetic fixture and does not publish or save student results; it is disabled in release builds. The normal Start Game route remains blocked until an approved lesson and active-lesson selection exist. In Stage 2, select a word, or tap the first and last words of a phrase, and drag a role tile above a selected word. For discontinuous groups, select one segment, choose **Add part**, then select another segment before dropping the tile. Tap a placed label before choosing Remove; drag it onto a new selection to reposition it.
+
 ## Verified environment - 2026-12-11
 
 | Tool | Result |

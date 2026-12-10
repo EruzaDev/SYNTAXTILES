@@ -1,5 +1,23 @@
 # Development Status
 
+## Phase 04 - Stage 2 development vertical slice
+
+Implemented on `feat/phase-04-components` in a separate worktree. The existing GameplayBoard now transitions from Stage 1 into a scope-aware Stage 2 using the same round snapshot, HUD, background, timer, drag controller and justification dialog. Students can select stable token IDs and contiguous spans, link discontinuous segments with Add part, place repeated role tiles above words, change scopes, reposition or replace labels, remove, undo and reset. Same-scope partial overlaps are rejected; cross-scope overlaps are retained. The full submission is validated only on Submit; original assignments and per-item results are recorded before feedback and corrections. Successful mandatory justification locks Stage 2 and enters a Stage 3 placeholder.
+
+Fixed an existing validator mismatch between JSON numeric token offsets and integer UI offsets. Approved alternatives are accepted; partial feedback uses the best matching approved answer set. An explicitly labeled debug-only menu entry now opens the Stage 1–2 development preview when running the project; normal Start Game remains guarded by the absence of approved content. The synthetic fixture and sample justifications remain unapproved, and preview attempts are not saved.
+
+Verification: `scripts/run-tests.ps1` passed smoke and Phase 01 (38), Phase 02 (44), Phase 03 (20), and Phase 04 (54) checks. Four Python tests passed with `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Windows renderer captures at 320×568 and 390×844 were inspected for the Stage 2 board and reasoning dialog; long sentences use an internal scroll region. Automated long-content tests cover scroll and token selection. Mouse/touch events in tests are synthetic; real desktop interaction and Android device testing remain outstanding. The original and Phase 03 worktree changes to `project.godot` were preserved untouched.
+
+Known limitations: normal student launch still needs approved lesson selection; Stage 3 is a placeholder; preview scores and timeout policy remain provisional; tiny-screen usability and wrapped multi-segment label readability need physical-device review; simultaneous distinct role labels on exactly the same span within one scope are not supported. Fixture reasoning and client corpus require adviser review before publication.
+
+## Phase 03 - Stage 1 development vertical slice
+
+Implemented in the separate `feat/phase-03-stage-one` worktree: an illustrated gameplay board, HUD/countdown/score, stage tray, sentence board, clause slot, physical three-tile bank, and a mandatory textured reasoning dialog. A valid drop submits once to the existing `RoundSession`; original answer and retries remain in its attempt snapshot. Correct/incorrect feedback precedes correction and mandatory justification. Correct justification locks Stage 1 and shows a Stage 2 placeholder. Drag is disabled during modal feedback; duplicate/stale events and timeout are guarded.
+
+The standalone preview uses a labeled synthetic development fixture and never publishes it. The fixture's new sample reasoning is unapproved. Normal student Start Game stays blocked until an approved lesson and active-lesson selection exist. No student attempt is persisted by the preview. Score values are provisional defaults with lesson overrides; no final score/reward implementation is claimed. The timer currently stops at the Stage 2 placeholder, and background/pause policy requires approval.
+
+Verification: `scripts/run-tests.ps1` passed smoke, Phase 01 (38), Phase 02 (44), and Phase 03 (20) headless checks; the Phase 03 test simulates desktop mouse events including invalid and correct/incorrect drops, retries, locks, duplication and timeout. Four Python tests passed via `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Windows renderer captures at 320×568 and 390×844 were visually inspected; the short-screen reasoning list scrolls. A real desktop-mouse interaction test and Android test remain unperformed. No adb/Android SDK was found. Development approval, visual polish against Stitch, Android touch/gesture performance, and small-screen accessibility still require human review.
+
 ## Phase 02 - Asset processing and UI components
 
 Status: in progress; component foundations and asset processing are implemented, but production polish and physical-device acceptance remain open.
