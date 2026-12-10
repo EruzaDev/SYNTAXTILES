@@ -1,0 +1,4 @@
+# Keep repository text deterministic across Windows and CI; retain binary art as binary.
+* text=auto eol=lf
+*.png binary
+*.docx binary

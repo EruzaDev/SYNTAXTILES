@@ -1,0 +1,14 @@
+# Development Roadmap
+
+| Milestone | Scope | Exit evidence |
+| --- | --- | --- |
+| 00 - Foundation | Repository audit, docs, portrait shell, navigation boundary, smoke test | Complete; see `DEVELOPMENT_STATUS.md` |
+| 01 - Content core | Versioned lesson schema, reviewed development fixture, domain validation, safe local repository | Headless schema/validation tests |
+| 02 - Student round: clauses | Immutable round snapshot, Stage 1 tile input/feedback, justification flow | Unit tests plus manual touch check |
+| 03 - Components and structure | Stage 2 spans/undo/reset, Stage 3, final review, one-time finalization | Round-state and validator tests |
+| 04 - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |
+| 05 - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |
+| 06 - Visual and accessibility polish | Approved art ingestion, reusable 2.5D components, audio, reduced motion, responsive screens | Stitch comparison and device review |
+| 07 - Android release | Shared toolchain, signing process, Android export, device matrix, handover | Reproducible signed release candidate |
+
+Do not advance a milestone merely because UI appears usable. Required behavior, tests, documentation, and approval dependencies must all be resolved or recorded.

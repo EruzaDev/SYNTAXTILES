@@ -1,0 +1,5 @@
+# Local operating-system and tool artifacts outside the Godot subproject.
+.DS_Store
+Thumbs.db
+*.tmp
+.env

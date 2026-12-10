@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justification Challenge — Selected Choice — SYNTAXTILES</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tile-ivory': '#FFFBF0',
+        'tile-bevel': '#D6CCB4',
+        'tile-ink': '#1E293B',
+        'wood-frame': '#6E4423',
+        'wood-bevel': '#4A2B13',
+        'wood-highlight': '#9A663B',
+        'parchment': '#FAF3E0',
+        'parchment-ink': '#231910',
+        'tray-recess': '#1F2D3D',
+        'tray-slot': '#141F2B',
+        'tray-rim': '#7B8FA6',
+        'gold-accent': '#F59E0B',
+        'gold-bevel': '#B45309',
+        'success-tile': '#15803D',
+        'success-bevel': '#166534',
+        'error-tile': '#DC2626',
+        'error-bevel': '#B91C1C',
+        'tile-subject': '#2563EB',
+        'tile-subject-bevel': '#1E40AF',
+        'tile-verb': '#EAB308',
+        'tile-verb-bevel': '#A16207',
+        'tile-object': '#9333EA',
+        'tile-object-bevel': '#6B21A8',
+        'tile-complement': '#DB2777',
+        'tile-complement-bevel': '#9D174D',
+        'tile-adverbial': '#0F766E',
+        'tile-adverbial-bevel': '#115E59',
+        'light-primary': '#006030',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B7A43',
+        'light-on-primary-container': '#ABFFBF',
+        'light-secondary': '#45664C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7ECCB',
+        'light-on-secondary-container': '#4B6C52',
+        'light-tertiary': '#8C3443',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AB4C5A',
+        'light-on-tertiary-container': '#FFE7E8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF3',
+        'light-on-background': '#181D18',
+        'light-surface': '#F6FBF3',
+        'light-surface-dim': '#D7DBD4',
+        'light-surface-bright': '#F6FBF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5ED',
+        'light-surface-container': '#EBEFE7',
+        'light-surface-container-high': '#E5EAE2',
+        'light-surface-container-highest': '#DFE4DC',
+        'light-on-surface': '#181D18',
+        'light-surface-variant': '#DAE6D9',
+        'light-on-surface-variant': '#3F4940',
+        'light-outline': '#6F7A6F',
+        'light-outline-variant': '#BECABD',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EEF2EA',
+        'light-inverse-primary': '#80D998',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#80D998',
+        'dark-on-primary': '#00391A',
+        'dark-primary-container': '#1B7A43',
+        'dark-on-primary-container': '#ABFFBF',
+        'dark-secondary': '#ABCFB0',
+        'dark-on-secondary': '#173721',
+        'dark-secondary-container': '#2E4E36',
+        'dark-on-secondary-container': '#9ABE9F',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#5F1223',
+        'dark-tertiary-container': '#AB4C5A',
+        'dark-on-tertiary-container': '#FFE7E8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101510',
+        'dark-on-background': '#DFE4DC',
+        'dark-surface': '#101510',
+        'dark-surface-dim': '#101510',
+        'dark-surface-bright': '#353A35',
+        'dark-surface-container-lowest': '#0B0F0B',
+        'dark-surface-container-low': '#181D18',
+        'dark-surface-container': '#1C211C',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313631',
+        'dark-on-surface': '#DFE4DC',
+        'dark-surface-variant': '#3F4940',
+        'dark-on-surface-variant': '#BECABD',
+        'dark-outline': '#899488',
+        'dark-outline-variant': '#3F4940',
+        'dark-inverse-surface': '#DFE4DC',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#016D38',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Boogaloo"', 'sans-serif'],
+        'mono': ['"Sometype Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'tile-lift': '120ms',
+        'tile-snap': '180ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'tile-lift': '0ms',
+        'tile-snap': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-lift': 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+        'tile-snap': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-[390px] mx-auto overflow-hidden flex flex-col justify-center p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1masW6LbVz98Dq9NXR_izs-SWTbVqSrEsYnCKIKjYGLqdY9405ZgZuwYIaCygUNkc3PMzJ-Cu5Nci4_vZkK2mUVa2zbFOy35bGTHw8a6MmT4p4LwAg" alt="Emerald Meadows gameplay backdrop" class="absolute inset-0 w-full h-full object-cover z-0">
+    <div aria-hidden="true" class="absolute inset-x-page-margin top-page-margin z-0 flex items-center justify-between gap-gutter-sm opacity-45 pointer-events-none">
+      <div class="w-10 h-10 rounded-full bg-wood-frame border-b-4 border-b-wood-bevel"></div>
+      <div class="flex-1 h-10 rounded-lg bg-wood-frame border-b-4 border-b-wood-bevel"></div>
+      <div class="w-20 h-10 rounded-full bg-wood-frame border-b-4 border-b-wood-bevel"></div>
+    </div>
+    <div class="absolute inset-0 bg-tray-slot/70 z-0"></div>
+
+    <!-- Dimensional Justification Challenge Panel -->
+    <section aria-label="Justification Challenge" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="relative z-10 mt-gutter-lg">
+      <!-- Overlapping Blue & Gold Game-Style Title Banner -->
+      <div class="relative z-20 -mb-gutter-md flex justify-center">
+        <div class="px-gutter-xl py-gutter-sm rounded-xl bg-tile-subject border-2 border-gold-accent border-b-[5px] border-b-tile-subject-bevel shadow-2xl flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-accent"></span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-wide">JUSTIFY YOUR ANSWER</h1>
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-accent"></span>
+        </div>
+      </div>
+
+      <!-- Polished Wooden Outer Frame -->
+      <div class="rounded-xl bg-wood-frame p-gutter-sm border-t-2 border-wood-highlight border-b-[6px] border-b-wood-bevel shadow-2xl">
+        <div class="rounded-lg bg-parchment px-gutter-md pt-gutter-xl pb-gutter-md border-2 border-tile-bevel shadow-inner flex flex-col gap-gutter-sm">
+          <!-- Stage Indicator & 3-Stage Progress Dots -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-wood-frame text-parchment font-body text-label-sm border-b-2 border-b-wood-bevel">
+              Stage 1 — Clauses
+            </span>
+            <div class="flex items-center gap-gutter-xs" aria-label="Stage 1 of 3">
+              <span class="w-3 h-3 rounded-full bg-gold-accent border border-gold-bevel"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-tile-bevel"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-tile-bevel"></span>
+            </div>
+          </div>
+
+          <!-- Answer Summary -->
+          <div class="rounded-DEFAULT bg-tile-ivory p-gutter-sm border-2 border-success-tile/40 border-b-4 border-b-tile-bevel shadow flex items-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-sm bg-tray-slot/10 p-gutter-xs flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmHr6MbquTYgODp_o587figRUziXvpPr4A9yKJ_-A4bKm8gt-v25PQk2JCYBE4BHkLgWsxMQVQMyzdt_RgOpP-Bh3pS93-6SKTU8MrXUHIXS9QpcWaDWg" alt="IC + DC Both tile" class="w-full h-full object-contain drop-shadow">
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-gutter-xs text-success-tile">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Correct!</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-parchment-ink">Correct! Now explain why.</p>
+            </div>
+          </div>
+
+          <!-- Question Area + Inset Sentence Panel -->
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="title-md" class="font-body text-title-md text-parchment-ink text-pretty">
+              Why does this sentence contain both clause types?
+            </p>
+            <div class="rounded-DEFAULT bg-tile-ivory px-gutter-md py-gutter-sm border border-tile-bevel shadow-inner">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-parchment-ink text-center text-pretty">
+                “Mia reads books because she enjoys stories.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Ceramic Reasoning Tiles (Choice A Selected — Golden Highlight, No Green Pre-Submit) -->
+          <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Reasoning choices">
+            <button type="button" aria-checked="true" class="w-full min-h-14 text-left rounded-DEFAULT bg-gold-accent/20 p-gutter-sm border-2 border-gold-accent border-b-[6px] border-b-gold-bevel -translate-y-0.5 shadow-xl flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-gold-accent text-parchment-ink border-b-2 border-b-gold-bevel font-headline text-headline-md flex items-center justify-center shrink-0">A</span>
+              <span data-design-text-token="body-md" class="flex-1 font-body text-body-md text-parchment-ink text-pretty">“Mia reads books” stands alone, while “because she enjoys stories” depends on it.</span>
+              <span class="material-symbols-outlined text-title-md text-gold-bevel shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+            </button>
+
+            <button type="button" aria-checked="false" class="w-full min-h-14 text-left rounded-DEFAULT bg-tile-ivory p-gutter-sm border-t-2 border-tile-ivory border-b-[5px] border-b-tile-bevel shadow-md flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-wood-frame text-light-on-primary border-b-2 border-b-wood-bevel font-headline text-headline-md flex items-center justify-center shrink-0">B</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-tile-ink text-pretty">It has two verbs (“reads” and “enjoys”) in a single independent clause.</span>
+            </button>
+
+            <button type="button" aria-checked="false" class="w-full min-h-14 text-left rounded-DEFAULT bg-tile-ivory p-gutter-sm border-t-2 border-tile-ivory border-b-[5px] border-b-tile-bevel shadow-md flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-wood-frame text-light-on-primary border-b-2 border-b-wood-bevel font-headline text-headline-md flex items-center justify-center shrink-0">C</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-tile-ink text-pretty">Both parts are dependent clauses connected by a comma.</span>
+            </button>
+          </div>
+
+          <!-- Enabled Green Ceramic Submit Button -->
+          <button type="button" class="w-full min-h-14 mt-gutter-xs rounded-xl bg-success-tile text-light-on-primary border-t-2 border-light-primary-container border-b-[6px] border-b-success-bevel shadow-xl flex items-center justify-center gap-gutter-sm active:translate-y-[2px]">
+            <span data-design-text-token="label-lg" class="font-headline text-headline-md tracking-wide">SUBMIT JUSTIFICATION</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
