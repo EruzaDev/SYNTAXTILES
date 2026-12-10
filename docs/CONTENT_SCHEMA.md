@@ -1,54 +1,21 @@
-# Content Schema Baseline
+# Content schema and tokenization
 
-## Package envelope
+Version 1 has two distinct formats. `source_draft` packages preserve source text and verbatim analysis paragraphs for review; they are deliberately not playable lessons. `development_fixture.json` demonstrates the playable dictionary structure. Neither format is adviser-approved content. See `docs/content/SOURCE_REGISTER.md` for source provenance and reserved IDs.
 
-All lesson packages will be versioned JSON with stable UUID-style identifiers. This document defines the planned contract; no lesson package has been published in Phase 00.
+## Tokens and scopes
 
-```json
-{
-  "schema_version": 1,
-  "lesson_id": "lesson-development-fixture",
-  "lesson_version": 1,
-  "title": "Development fixture - not approved content",
-  "status": "draft",
-  "settings": { "round_seconds": 120 },
-  "exercises": []
-}
-```
+Sentence text is preserved exactly, including whitespace and punctuation. Ingestion splits Unicode word characters into tokens, keeps an internal straight or curly apostrophe with a word, and makes each other non-whitespace character a separate token. Token `start` and `end` are zero-based, end-exclusive Unicode code-point offsets into the exact sentence. IDs are stable for that sentence revision, e.g. `ex-01-t-001`; a text edit requires retokenization and invalidates annotations and review. Repeated words are distinct tokens identified by ID and offset. Spaces are preserved in the sentence between token offsets. Token selections use ordered, non-overlapping `[start, end)` token-index segments: one for contiguous phrases, multiple for discontinuous groups.
 
-## Exercise requirements
+A playable version 1 lesson has `schema_version`, `lesson_id`, positive `lesson_version`, `title`, `status`, `settings.round_seconds`, and ordered `levels`. Each level has `level_id` and `exercises`. Each exercise has `exercise_id`, `sentence`, `tokens`, `scopes`, `clause_answer`, `structure`, `components`, and `justifications`. IDs use ASCII letters, digits, underscore or hyphen, start alphanumeric and are unique across the lesson. Scopes have `id`, `kind` (`independent`, `dependent`, `phrase`), boolean `finite`, optional `parent_id`, and token `ranges`. Components have `id`, `scope_id`, `role` (`S`, `V`, `O`, `C`, `A`) and `ranges`. Parent and child scope ranges may overlap; a clause-level component uses its parent scope while internal components use the child scope.
 
-Each exercise must retain a stable `exercise_id`, exact source sentence and source references, token list, scoped clause and component analyses, source structure, and three justification objects. Align with the engineering document: tokens have stable IDs, exact text and character offsets; spans are ordered lists of zero-based, end-exclusive `[start, end)` token ranges. One role can have multiple ranges. Repeated roles remain separate assignments. This is a planned format, not an implemented schema.
+Structures are `simple`, `compound`, `complex`, `compound_complex`; clause classifications are `independent`, `dependent`, `both`. The validator's normal complete-sentence convention counts authored finite independent/dependent scopes; it does not infer clauses. A dependent-only fragment is invalid until a compatible ruleset exists. A `component_alternatives` entry holds `assignments`, `approved: true` and a `review` record; alternatives without approval are not accepted. Each of three justification objects has unique `id`, `stage` 1–3, question, at least two choices with distinct IDs and nonempty text, `correct_choice_id`, `explanation` and `hint`.
 
-```json
-{
-  "exercise_id": "exercise-example",
-  "sentence": "Example content is not approved.",
-  "tokens": ["Example", "content", "is", "not", "approved", "."],
-  "clauses": [{ "id": "clause-1", "kind": "independent", "ranges": [[0, 6]] }],
-  "stage_1_answer": "independent",
-  "components": [{ "id": "component-1", "role": "S", "ranges": [[0, 2]] }],
-  "structure": "simple",
-  "justifications": []
-}
-```
+## Review and publication
 
-The example is schema-shaped only, has incomplete components/justifications, and must never be published.
+`ContentValidator.validate(lesson, false)` returns structural diagnostics. `validate(lesson, true)` additionally requires `status: approved`, a `review` object with nonempty `reviewer`, `date`, and `version` on the lesson, each exercise and each question, approved exercise/question flags, an empty exercise `review_issues` list, `reviewed_sentence_sha256` matching the current sentence, and `reviewed_content_sha256` on lesson, exercise and question matching `ContentValidator.review_hash(record)`. Alternatives require a matching content hash too. The hash excludes approval and review metadata, but includes content; changing a choice, key or annotation invalidates it. These fields are records, not proof of a real person's approval; actual approval must be obtained externally. A future editor must also clearly show and reset stale approval status after edits.
 
-## Validation rules
+Source drafts keep `source_sentence_line`, `sentence`, source tokens, `source_analysis_paragraphs`, `source_structure`, `source_sha256`, review status and empty justifications. Literal labels and ambiguities remain intact. Mapping annotations into scoped executable keys and documenting individual decisions are outstanding; do not infer approved alternatives or silently reinterpret source content.
 
-- Package, lesson, exercise, clause, component, and choice IDs are unique and stable.
-- Sentence tokenization and character offsets reproduce the exact source text; each range has `0 <= start < end <= token_count` and ordered non-overlapping segments within a span.
-- Normal complete-sentence challenges contain at least one independent clause.
-- Stage 1 answer agrees with authored clause classification; structure is one of `simple`, `compound`, `complex`, or `compound_complex`.
-- Every stage has one deterministic authored multiple-choice justification with one valid correct choice and nonempty feedback/hint.
-- Sentence edits invalidate all dependent annotations and return the exercise to draft.
-- Only a fully validated, adviser-reviewed lesson can become `published`.
+## Persistence and migration
 
-Runtime attempt records reference the immutable lesson/exercise version and preserve original submissions, correction output, each justification attempt, elapsed time, score-policy version, completion state, score, and stars separately.
-
-## Source fidelity and review
-
-Represent scopes with stable IDs, parent IDs, kind, finite/non-finite subtype, and ranges; clause, phrase and component annotations reference scopes. Allow overlap across scopes and explicitly approved same-scope exceptions; flag accidental duplicates or conflicts. Preserve literal source labels including `O/Complement`, modifiers, attachment, quoted text and punctuation independently of scoring roles. Never convert ambiguity into accepted alternatives automatically. Record source section, sequential source ID, document hash, and review issues. Each alternative must have an explicit approval record.
-
-Maintain editable draft versus publishable validation separately: drafts preserve incomplete or unresolved content and report issues, while publication requires approved annotations and three approved complete justifications. Each justification has stage, stable ID, choices, correct choice, explanation, hint, reviewer/date/version and approval state. Text or relevant annotation edits invalidate dependent reviews. A separately approved fragment ruleset is required for dependent-only challenges. Version lesson packages and define explicit migrations before changing range semantics in any persisted package.
+`VersionedStore` uses two numbered JSON envelopes per key under `user://store/<kind>/`. Each contains envelope version 1, generation, JSON payload and SHA-256 of the payload. It writes the older slot, flushes, re-reads and checks it. Reads choose the newest valid generation and report `recovered` if another slot is corrupt. Both corrupt slots cause an error; unsupported envelope versions are reported and never overwritten. This is a single-process scheme, not a concurrent-writer or power-loss durability guarantee. Back up files before format migration; no migration from an older or future version exists yet. Callers must validate data after loading. Original answers and corrections are separate attempt fields.

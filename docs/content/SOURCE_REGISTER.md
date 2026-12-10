@@ -2,7 +2,7 @@
 
 The primary educational reference is `source/sentences.docx`, a byte-identical copy of the supplied master retained at `../sentences/sentences.docx`. SHA-256: `a9dbc420df85af84c18e8cba40feb1871b39687acc2de090ae6b1316e2c3940c`. Preserve both files; do not alter wording or analyses to fit an implementation. The engineering reference is `../Soft Eng/SYNTAXTILES_Software_Engineering_Documentation_v0.2.docx`, sections 10, 12 and Appendix C.
 
-Phase 00 has registered **20 source exercises, zero imported JSON exercises**. The following identifiers are reserved permanently: IDs 01–20 follow source order, including the unnumbered first Inquiry sentence as 06. They are not evidence of content approval or completed transcription.
+Phase 00 registered 20 source exercises. Phase 01 has transcribed all 20 sentence texts, token offsets and verbatim analysis paragraphs into non-playable JSON drafts; structured grammatical mapping and approval remain outstanding. The following identifiers are reserved permanently: IDs 01–20 follow source order, including the unnumbered first Inquiry sentence as 06. They are not evidence of content approval.
 
 | Lesson ID | Source topic | Exercise ID and source structure |
 | --- | --- | --- |

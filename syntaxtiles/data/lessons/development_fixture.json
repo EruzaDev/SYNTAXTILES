@@ -1,0 +1,35 @@
+{
+  "schema_version": 1, "lesson_id": "dev-lesson", "lesson_version": 1,
+  "title": "Development fixture - not approved for research", "status": "draft",
+  "settings": {"round_seconds": 120},
+  "levels": [
+    {"level_id":"dev-level-1", "exercises":[{
+      "exercise_id":"dev-ex-1", "sentence":"Birds sing songs.",
+      "tokens":[{"id":"d1-t1","text":"Birds","start":0,"end":5},{"id":"d1-t2","text":"sing","start":6,"end":10},{"id":"d1-t3","text":"songs","start":11,"end":16},{"id":"d1-t4","text":".","start":16,"end":17}],
+      "scopes":[{"id":"d1-s1","kind":"independent","finite":true,"ranges":[[0,4]]}], "clause_answer":"independent", "structure":"simple",
+      "components":[{"id":"d1-c1","scope_id":"d1-s1","role":"S","ranges":[[0,1]]},{"id":"d1-c2","scope_id":"d1-s1","role":"V","ranges":[[1,2]]},{"id":"d1-c3","scope_id":"d1-s1","role":"O","ranges":[[2,3]]}],
+      "justifications":[{"id":"d1-q1","stage":1,"question":"Fixture question 1?","choices":[{"id":"d1-a1","text":"Yes"},{"id":"d1-b1","text":"No"}],"correct_choice_id":"d1-a1","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d1-q2","stage":2,"question":"Fixture question 2?","choices":[{"id":"d1-a2","text":"Yes"},{"id":"d1-b2","text":"No"}],"correct_choice_id":"d1-a2","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d1-q3","stage":3,"question":"Fixture question 3?","choices":[{"id":"d1-a3","text":"Yes"},{"id":"d1-b3","text":"No"}],"correct_choice_id":"d1-a3","explanation":"Fixture only.","hint":"Fixture hint."}]
+    }]},
+    {"level_id":"dev-level-2", "exercises":[{
+      "exercise_id":"dev-ex-2", "sentence":"Birds sing, and cats are quiet.",
+      "tokens":[{"id":"d2-t1","text":"Birds","start":0,"end":5},{"id":"d2-t2","text":"sing","start":6,"end":10},{"id":"d2-t3","text":",","start":10,"end":11},{"id":"d2-t4","text":"and","start":12,"end":15},{"id":"d2-t5","text":"cats","start":16,"end":20},{"id":"d2-t6","text":"are","start":21,"end":24},{"id":"d2-t7","text":"quiet","start":25,"end":30},{"id":"d2-t8","text":".","start":30,"end":31}],
+      "scopes":[{"id":"d2-s1","kind":"independent","finite":true,"ranges":[[0,2]]},{"id":"d2-s2","kind":"independent","finite":true,"ranges":[[4,7]]}], "clause_answer":"independent", "structure":"compound",
+      "components":[{"id":"d2-c1","scope_id":"d2-s1","role":"S","ranges":[[0,1]]},{"id":"d2-c2","scope_id":"d2-s1","role":"V","ranges":[[1,2]]},{"id":"d2-c3","scope_id":"d2-s2","role":"S","ranges":[[4,5]]},{"id":"d2-c4","scope_id":"d2-s2","role":"V","ranges":[[5,6]]},{"id":"d2-c5","scope_id":"d2-s2","role":"C","ranges":[[6,7]]}],
+      "justifications":[{"id":"d2-q1","stage":1,"question":"Fixture question 1?","choices":[{"id":"d2-a1","text":"Yes"},{"id":"d2-b1","text":"No"}],"correct_choice_id":"d2-a1","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d2-q2","stage":2,"question":"Fixture question 2?","choices":[{"id":"d2-a2","text":"Yes"},{"id":"d2-b2","text":"No"}],"correct_choice_id":"d2-a2","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d2-q3","stage":3,"question":"Fixture question 3?","choices":[{"id":"d2-a3","text":"Yes"},{"id":"d2-b3","text":"No"}],"correct_choice_id":"d2-a3","explanation":"Fixture only.","hint":"Fixture hint."}]
+    }]},
+    {"level_id":"dev-level-3", "exercises":[{
+      "exercise_id":"dev-ex-3", "sentence":"Birds sing when cats sleep outside.",
+      "tokens":[{"id":"d3-t1","text":"Birds","start":0,"end":5},{"id":"d3-t2","text":"sing","start":6,"end":10},{"id":"d3-t3","text":"when","start":11,"end":15},{"id":"d3-t4","text":"cats","start":16,"end":20},{"id":"d3-t5","text":"sleep","start":21,"end":26},{"id":"d3-t6","text":"outside","start":27,"end":34},{"id":"d3-t7","text":".","start":34,"end":35}],
+      "scopes":[{"id":"d3-s1","kind":"independent","finite":true,"ranges":[[0,7]]},{"id":"d3-s2","kind":"dependent","finite":true,"parent_id":"d3-s1","ranges":[[2,6]]}], "clause_answer":"both", "structure":"complex",
+      "components":[{"id":"d3-c1","scope_id":"d3-s1","role":"S","ranges":[[0,1]]},{"id":"d3-c2","scope_id":"d3-s1","role":"V","ranges":[[1,2]]},{"id":"d3-c3","scope_id":"d3-s1","role":"A","ranges":[[2,6]]},{"id":"d3-c4","scope_id":"d3-s2","role":"S","ranges":[[3,4]]},{"id":"d3-c5","scope_id":"d3-s2","role":"V","ranges":[[4,5]]},{"id":"d3-c6","scope_id":"d3-s2","role":"A","ranges":[[5,6]]}],
+      "justifications":[{"id":"d3-q1","stage":1,"question":"Fixture question 1?","choices":[{"id":"d3-a1","text":"Yes"},{"id":"d3-b1","text":"No"}],"correct_choice_id":"d3-a1","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d3-q2","stage":2,"question":"Fixture question 2?","choices":[{"id":"d3-a2","text":"Yes"},{"id":"d3-b2","text":"No"}],"correct_choice_id":"d3-a2","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d3-q3","stage":3,"question":"Fixture question 3?","choices":[{"id":"d3-a3","text":"Yes"},{"id":"d3-b3","text":"No"}],"correct_choice_id":"d3-a3","explanation":"Fixture only.","hint":"Fixture hint."}]
+    }]},
+    {"level_id":"dev-level-4", "exercises":[{
+      "exercise_id":"dev-ex-4", "sentence":"Birds sing, and cats sleep when dogs bark.",
+      "tokens":[{"id":"d4-t1","text":"Birds","start":0,"end":5},{"id":"d4-t2","text":"sing","start":6,"end":10},{"id":"d4-t3","text":",","start":10,"end":11},{"id":"d4-t4","text":"and","start":12,"end":15},{"id":"d4-t5","text":"cats","start":16,"end":20},{"id":"d4-t6","text":"sleep","start":21,"end":26},{"id":"d4-t7","text":"when","start":27,"end":31},{"id":"d4-t8","text":"dogs","start":32,"end":36},{"id":"d4-t9","text":"bark","start":37,"end":41},{"id":"d4-t10","text":".","start":41,"end":42}],
+      "scopes":[{"id":"d4-s1","kind":"independent","finite":true,"ranges":[[0,2]]},{"id":"d4-s2","kind":"independent","finite":true,"ranges":[[4,10]]},{"id":"d4-s3","kind":"dependent","finite":true,"parent_id":"d4-s2","ranges":[[6,9]]}], "clause_answer":"both", "structure":"compound_complex",
+      "components":[{"id":"d4-c1","scope_id":"d4-s1","role":"S","ranges":[[0,1]]},{"id":"d4-c2","scope_id":"d4-s1","role":"V","ranges":[[1,2]]},{"id":"d4-c3","scope_id":"d4-s2","role":"S","ranges":[[4,5]]},{"id":"d4-c4","scope_id":"d4-s2","role":"V","ranges":[[5,6]]},{"id":"d4-c5","scope_id":"d4-s2","role":"A","ranges":[[6,9]]},{"id":"d4-c6","scope_id":"d4-s3","role":"S","ranges":[[7,8]]},{"id":"d4-c7","scope_id":"d4-s3","role":"V","ranges":[[8,9]]}],
+      "justifications":[{"id":"d4-q1","stage":1,"question":"Fixture question 1?","choices":[{"id":"d4-a1","text":"Yes"},{"id":"d4-b1","text":"No"}],"correct_choice_id":"d4-a1","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d4-q2","stage":2,"question":"Fixture question 2?","choices":[{"id":"d4-a2","text":"Yes"},{"id":"d4-b2","text":"No"}],"correct_choice_id":"d4-a2","explanation":"Fixture only.","hint":"Fixture hint."},{"id":"d4-q3","stage":3,"question":"Fixture question 3?","choices":[{"id":"d4-a3","text":"Yes"},{"id":"d4-b3","text":"No"}],"correct_choice_id":"d4-a3","explanation":"Fixture only.","hint":"Fixture hint."}]
+    }]}
+  ]
+}

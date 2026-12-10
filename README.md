@@ -4,7 +4,7 @@ Offline Android portrait educational tile-puzzle adventure for Grade 7 sentence 
 
 ## Current status
 
-Phase 00 foundation is complete. `syntaxtiles/` contains a valid Godot 4.6 Compatibility-renderer project with a responsive portrait application shell, a small testable navigation boundary, and a headless smoke test. It deliberately does **not** yet contain gameplay, persistence, a published lesson, Teacher Mode, or an Android build.
+Phase 01 foundations include draft corpus ingestion, validation, a scene-independent round controller and local versioned storage. The Godot 4.6 Compatibility-renderer project has a portrait shell. There is no playable student UI, approved lesson, complete Teacher Mode or Android build.
 
 Read [DESIGN.md](DESIGN.md), then the documents in [`docs/`](docs/), before changing the project. Persistent contributor instructions are in [AGENTS.md](AGENTS.md).
 
@@ -14,6 +14,8 @@ From the repository root on this development machine:
 
 ```powershell
 & '.\syntaxtiles\scripts\run-smoke.ps1'
+& '.\syntaxtiles\scripts\run-tests.ps1'
+python -m unittest discover -s syntaxtiles/tests -p test_source_drafts.py -v
 & 'C:\Users\Jian\AppData\Local\Godot\Godot_v4.6-stable_win64_console.exe' --path '.\syntaxtiles'
 ```
 
@@ -50,5 +52,5 @@ syntaxtiles/            Godot project root
 ## Important limitations
 
 - The original art is outside the Godot resource root. Phase 00 keeps it untouched; the next art-integration milestone must use a reviewed, non-destructive ingestion plan.
-- `docs/content/source/sentences.docx` is a byte-identical registered copy of the supplied master in `docs/sentences/`. Its 20 source exercises need transcription and adviser review; no lesson JSON or complete justification sets have been published.
+- `docs/content/source/sentences.docx` is a byte-identical registered copy of the supplied master in `docs/sentences/`. All 20 exercises are transcribed into non-playable JSON drafts; structured academic annotations, justifications and adviser approval remain outstanding.
 - No Android export is configured because its JDK, SDK, platform tools, and matching Godot export templates are absent.

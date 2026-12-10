@@ -1,5 +1,13 @@
 # Development Status
 
+## Phase 01 - Content and game-system foundations
+
+Implemented: four versioned source-draft JSON files containing all 20 original sentences, source analysis paragraphs, structural classifications, provenance and stable token IDs; four synthetic development exercises covering all sentence structures and S/V/O/C/A; content and answer validators; scene-independent round state; bundled/custom lesson repository and versioned two-slot local storage for lessons, progress, attempts and settings. None of the client content or synthetic questions is adviser-approved. The source drafts are not playable lesson packages.
+
+Validation evidence: `scripts/run-tests.ps1` passed the smoke test and 38 Phase 01 checks; `python -m unittest discover -s syntaxtiles/tests -p test_source_drafts.py -v` passed one corpus parity test. Tests use synthetic review records only; those records are not real approval. Source corpus: 20 imported, 60 missing justifications, two explicitly ambiguous O/Complement labels, total unresolved annotation count unknown. No Android or visual/device testing was performed.
+
+Remaining Phase 01 work: transcribe source analyses into structured scopes and component keys without reinterpretation, build individual annotation review records, fully validate the mapped data and complete editor-facing publication/review workflows. The repository archives approved versions and accepts later drafts while protecting the archive. Review-field presence does not authenticate approval. Round timing, pause, scoring, rewards and student/teacher UI are later work. See `ARCHITECTURE.md` for the usable interfaces and `CONTENT_SCHEMA.md` for storage limitations.
+
 ## Phase 00 - Foundation
 
 Status: complete on 2026-12-11 (Asia/Manila).

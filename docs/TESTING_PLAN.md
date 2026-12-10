@@ -6,6 +6,8 @@ The project uses Godot's built-in headless runner in Phase 00; no external test 
 
 ```powershell
 & '.\syntaxtiles\scripts\run-smoke.ps1'
+& '.\syntaxtiles\scripts\run-tests.ps1'
+python -m unittest discover -s syntaxtiles/tests -p test_source_drafts.py -v
 ```
 
 The smoke test verifies pure navigation-state behavior and that the boot scene instantiates with its router. Run it after every change to the shell, startup scene, or navigation boundary.

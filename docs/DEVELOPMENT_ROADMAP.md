@@ -3,7 +3,7 @@
 | Milestone | Scope | Exit evidence |
 | --- | --- | --- |
 | 00 - Foundation | Repository audit, docs, portrait shell, navigation boundary, smoke test | Complete; see `DEVELOPMENT_STATUS.md` |
-| 01 - Content core | Ingest all 20 source exercises into four versioned JSON drafts, scoped/discontinuous models, provenance, validation and safe local repository | Corpus parity and draft/publish-gate tests; unresolved content remains draft |
+| 01 - Content core | Four source-preserving JSON drafts, scoped/discontinuous models, validation, round contracts and local repository | Foundations implemented and tested; source annotations still need structured mapping and review workflow completion |
 | 02 - Student round: clauses | Immutable round snapshot, Stage 1 tile input/feedback, justification flow | Unit tests plus manual touch check |
 | 03 - Components and structure | Stage 2 spans/undo/reset, Stage 3, final review, one-time finalization | Round-state and validator tests |
 | 04 - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |

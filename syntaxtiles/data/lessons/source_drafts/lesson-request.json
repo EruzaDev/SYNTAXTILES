@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "format": "source_draft",
+  "lesson_id": "lesson-request",
+  "lesson_version": 1,
+  "title": "Letter of Request",
+  "status": "draft",
+  "source_sha256": "a9dbc420df85af84c18e8cba40feb1871b39687acc2de090ae6b1316e2c3940c",
+  "exercises": [
+    {
+      "exercise_id": "ex-01",
+      "source_sentence_line": "1. I am writing to request permission to use the school auditorium for our upcoming literary presentation.",
+      "sentence": "I am writing to request permission to use the school auditorium for our upcoming literary presentation.",
+      "tokens": [
+        {
+          "id": "ex-01-t-001",
+          "text": "I",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "id": "ex-01-t-002",
+          "text": "am",
+          "start": 2,
+          "end": 4
+        },
+        {
+          "id": "ex-01-t-003",
+          "text": "writing",
+          "start": 5,
+          "end": 12
+        },
+        {
+          "id": "ex-01-t-004",
+          "text": "to",
+          "start": 13,
+          "end": 15
+        },
+        {
+          "id": "ex-01-t-005",
+          "text": "request",
+          "start": 16,
+          "end": 23
+        },
+        {
+          "id": "ex-01-t-006",
+          "text": "permission",
+          "start": 24,
+          "end": 34
+        },
+        {
+          "id": "ex-01-t-007",
+          "text": "to",
+          "start": 35,
+          "end": 37
+        },
+        {
+          "id": "ex-01-t-008",
+          "text": "use",
+          "start": 38,
+          "end": 41
+        },
+        {
+          "id": "ex-01-t-009",
+          "text": "the",
+          "start": 42,
+          "end": 45
+        },
+        {
+          "id": "ex-01-t-010",
+          "text": "school",
+          "start": 46,
+          "end": 52
+        },
+        {
+          "id": "ex-01-t-011",
+          "text": "auditorium",
+          "start": 53,
+          "end": 63
+        },
+        {
+          "id": "ex-01-t-012",
+          "text": "for",
+          "start": 64,
+          "end": 67
+        },
+        {
+          "id": "ex-01-t-013",
+          "text": "our",
+          "start": 68,
+          "end": 71
+        },
+        {
+          "id": "ex-01-t-014",
+          "text": "upcoming",
+          "start": 72,
+          "end": 80
+        },
+        {
+          "id": "ex-01-t-015",
+          "text": "literary",
+          "start": 81,
+          "end": 89
+        },
+        {
+          "id": "ex-01-t-016",
+          "text": "presentation",
+          "start": 90,
+          "end": 102
+        },
+        {
+          "id": "ex-01-t-017",
+          "text": ".",
+          "start": 102,
+          "end": 103
+        }
+      ],
+      "source_analysis_paragraphs": [
+        "a. Clause Recognition",
+        "- Independent clause: \"I am writing to request permission to use the school auditorium for our upcoming literary presentation.\"",
+        "b. Syntactic Components",
+        "- Subject: I",
+        "- Verb: am writing",
+        "- Adverbial: to request permission to use the school auditorium for our upcoming literary presentation",
+        "c. Structural Sentence Type: Simple Sentence"
+      ],
+      "source_structure": "Simple Sentence",
+      "review_status": "pending",
+      "justifications": [],
+      "review_issues": [
+        "Source analysis mapping and adviser review required",
+        "Three approved justifications required"
+      ]
+    },
+    {
+      "exercise_id": "ex-02",
+      "source_sentence_line": "2. We need additional reference materials, so I would like to request access to the school library's digital resources.",
+      "sentence": "We need additional reference materials, so I would like to request access to the school library's digital resources.",
+      "tokens": [
+        {
+          "id": "ex-02-t-001",
+          "text": "We",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "id": "ex-02-t-002",
+          "text": "need",
+          "start": 3,
+          "end": 7
+        },
+        {
+          "id": "ex-02-t-003",
+          "text": "additional",
+          "start": 8,
+          "end": 18
+        },
+        {
+          "id": "ex-02-t-004",
+          "text": "reference",
+          "start": 19,
+          "end": 28
+        },
+        {
+          "id": "ex-02-t-005",
+          "text": "materials",
+          "start": 29,
+          "end": 38
+        },
+        {
+          "id": "ex-02-t-006",
+          "text": ",",
+          "start": 38,
+          "end": 39
+        },
+        {
+          "id": "ex-02-t-007",
+          "text": "so",
+          "start": 40,
+          "end": 42
+        },
+        {
+          "id": "ex-02-t-008",
+          "text": "I",
+          "start": 43,
+          "end": 44
+        },
+        {
+          "id": "ex-02-t-009",
+          "text": "would",
+          "start": 45,
+          "end": 50
+        },
+        {
+          "id": "ex-02-t-010",
+          "text": "like",
+          "start": 51,
+          "end": 55
+        },
+        {
+          "id": "ex-02-t-011",
+          "text": "to",
+          "start": 56,
+          "end": 58
+        },
+        {
+          "id": "ex-02-t-012",
+          "text": "request",
+          "start": 59,
+          "end": 66
+        },
+        {
+          "id": "ex-02-t-013",
+          "text": "access",
+          "start": 67,
+          "end": 73
+        },
+        {
+          "id": "ex-02-t-014",
+          "text": "to",
+          "start": 74,
+          "end": 76
+        },
+        {
+          "id": "ex-02-t-015",
+          "text": "the",
+          "start": 77,
+          "end": 80
+        },
+        {
+          "id": "ex-02-t-016",
+          "text": "school",
+          "start": 81,
+          "end": 87
+        },
+        {
+          "id": "ex-02-t-017",
+          "text": "library's",
+          "start": 88,
+          "end": 97
+        },
+        {
+          "id": "ex-02-t-018",
+          "text": "digital",
+          "start": 98,
+          "end": 105
+        },
+        {
+          "id": "ex-02-t-019",
+          "text": "resources",
+          "start": 106,
+          "end": 115
+        },
+        {
+          "id": "ex-02-t-020",
+          "text": ".",
+          "start": 115,
+          "end": 116
+        }
+      ],
+      "source_analysis_paragraphs": [
+        "a. Clause Recognition",
+        "- Independent Clause 1: \"We need additional reference materials.\"",
+        "- Independent Clause 2: \"I would like to request access to the school library's digital resources.\"",
+        "b. Syntactic Components",
+        "- Clause 1:",
+        "  - Subject: We",
+        "  - Verb: need",
+        "  - Object: additional reference materials",
+        "- Clause 2:",
+        "  - Subject: I",
+        "  - Verb: would like",
+        "  - O/Complement: the infinitive phrase \"to request access to the school library's digital resources\"",
+        "  - Within the infinitive phrase:",
+        "    - V: request",
+        "    - O: access",
+        "    - Complement of access: to the school library's digital resources",
+        "c. Structural Sentence Type: Compound Sentence"
+      ],
+      "source_structure": "Compound Sentence",
+      "review_status": "pending",
+      "justifications": [],
+      "review_issues": [
+        "Source analysis mapping and adviser review required",
+        "Three approved justifications required"
+      ]
+    },
+    {
+      "exercise_id": "ex-03",
+      "source_sentence_line": "3. Although the deadline is approaching, I would appreciate an extension for submitting my research paper.",
+      "sentence": "Although the deadline is approaching, I would appreciate an extension for submitting my research paper.",
+      "tokens": [
+        {
+          "id": "ex-03-t-001",
+          "text": "Although",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "id": "ex-03-t-002",
+          "text": "the",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "id": "ex-03-t-003",
+          "text": "deadline",
+          "start": 13,
+          "end": 21
+        },
+        {
+          "id": "ex-03-t-004",
+          "text": "is",
+          "start": 22,
+          "end": 24
+        },
+        {
+          "id": "ex-03-t-005",
+          "text": "approaching",
+          "start": 25,
+          "end": 36
+        },
+        {
+          "id": "ex-03-t-006",
+          "text": ",",
+          "start": 36,
+          "end": 37
+        },
+        {
+          "id": "ex-03-t-007",
+          "text": "I",
+          "start": 38,
+          "end": 39
+        },
+        {
+          "id": "ex-03-t-008",
+          "text": "would",
+          "start": 40,
+          "end": 45
+        },
+        {
+          "id": "ex-03-t-009",
+          "text": "appreciate",
+          "start": 46,
+          "end": 56
+        },
+        {
+          "id": "ex-03-t-010",
+          "text": "an",
+          "start": 57,
+          "end": 59
+        },
+        {
+          "id": "ex-03-t-011",
+          "text": "extension",
+          "start": 60,
+          "end": 69
+        },
+        {
+          "id": "ex-03-t-012",
+          "text": "for",
+          "start": 70,
+          "end": 73
+        },
+        {
+          "id": "ex-03-t-013",
+          "text": "submitting",
+          "start": 74,
+          "end": 84
+        },
+        {
+          "id": "ex-03-t-014",
+          "text": "my",
+          "start": 85,
+          "end": 87
+        },
+        {
+          "id": "ex-03-t-015",
+          "text": "research",
+          "start": 88,
+          "end": 96
+        },
+        {
+          "id": "ex-03-t-016",
+          "text": "paper",
+          "start": 97,
+          "end": 102
+        },
+        {
+          "id": "ex-03-t-017",
+          "text": ".",
+          "start": 102,
+          "end": 103
+        }
+      ],
+      "source_analysis_paragraphs": [
+        "a. Clause Recognition",
+        "- Dependent Clause: \"Although the deadline is approaching.\"",
+        "- Independent Clause: \"I would appreciate an extension for submitting my research paper.\"",
+        "b. Syntactic Components",
+        "- Dependent Clause:",
+        "  - S: the deadline",
+        "  - V: is approaching",
+        "- Independent Clause:",
+        "  - S: I",
+        "  - V: would appreciate",
+        "  - O: an extension",
+        "  - A: for submitting my research paper",
+        "c. Structural Sentence Type: Complex Sentence"
+      ],
+      "source_structure": "Complex Sentence",
+      "review_status": "pending",
+      "justifications": [],
+      "review_issues": [
+        "Source analysis mapping and adviser review required",
+        "Three approved justifications required"
+      ]
+    },
+    {
+      "exercise_id": "ex-04",
+      "source_sentence_line": "4. I would like to borrow the projector for our class presentation, and I promise to return it immediately after the activity.",
+      "sentence": "I would like to borrow the projector for our class presentation, and I promise to return it immediately after the activity.",
+      "tokens": [
+        {
+          "id": "ex-04-t-001",
+          "text": "I",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "id": "ex-04-t-002",
+          "text": "would",
+          "start": 2,
+          "end": 7
+        },
+        {
+          "id": "ex-04-t-003",
+          "text": "like",
+          "start": 8,
+          "end": 12
+        },
+        {
+          "id": "ex-04-t-004",
+          "text": "to",
+          "start": 13,
+          "end": 15
+        },
+        {
+          "id": "ex-04-t-005",
+          "text": "borrow",
+          "start": 16,
+          "end": 22
+        },
+        {
+          "id": "ex-04-t-006",
+          "text": "the",
+          "start": 23,
+          "end": 26
+        },
+        {
+          "id": "ex-04-t-007",
+          "text": "projector",
+          "start": 27,
+          "end": 36
+        },
+        {
+          "id": "ex-04-t-008",
+          "text": "for",
+          "start": 37,
+          "end": 40
+        },
+        {
+          "id": "ex-04-t-009",
+          "text": "our",
+          "start": 41,
+          "end": 44
+        },
+        {
+          "id": "ex-04-t-010",
+          "text": "class",
+          "start": 45,
+          "end": 50
+        },
+        {
+          "id": "ex-04-t-011",
+          "text": "presentation",
+          "start": 51,
+          "end": 63
+        },
+        {
+          "id": "ex-04-t-012",
+          "text": ",",
+          "start": 63,
+          "end": 64
+        },
+        {
+          "id": "ex-04-t-013",
+          "text": "and",
+          "start": 65,
+          "end": 68
+        },
+        {
+          "id": "ex-04-t-014",
+          "text": "I",
+          "start": 69,
+          "end": 70
+        },
+        {
+          "id": "ex-04-t-015",
+          "text": "promise",
+          "start": 71,
+          "end": 78
+        },
+        {
+          "id": "ex-04-t-016",
+          "text": "to",
+          "start": 79,
+          "end": 81
+        },
+        {
+          "id": "ex-04-t-017",
+          "text": "return",
+          "start": 82,
+          "end": 88
+        },
+        {
+          "id": "ex-04-t-018",
+          "text": "it",
+          "start": 89,
+          "end": 91
+        },
+        {
+          "id": "ex-04-t-019",
+          "text": "immediately",
+          "start": 92,
+          "end": 103
+        },
+        {
+          "id": "ex-04-t-020",
+          "text": "after",
+          "start": 104,
+          "end": 109
+        },
+        {
+          "id": "ex-04-t-021",
+          "text": "the",
+          "start": 110,
+          "end": 113
+        },
+        {
+          "id": "ex-04-t-022",
+          "text": "activity",
+          "start": 114,
+          "end": 122
+        },
+        {
+          "id": "ex-04-t-023",
+          "text": ".",
+          "start": 122,
+          "end": 123
+        }
+      ],
+      "source_analysis_paragraphs": [
+        "a. Clause Recognition",
+        "- Independent Clause 1: \"I would like to borrow the projector for our class presentation.\"",
+        "- Independent Clause 2: \"I promise to return it immediately after the activity.\"",
+        "b. Syntactic Components",
+        "- Clause 1:",
+        "  - S: I",
+        "  - V: would like",
+        "  - Complement: to borrow the projector for our class presentation",
+        "  - Within the infinitive phrase:",
+        "    - V: borrow",
+        "    - O: the projector",
+        "    - A: for our class presentation",
+        "- Clause 2:",
+        "  - S: I",
+        "  - V: promise",
+        "  - Complement: to return it immediately after the activity",
+        "  - Within the infinitive phrase:",
+        "    - V: return",
+        "    - O: it",
+        "    - A: immediately after the activity",
+        "c. Structural Sentence Type: Compound Sentence"
+      ],
+      "source_structure": "Compound Sentence",
+      "review_status": "pending",
+      "justifications": [],
+      "review_issues": [
+        "Source analysis mapping and adviser review required",
+        "Three approved justifications required"
+      ]
+    },
+    {
+      "exercise_id": "ex-05",
+      "source_sentence_line": "5.Since our classroom lacks sufficient learning materials, we are requesting additional books from the school administration, and we hope that our request will receive favorable consideration.",
+      "sentence": "Since our classroom lacks sufficient learning materials, we are requesting additional books from the school administration, and we hope that our request will receive favorable consideration.",
+      "tokens": [
+        {
+          "id": "ex-05-t-001",
+          "text": "Since",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "id": "ex-05-t-002",
+          "text": "our",
+          "start": 6,
+          "end": 9
+        },
+        {
+          "id": "ex-05-t-003",
+          "text": "classroom",
+          "start": 10,
+          "end": 19
+        },
+        {
+          "id": "ex-05-t-004",
+          "text": "lacks",
+          "start": 20,
+          "end": 25
+        },
+        {
+          "id": "ex-05-t-005",
+          "text": "sufficient",
+          "start": 26,
+          "end": 36
+        },
+        {
+          "id": "ex-05-t-006",
+          "text": "learning",
+          "start": 37,
+          "end": 45
+        },
+        {
+          "id": "ex-05-t-007",
+          "text": "materials",
+          "start": 46,
+          "end": 55
+        },
+        {
+          "id": "ex-05-t-008",
+          "text": ",",
+          "start": 55,
+          "end": 56
+        },
+        {
+          "id": "ex-05-t-009",
+          "text": "we",
+          "start": 57,
+          "end": 59
+        },
+        {
+          "id": "ex-05-t-010",
+          "text": "are",
+          "start": 60,
+          "end": 63
+        },
+        {
+          "id": "ex-05-t-011",
+          "text": "requesting",
+          "start": 64,
+          "end": 74
+        },
+        {
+          "id": "ex-05-t-012",
+          "text": "additional",
+          "start": 75,
+          "end": 85
+        },
+        {
+          "id": "ex-05-t-013",
+          "text": "books",
+          "start": 86,
+          "end": 91
+        },
+        {
+          "id": "ex-05-t-014",
+          "text": "from",
+          "start": 92,
+          "end": 96
+        },
+        {
+          "id": "ex-05-t-015",
+          "text": "the",
+          "start": 97,
+          "end": 100
+        },
+        {
+          "id": "ex-05-t-016",
+          "text": "school",
+          "start": 101,
+          "end": 107
+        },
+        {
+          "id": "ex-05-t-017",
+          "text": "administration",
+          "start": 108,
+          "end": 122
+        },
+        {
+          "id": "ex-05-t-018",
+          "text": ",",
+          "start": 122,
+          "end": 123
+        },
+        {
+          "id": "ex-05-t-019",
+          "text": "and",
+          "start": 124,
+          "end": 127
+        },
+        {
+          "id": "ex-05-t-020",
+          "text": "we",
+          "start": 128,
+          "end": 130
+        },
+        {
+          "id": "ex-05-t-021",
+          "text": "hope",
+          "start": 131,
+          "end": 135
+        },
+        {
+          "id": "ex-05-t-022",
+          "text": "that",
+          "start": 136,
+          "end": 140
+        },
+        {
+          "id": "ex-05-t-023",
+          "text": "our",
+          "start": 141,
+          "end": 144
+        },
+        {
+          "id": "ex-05-t-024",
+          "text": "request",
+          "start": 145,
+          "end": 152
+        },
+        {
+          "id": "ex-05-t-025",
+          "text": "will",
+          "start": 153,
+          "end": 157
+        },
+        {
+          "id": "ex-05-t-026",
+          "text": "receive",
+          "start": 158,
+          "end": 165
+        },
+        {
+          "id": "ex-05-t-027",
+          "text": "favorable",
+          "start": 166,
+          "end": 175
+        },
+        {
+          "id": "ex-05-t-028",
+          "text": "consideration",
+          "start": 176,
+          "end": 189
+        },
+        {
+          "id": "ex-05-t-029",
+          "text": ".",
+          "start": 189,
+          "end": 190
+        }
+      ],
+      "source_analysis_paragraphs": [
+        "a. Clause Recognition",
+        "- Dependent Clause: \"Since our classroom lacks sufficient learning materials.\"",
+        "- Independent Clause 1: \"We are requesting additional books from the school administration.\"",
+        "- Independent Clause 2: \"We hope that our request will receive favorable consideration.\"",
+        "- Noun Clause: \"that our request will receive favorable consideration.\"",
+        "b. Syntactic Components",
+        "- Dependent Clause:",
+        "  - S: our classroom",
+        "  - V: lacks",
+        "  - O: sufficient learning materials",
+        "- Independent Clause 1:",
+        "  - S: we",
+        "  - V: are requesting",
+        "  - O: additional books",
+        "  - A: from the school administration",
+        "- Independent Clause 2:",
+        "  - S: we",
+        "  - V: hope",
+        "  - O: that our request will receive favorable consideration",
+        "- Noun Clause:",
+        "  - S: our request",
+        "  - V: will receive",
+        "  - O: favorable consideration",
+        "c. Structural Sentence Type: Compound-Complex Sentence"
+      ],
+      "source_structure": "Compound-Complex Sentence",
+      "review_status": "pending",
+      "justifications": [],
+      "review_issues": [
+        "Source analysis mapping and adviser review required",
+        "Three approved justifications required"
+      ]
+    }
+  ]
+}

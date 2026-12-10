@@ -43,7 +43,17 @@ Ownership is a review/merge boundary, not permission to bypass interface review.
 - `src/gameplay/`: scene-specific adapters only; no authoritative scoring or validation.
 - `data/lessons/`: versioned bundled lessons and development fixtures.
 
-Phase 01 will add a source-to-draft ingestion boundary and scoped domain models. Ingestion must preserve original text, annotations, provenance and unresolved issues, with deterministic IDs from `docs/content/SOURCE_REGISTER.md`; it must not infer grammar. Validators distinguish draft diagnostics from the stricter publication gate. Repositories store immutable published versions and recoverable local edits; teacher preview does not write student progress. Rendering must support scrolling, wrapping, and linked discontinuous spans, with a scope selection strategy reviewed against the supplied corpus. Developer 1 owns transformation/validation; Developer 2 owns readable interaction and layout, with joint review.
+Phase 01 provides source-to-draft ingestion, explicitly validated dictionary models, independent answer validation, round state and two-generation local storage. Source annotation mapping and approval are still pending. Rendering must support scrolling, wrapping, and linked discontinuous spans, with a scope selection strategy reviewed against the supplied corpus. Developer 1 owns transformation/validation; Developer 2 owns readable interaction and layout, with joint review.
+
+## UI developer interfaces
+
+- `LessonRepository.new(base = "user://store")`: `load_bundled(path)`, `save_custom(lesson)`, `load_custom(id)`, `load_version(id, version)` return dictionaries with `ok`, `data` or `error`; current-lesson loads include `diagnostics`. Approved versions are archived immutably; a later draft uses a higher version. Bundled access is read-only. Source drafts are not playable.
+- `ContentValidator.new().validate(lesson, publish = false)` returns an array of diagnostic strings; an empty array means the requested structural checks pass, not that an adviser has approved the content.
+- `AnswerValidator` offers `check_clause(exercise, answer)`, `check_structure(exercise, answer)`, `check_components(exercise, assignments)`, and `check_justification(question, choice_id)`. Component assignments contain `scope_id`, `role`, `ranges`; results include correctness, canonical correction, per-item results and extra count.
+- `RoundSession.new()` exposes `start(lesson, level_id, exercise_id, attempt_id, preview = false)`, `submit_answer(value)`, `submit_justification(choice_id)`, `interrupt("timed_out" | "abandoned")`, `finalize()` and `snapshot()`. Commands return `{ok, state, stage}` plus feedback or error. States are `uninitialized`, `answer`, `justification`, `review`, `completed`, `timed_out`, and `abandoned`. Passing `preview=true` permits structurally valid unapproved fixtures; real student rounds require publication validation. Snapshots and input are copied; snapshots contain answer keys and UI must not show them before submission.
+- `VersionedStore.new(base).write(kind, id, data)` and `.read(kind, id)` support `lessons`, `progress`, `attempts` and `settings` namespaces, returning `ok`, `generation`, `data`, `recovered` or `error`. Save attempts explicitly; the controller does not write player data. There is no automatic timer, pause/resume, scoring, unlock, or recovery UI yet.
+
+Source-draft-to-playable mapping, annotation edit invalidation, human review capture and teacher preview orchestration are still pending. Archiving a published version and updating the current version are two separate writes; a failure can leave a valid archived version without changing the current version, which callers must report.
 
 ## Asset boundary
 
