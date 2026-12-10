@@ -4,7 +4,7 @@ Offline Android portrait educational tile-puzzle adventure for Grade 7 sentence 
 
 ## Current status
 
-Phase 01 foundations include draft corpus ingestion, validation, a scene-independent round controller and local versioned storage. The Godot 4.6 Compatibility-renderer project has a portrait shell. There is no playable student UI, approved lesson, complete Teacher Mode or Android build.
+The debug-only development preview plays a synthetic exercise through all three stages, mandatory reasoning, review and results. The normal student route still has no approved lesson; Teacher Mode and an Android build remain incomplete.
 
 Read [DESIGN.md](DESIGN.md), then the documents in [`docs/`](docs/), before changing the project. Persistent contributor instructions are in [AGENTS.md](AGENTS.md).
 
@@ -23,7 +23,7 @@ Set `GODOT_BIN` or pass `-GodotPath` to the smoke script on another machine.
 
 To regenerate the Phase 02 derivatives (requires Pillow): `python syntaxtiles/tools/process_assets.py`. Source art is retained in `Assets/` and mirrored to `assets_raw/`. Inspect `docs/asset_audit/processed_manifest.json` and its warnings. For a development-only gallery, run Godot with `--path syntaxtiles res://tools/gallery/ComponentGallery.tscn`; it is not linked from the student shell.
 
-In a debug build, run the project and choose **Development Preview (Stages 1–2)** from the menu, or launch `Godot --path syntaxtiles res://tools/preview/Stage1Preview.tscn`. The preview uses a clearly labeled, unapproved synthetic fixture and does not publish or save student results; it is disabled in release builds. The normal Start Game route remains blocked until an approved lesson and active-lesson selection exist. In Stage 2, select a word, or tap the first and last words of a phrase, and drag a role tile above a selected word. For discontinuous groups, select one segment, choose **Add part**, then select another segment before dropping the tile. Tap a placed label before choosing Remove; drag it onto a new selection to reposition it.
+In a debug build, run the project and choose **Development Preview (Stages 1–3)** from the menu, or launch `Godot --path syntaxtiles res://tools/preview/Stage1Preview.tscn`. The preview uses a clearly labeled, unapproved synthetic fixture, stores its attempts separately in `user://development_rounds`, and is disabled in release builds. The normal Start Game route remains blocked until an approved lesson and active-lesson selection exist. In Stage 2, select a word, or tap the first and last words of a phrase, and drag a role tile above a selected word. For discontinuous groups, select one segment, choose **Add part**, then select another segment before dropping the tile. Tap a placed label before choosing Remove; drag it onto a new selection to reposition it. Stage 3 uses a wider structure tile. After all three reasons, review your work and choose Check Answers to save results.
 
 ## Verified environment - 2026-12-11
 

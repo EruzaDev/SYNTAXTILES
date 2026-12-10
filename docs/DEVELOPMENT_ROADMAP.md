@@ -7,9 +7,8 @@
 | 02 - Asset/UI foundations | Process approved art, reusable components, drag controller and development gallery | In progress: desktop checks pass; polish and Android device acceptance remain |
 | 03 - Student round: clauses | Integrate Stage 1 tile input/feedback and mandatory justification with the round controller | Development preview and automated tests implemented; desktop mouse and Android device checks remain |
 | 04 - Component identification | Stage 2 scoped spans, placement editing, feedback and mandatory justification | Development preview and automated checks implemented; real-device acceptance pending |
-| 04c - Structure and review | Stage 3, final review, one-time finalization | Round-state and validator tests |
-| 04b - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |
-| 05 - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |
+| 05 - Complete round | Stage 3, timer, review, configurable scoring, results, retry and local progress | Development preview and automated tests implemented; policy approval, visual and physical-device acceptance remain |
+| Later - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |
 | 06 - Visual and accessibility polish | Approved art ingestion, reusable 2.5D components, audio, reduced motion, responsive screens | Stitch comparison and device review |
 | 07 - Android release | Shared toolchain, signing process, Android export, device matrix, handover | Reproducible signed release candidate |
 
