@@ -1,5 +1,13 @@
 # Development Status
 
+## Phase 03 - Stage 1 development vertical slice
+
+Implemented in the separate `feat/phase-03-stage-one` worktree: an illustrated gameplay board, HUD/countdown/score, stage tray, sentence board, clause slot, physical three-tile bank, and a mandatory textured reasoning dialog. A valid drop submits once to the existing `RoundSession`; original answer and retries remain in its attempt snapshot. Correct/incorrect feedback precedes correction and mandatory justification. Correct justification locks Stage 1 and shows a Stage 2 placeholder. Drag is disabled during modal feedback; duplicate/stale events and timeout are guarded.
+
+The standalone preview uses a labeled synthetic development fixture and never publishes it. The fixture's new sample reasoning is unapproved. Normal student Start Game stays blocked until an approved lesson and active-lesson selection exist. No student attempt is persisted by the preview. Score values are provisional defaults with lesson overrides; no final score/reward implementation is claimed. The timer currently stops at the Stage 2 placeholder, and background/pause policy requires approval.
+
+Verification: `scripts/run-tests.ps1` passed smoke, Phase 01 (38), Phase 02 (44), and Phase 03 (20) headless checks; the Phase 03 test simulates desktop mouse events including invalid and correct/incorrect drops, retries, locks, duplication and timeout. Four Python tests passed via `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Windows renderer captures at 320×568 and 390×844 were visually inspected; the short-screen reasoning list scrolls. A real desktop-mouse interaction test and Android test remain unperformed. No adb/Android SDK was found. Development approval, visual polish against Stitch, Android touch/gesture performance, and small-screen accessibility still require human review.
+
 ## Phase 02 - Asset processing and UI components
 
 Status: in progress; component foundations and asset processing are implemented, but production polish and physical-device acceptance remain open.

@@ -5,9 +5,9 @@
 | 00 - Foundation | Repository audit, docs, portrait shell, navigation boundary, smoke test | Complete; see `DEVELOPMENT_STATUS.md` |
 | 01 - Content core | Four source-preserving JSON drafts, scoped/discontinuous models, validation, round contracts and local repository | Foundations implemented and tested; source annotations still need structured mapping and review workflow completion |
 | 02 - Asset/UI foundations | Process approved art, reusable components, drag controller and development gallery | In progress: desktop checks pass; polish and Android device acceptance remain |
-| 02b - Student round: clauses | Integrate Stage 1 tile input/feedback and justification with the round controller | Unit tests plus manual touch check |
-| 03 - Components and structure | Stage 2 spans/undo/reset, Stage 3, final review, one-time finalization | Round-state and validator tests |
-| 04 - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |
+| 03 - Student round: clauses | Integrate Stage 1 tile input/feedback and mandatory justification with the round controller | Development preview and automated tests implemented; desktop mouse and Android device checks remain |
+| 04 - Components and structure | Stage 2 spans/undo/reset, Stage 3, final review, one-time finalization | Round-state and validator tests |
+| 04b - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |
 | 05 - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |
 | 06 - Visual and accessibility polish | Approved art ingestion, reusable 2.5D components, audio, reduced motion, responsive screens | Stitch comparison and device review |
 | 07 - Android release | Shared toolchain, signing process, Android export, device matrix, handover | Reproducible signed release candidate |

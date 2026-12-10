@@ -23,6 +23,8 @@ Set `GODOT_BIN` or pass `-GodotPath` to the smoke script on another machine.
 
 To regenerate the Phase 02 derivatives (requires Pillow): `python syntaxtiles/tools/process_assets.py`. Source art is retained in `Assets/` and mirrored to `assets_raw/`. Inspect `docs/asset_audit/processed_manifest.json` and its warnings. For a development-only gallery, run Godot with `--path syntaxtiles res://tools/gallery/ComponentGallery.tscn`; it is not linked from the student shell.
 
+The isolated Stage 1 development preview can be launched with `Godot --path syntaxtiles res://tools/preview/Stage1Preview.tscn`. It uses a clearly labeled, unapproved synthetic fixture and does not publish or save student results. The normal Start Game route remains blocked until an approved lesson and active-lesson selection exist.
+
 ## Verified environment - 2026-12-11
 
 | Tool | Result |

@@ -12,6 +12,8 @@ python -m unittest discover -s syntaxtiles/tests -p test_source_drafts.py -v
 
 The smoke test verifies pure navigation-state behavior and that the boot scene instantiates with its router. Run it after every change to the shell, startup scene, or navigation boundary.
 
+Phase 03's `Phase03Test.gd` exercises the Stage 1 development preview using synthetic mouse events: valid and invalid drops, original/corrected answers, required justification retries, duplicate/stale input, stage locking, scoring overrides and timeout. These checks do not establish physical mouse or Android touch behavior. Run `res://tools/preview/Stage1Preview.tscn` with Godot to perform interactive acceptance and compare Stage 1 and the justification dialog against Stitch. Capture-based checks have covered 320×568 and 390×844, but text wrapping, scrolling, gesture handling, and visual fidelity still need a human device review.
+
 ## Later automated coverage
 
 - T17 corpus parity: exactly 20 unique exercise IDs, four topics of five, 5/4/4/7 source structures, and exact source sentence wording; verify all source analyses survive ingestion with provenance.

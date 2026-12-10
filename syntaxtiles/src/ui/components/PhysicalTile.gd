@@ -27,6 +27,7 @@ func set_visual_state(state: String) -> void:
 	if state not in ["resting", "pressed", "lifted", "dragging", "hovering", "snapped", "correct", "incorrect", "disabled", "locked"]:
 		return
 	visual_state = state
+	queue_redraw()
 	if not is_inside_tree(): return
 	if _motion: _motion.kill()
 	var tint := Color.WHITE
@@ -45,3 +46,13 @@ func set_visual_state(state: String) -> void:
 		_motion.chain().tween_property(texture, "position:x", 6.0, 0.05)
 		_motion.chain().tween_property(texture, "position:x", -6.0, 0.05)
 		_motion.chain().tween_property(texture, "position:x", 0.0, 0.05)
+
+
+func _draw() -> void:
+	if visual_state not in ["correct", "incorrect"]: return
+	var glow := StyleBoxFlat.new()
+	glow.bg_color = Color(0.1, 0.8, 0.2, 0.2) if visual_state == "correct" else Color(0.9, 0.1, 0.1, 0.2)
+	glow.shadow_color = Color(0.2, 1.0, 0.3, 0.8) if visual_state == "correct" else Color(1.0, 0.15, 0.15, 0.8)
+	glow.shadow_size = 12
+	glow.set_corner_radius_all(20)
+	draw_style_box(glow, Rect2(Vector2(4, 4), size - Vector2(8, 8)))
