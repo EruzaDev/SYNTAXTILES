@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://src/ui/components/SentenceBoard.tscn" id="1"]
+[node name="GameDialog" instance=ExtResource("1")]
+custom_minimum_size = Vector2(320, 220)

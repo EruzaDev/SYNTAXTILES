@@ -1,0 +1,972 @@
+{
+  "version": 1,
+  "source_count": 34,
+  "settings": {
+    "max_size": 1024,
+    "padding": 8,
+    "grid_sheet": null,
+    "grid": null
+  },
+  "assets": [
+    {
+      "source": "Assets/backgrounds/Emerald Meadows at Morning Light.png",
+      "raw": "assets_raw/backgrounds/Emerald Meadows at Morning Light.png",
+      "output": "syntaxtiles/assets/backgrounds/emerald_meadows_at_morning_light.png",
+      "source_sha256": "6015be6490e6f8238aef5cd0cffa4b36112d941ad0102205f298c275c330593e",
+      "source_size": [
+        941,
+        1672
+      ],
+      "output_size": [
+        576,
+        1024
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "transparent_border_minima": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "nontransparent_border_fraction": 1.0
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "raw": "assets_raw/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/boards/glossy_puzzle_game_ui_asset_sheet.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "output_size": [
+        1024,
+        770
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0203
+    },
+    {
+      "source": "Assets/boards, button/level-button1.png",
+      "raw": "assets_raw/boards, button/level-button1.png",
+      "output": "syntaxtiles/assets/boards/level_button1.png",
+      "source_sha256": "799744c5c4e8231696f6fab6b2c8b49d492c81e3069b5cb88993e2ea6a1cdc8a",
+      "source_size": [
+        768,
+        448
+      ],
+      "output_size": [
+        709,
+        380
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0
+    },
+    {
+      "source": "Assets/boards, button/level-button2.png",
+      "raw": "assets_raw/boards, button/level-button2.png",
+      "output": "syntaxtiles/assets/boards/level_button2.png",
+      "source_sha256": "5e7de16753b6a3ef92f877f61533553d3052a44419849dd5dd4cea0a51ce1ba8",
+      "source_size": [
+        768,
+        432
+      ],
+      "output_size": [
+        710,
+        369
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0
+    },
+    {
+      "source": "Assets/boards, button/Polished Wooden Puzzle UI Sprite Sheet.png",
+      "raw": "assets_raw/boards, button/Polished Wooden Puzzle UI Sprite Sheet.png",
+      "output": "syntaxtiles/assets/boards/polished_wooden_puzzle_ui_sprite_sheet.png",
+      "source_sha256": "bc6427e202e38b63f2eb851592cb6996afd306a999eb572164e869dfcfa5f39a",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "output_size": [
+        1024,
+        728
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.1404
+    },
+    {
+      "source": "Assets/icons/book.png",
+      "raw": "assets_raw/icons/book.png",
+      "output": "syntaxtiles/assets/rewards/book.png",
+      "source_sha256": "c7aa394dd3a4242f7a16f48c97e600a099a3caa45cff7d6265ef2acdedafccf2",
+      "source_size": [
+        424,
+        340
+      ],
+      "output_size": [
+        416,
+        355
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0131
+    },
+    {
+      "source": "Assets/icons/bronze_medal.png",
+      "raw": "assets_raw/icons/bronze_medal.png",
+      "output": "syntaxtiles/assets/rewards/bronze_medal.png",
+      "source_sha256": "7a39175234826f4653c4e9d02450a4fd1d771ee702e8387fd076d91ef4c88a6e",
+      "source_size": [
+        374,
+        354
+      ],
+      "output_size": [
+        390,
+        369
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0474
+    },
+    {
+      "source": "Assets/icons/crown.png",
+      "raw": "assets_raw/icons/crown.png",
+      "output": "syntaxtiles/assets/rewards/crown.png",
+      "source_sha256": "738184ebb74b06e2dbe98d1b3f135519f872ea8133619d5e49e15d9b4c720433",
+      "source_size": [
+        409,
+        395
+      ],
+      "output_size": [
+        413,
+        372
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0
+    },
+    {
+      "source": "Assets/icons/Glossy Achievement Icon Collection.png",
+      "raw": "assets_raw/icons/Glossy Achievement Icon Collection.png",
+      "output": "syntaxtiles/assets/rewards/glossy_achievement_icon_collection.png",
+      "source_sha256": "4852e96c802044f80003296ed57f47ab502f4662ddcd10df9d169fe861f6505d",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "output_size": [
+        1024,
+        770
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0103
+    },
+    {
+      "source": "Assets/icons/gold_medal.png",
+      "raw": "assets_raw/icons/gold_medal.png",
+      "output": "syntaxtiles/assets/rewards/gold_medal.png",
+      "source_sha256": "22198fa8b802319ee329fab582977b82fd1f673c5354fbdefbbcd4376bb3b58f",
+      "source_size": [
+        342,
+        363
+      ],
+      "output_size": [
+        349,
+        351
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0
+    },
+    {
+      "source": "Assets/icons/lightning_badge2.png",
+      "raw": "assets_raw/icons/lightning_badge2.png",
+      "output": "syntaxtiles/assets/rewards/lightning_badge2.png",
+      "source_sha256": "600cd910fd7604df218357c3ba43e6a43d21917aa53a7af06a6b739ba6dd3c9f",
+      "source_size": [
+        367,
+        351
+      ],
+      "output_size": [
+        383,
+        341
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0258
+    },
+    {
+      "source": "Assets/icons/puzzle_badge3.png",
+      "raw": "assets_raw/icons/puzzle_badge3.png",
+      "output": "syntaxtiles/assets/rewards/puzzle_badge3.png",
+      "source_sha256": "0701236e87eb12157ea00c4ede007e38f13ff0d6ca3edb2145bd4c1e92f9c76b",
+      "source_size": [
+        284,
+        379
+      ],
+      "output_size": [
+        299,
+        375
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0211
+    },
+    {
+      "source": "Assets/icons/shield_badge1.png",
+      "raw": "assets_raw/icons/shield_badge1.png",
+      "output": "syntaxtiles/assets/rewards/shield_badge1.png",
+      "source_sha256": "d460ea73abd5442631e6347325b1b5938ca548ad6ea37e042d2b1c5a86078241",
+      "source_size": [
+        356,
+        377
+      ],
+      "output_size": [
+        361,
+        346
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0205
+    },
+    {
+      "source": "Assets/icons/silver_medal.png",
+      "raw": "assets_raw/icons/silver_medal.png",
+      "output": "syntaxtiles/assets/rewards/silver_medal.png",
+      "source_sha256": "b2c2830b45ae34cd73d440eeb9dc204e07bf0c1d6f040d22a52e2dd645fdb3ed",
+      "source_size": [
+        338,
+        372
+      ],
+      "output_size": [
+        347,
+        362
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0134
+    },
+    {
+      "source": "Assets/icons/star_silver2.png",
+      "raw": "assets_raw/icons/star_silver2.png",
+      "output": "syntaxtiles/assets/rewards/star_silver2.png",
+      "source_sha256": "558aa7a95dac1f5881efdb326c01a4242986709e69aff673d2db46a1b3d539f8",
+      "source_size": [
+        337,
+        365
+      ],
+      "output_size": [
+        351,
+        361
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0
+    },
+    {
+      "source": "Assets/icons/star_wooden_blank3.png",
+      "raw": "assets_raw/icons/star_wooden_blank3.png",
+      "output": "syntaxtiles/assets/rewards/star_wooden_blank3.png",
+      "source_sha256": "fc98df3e8386eac992e3a446e858bcb609ad6246f1aa5a02688a019cf89dc939",
+      "source_size": [
+        325,
+        351
+      ],
+      "output_size": [
+        336,
+        354
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0059
+    },
+    {
+      "source": "Assets/icons/star_yellow1.png",
+      "raw": "assets_raw/icons/star_yellow1.png",
+      "output": "syntaxtiles/assets/rewards/star_yellow1.png",
+      "source_sha256": "9e1c73886fa4228790b2116e218212ce20af5245d766fcb62e990c3cd1182b7e",
+      "source_size": [
+        395,
+        359
+      ],
+      "output_size": [
+        411,
+        375
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0279
+    },
+    {
+      "source": "Assets/icons/trophy.png",
+      "raw": "assets_raw/icons/trophy.png",
+      "output": "syntaxtiles/assets/rewards/trophy.png",
+      "source_sha256": "0b2d6757720f3df67031f26d40c38ea30a3780321bb1cc4237acda6129dbe23b",
+      "source_size": [
+        405,
+        379
+      ],
+      "output_size": [
+        393,
+        387
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0466
+    },
+    {
+      "source": "Assets/level_map/level-bg1.png",
+      "raw": "assets_raw/level_map/level-bg1.png",
+      "output": "syntaxtiles/assets/level_map/level_bg1.png",
+      "source_sha256": "2a21f7857f30537544cc53ac2d4957fe3543f1ab8a5b6d3c4db9b23d40eb0772",
+      "source_size": [
+        992,
+        2384
+      ],
+      "output_size": [
+        426,
+        1024
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "transparent_border_minima": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "nontransparent_border_fraction": 1.0
+    },
+    {
+      "source": "Assets/level_map/level-bg2.png",
+      "raw": "assets_raw/level_map/level-bg2.png",
+      "output": "syntaxtiles/assets/level_map/level_bg2.png",
+      "source_sha256": "fc3d57325b9f2ec1caaf88edb6f60f172a6cfc77f2665ba3051175a3bcd08a34",
+      "source_size": [
+        992,
+        2384
+      ],
+      "output_size": [
+        426,
+        1024
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "transparent_border_minima": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "nontransparent_border_fraction": 1.0
+    },
+    {
+      "source": "Assets/logo/Glossy SyntaxTiles Puzzle Logo.png",
+      "raw": "assets_raw/logo/Glossy SyntaxTiles Puzzle Logo.png",
+      "output": "syntaxtiles/assets/branding/glossy_syntaxtiles_puzzle_logo.png",
+      "source_sha256": "19d4b4b36c450551c4294c9ae72e0983b064f8675c9df125a1a5e84550da6740",
+      "source_size": [
+        2172,
+        724
+      ],
+      "output_size": [
+        1024,
+        346
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0642
+    },
+    {
+      "source": "Assets/tiles/clauses/Glossy Independent Clause Tile.png",
+      "raw": "assets_raw/tiles/clauses/Glossy Independent Clause Tile.png",
+      "output": "syntaxtiles/assets/clauses/glossy_independent_clause_tile.png",
+      "source_sha256": "8ed9d339ef68f639db2f2ba54ae5b31b20308d6b95cc24827e72bd5fb8557aeb",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        921,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0094
+    },
+    {
+      "source": "Assets/tiles/clauses/Glossy Purple Dependent Clause Tile.png",
+      "raw": "assets_raw/tiles/clauses/Glossy Purple Dependent Clause Tile.png",
+      "output": "syntaxtiles/assets/clauses/glossy_purple_dependent_clause_tile.png",
+      "source_sha256": "6d8403eeb57c57554de3538177f2191a0147b7e91b9b949877bf8f2a94a60404",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        932,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.007
+    },
+    {
+      "source": "Assets/tiles/clauses/IC + DC Both Tile.png",
+      "raw": "assets_raw/tiles/clauses/IC + DC Both Tile.png",
+      "output": "syntaxtiles/assets/clauses/ic_dc_both_tile.png",
+      "source_sha256": "9272010010aea08555db65e65a7da6dca2aed5dcc35d45eb48f6e17a621026fb",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1016,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0006
+    },
+    {
+      "source": "Assets/tiles/components/Glossy Blue Subject Tile.png",
+      "raw": "assets_raw/tiles/components/Glossy Blue Subject Tile.png",
+      "output": "syntaxtiles/assets/components/glossy_blue_subject_tile.png",
+      "source_sha256": "5e3bff528715c529b4c8e9f275ee18b1314ce56be1afaa14c9118caeebd713e8",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1024,
+        981
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0038
+    },
+    {
+      "source": "Assets/tiles/components/Glossy Golden Verb Tile.png",
+      "raw": "assets_raw/tiles/components/Glossy Golden Verb Tile.png",
+      "output": "syntaxtiles/assets/components/glossy_golden_verb_tile.png",
+      "source_sha256": "5df6c4528123dcb4812a23c747bc220104dde20396415f826a3aea5d0a505c12",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1008,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0883
+    },
+    {
+      "source": "Assets/tiles/components/Glossy Pink Complement Tile.png",
+      "raw": "assets_raw/tiles/components/Glossy Pink Complement Tile.png",
+      "output": "syntaxtiles/assets/components/glossy_pink_complement_tile.png",
+      "source_sha256": "6601dd08ce91457e1fea0d9f72efd17a3b8aa00a0af4e3c73f4743d10365b620",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        869,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.002
+    },
+    {
+      "source": "Assets/tiles/components/Glossy Purple Object Tile.png",
+      "raw": "assets_raw/tiles/components/Glossy Purple Object Tile.png",
+      "output": "syntaxtiles/assets/components/glossy_purple_object_tile.png",
+      "source_sha256": "26bf291d4b492eed6dbfb7a7f39be76d78e2116e5feadeb76ae7c474b66b6cf7",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1024,
+        1015
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0165
+    },
+    {
+      "source": "Assets/tiles/components/Glossy Teal Adverbial Grammar Tile.png",
+      "raw": "assets_raw/tiles/components/Glossy Teal Adverbial Grammar Tile.png",
+      "output": "syntaxtiles/assets/components/glossy_teal_adverbial_grammar_tile.png",
+      "source_sha256": "09225bfa6f31192a6c4664a74559feb2933f1972448d993af395f9611ca92684",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1005,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0008
+    },
+    {
+      "source": "Assets/tiles/Glossy Colorful Game Tile Set.png",
+      "raw": "assets_raw/tiles/Glossy Colorful Game Tile Set.png",
+      "output": "syntaxtiles/assets/icons/glossy_colorful_game_tile_set.png",
+      "source_sha256": "08986c5815eba324ef7135e8a0ac53abb81f50c88027e8e9891e6fea4d4950be",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "output_size": [
+        1024,
+        714
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0094
+    },
+    {
+      "source": "Assets/tiles/structures/Complex Sentence Structure Badge.png",
+      "raw": "assets_raw/tiles/structures/Complex Sentence Structure Badge.png",
+      "output": "syntaxtiles/assets/structures/complex_sentence_structure_badge.png",
+      "source_sha256": "bcdcbc6390527cc816f890be20e79d4a7af7d54f88b49a283a38763699b98a81",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "output_size": [
+        1024,
+        656
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0
+    },
+    {
+      "source": "Assets/tiles/structures/Glossy Compound Puzzle Tile.png",
+      "raw": "assets_raw/tiles/structures/Glossy Compound Puzzle Tile.png",
+      "output": "syntaxtiles/assets/structures/glossy_compound_puzzle_tile.png",
+      "source_sha256": "1276f32889d3c47da6cf69290722e17396bce42330edec98703cce01ef8fbd88",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1024,
+        1020
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0004
+    },
+    {
+      "source": "Assets/tiles/structures/Glossy Compound-Complex Puzzle Tile.png",
+      "raw": "assets_raw/tiles/structures/Glossy Compound-Complex Puzzle Tile.png",
+      "output": "syntaxtiles/assets/structures/glossy_compound_complex_puzzle_tile.png",
+      "source_sha256": "ced364d7f6d6bcc3a4c8db33014a107deffc54187be7084845275c96d117d5fb",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "output_size": [
+        1024,
+        683
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0051
+    },
+    {
+      "source": "Assets/tiles/structures/Glossy Sapphire “Simple” Syntax Tile.png",
+      "raw": "assets_raw/tiles/structures/Glossy Sapphire “Simple” Syntax Tile.png",
+      "output": "syntaxtiles/assets/structures/glossy_sapphire_simple_syntax_tile.png",
+      "source_sha256": "c7a93d7329a3a6ba8b6c1c047ada7e002238fb1ca2126de872b3efddb099b118",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "output_size": [
+        1024,
+        679
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "transparent_border_minima": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nontransparent_border_fraction": 0.0094
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/boards/board.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "region": [
+        30,
+        0,
+        1414,
+        375
+      ],
+      "output_size": [
+        1024,
+        291
+      ]
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/boards/ribbon.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "region": [
+        95,
+        380,
+        1355,
+        542
+      ],
+      "output_size": [
+        1024,
+        146
+      ]
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/justification/reason_neutral.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "region": [
+        42,
+        553,
+        710,
+        700
+      ],
+      "output_size": [
+        684,
+        163
+      ]
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/justification/reason_selected.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "region": [
+        735,
+        553,
+        1407,
+        700
+      ],
+      "output_size": [
+        688,
+        163
+      ]
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/boards/icon_button.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "region": [
+        25,
+        875,
+        240,
+        1085
+      ],
+      "output_size": [
+        229,
+        226
+      ]
+    },
+    {
+      "source": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png",
+      "output": "syntaxtiles/assets/boards/green_button.png",
+      "source_sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23",
+      "region": [
+        240,
+        880,
+        740,
+        1085
+      ],
+      "output_size": [
+        516,
+        197
+      ]
+    },
+    {
+      "source": "Assets/boards, button/level-button2.png",
+      "output": "syntaxtiles/assets/level_map/node_current.png",
+      "source_sha256": "5e7de16753b6a3ef92f877f61533553d3052a44419849dd5dd4cea0a51ce1ba8",
+      "region": [
+        512,
+        216,
+        768,
+        432
+      ],
+      "output_size": [
+        230,
+        185
+      ]
+    }
+  ],
+  "warnings": [
+    "boards, button/Polished Wooden Puzzle UI Sprite Sheet.png: 14% of border is non-transparent; inspect background and crop",
+    "fonts: source absent or not yet separated",
+    "audio: source absent or not yet separated"
+  ]
+}

@@ -9,4 +9,6 @@ if (-not (Test-Path -LiteralPath $GodotPath)) { throw "Godot not found: $GodotPa
 & $GodotPath --headless --path $projectPath --script res://tests/HeadlessSmokeTest.gd
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $GodotPath --headless --path $projectPath --script res://tests/Phase01Test.gd
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $GodotPath --headless --path $projectPath --script res://tests/Phase02Test.gd
 exit $LASTEXITCODE

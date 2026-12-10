@@ -4,7 +4,8 @@
 | --- | --- | --- |
 | 00 - Foundation | Repository audit, docs, portrait shell, navigation boundary, smoke test | Complete; see `DEVELOPMENT_STATUS.md` |
 | 01 - Content core | Four source-preserving JSON drafts, scoped/discontinuous models, validation, round contracts and local repository | Foundations implemented and tested; source annotations still need structured mapping and review workflow completion |
-| 02 - Student round: clauses | Immutable round snapshot, Stage 1 tile input/feedback, justification flow | Unit tests plus manual touch check |
+| 02 - Asset/UI foundations | Process approved art, reusable components, drag controller and development gallery | In progress: desktop checks pass; polish and Android device acceptance remain |
+| 02b - Student round: clauses | Integrate Stage 1 tile input/feedback and justification with the round controller | Unit tests plus manual touch check |
 | 03 - Components and structure | Stage 2 spans/undo/reset, Stage 3, final review, one-time finalization | Round-state and validator tests |
 | 04 - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |
 | 05 - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |

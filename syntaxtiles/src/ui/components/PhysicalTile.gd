@@ -1,0 +1,47 @@
+extends Control
+
+signal activated(tile: Control)
+
+@export_file("*.png") var artwork: String = "":
+	set(value):
+		artwork = value
+		if is_inside_tree(): _refresh_texture()
+@export var tile_id := "tile"
+@export var interaction_enabled := true
+
+@onready var texture: TextureRect = $Texture
+var visual_state := "resting"
+var _motion: Tween
+
+
+func _ready() -> void:
+	add_to_group("physical_tiles")
+	_refresh_texture()
+
+
+func _refresh_texture() -> void:
+	if not artwork.is_empty(): texture.texture = load(artwork)
+
+
+func set_visual_state(state: String) -> void:
+	if state not in ["resting", "pressed", "lifted", "dragging", "hovering", "snapped", "correct", "incorrect", "disabled", "locked"]:
+		return
+	visual_state = state
+	if not is_inside_tree(): return
+	if _motion: _motion.kill()
+	var tint := Color.WHITE
+	var target := Vector2.ONE
+	match state:
+		"pressed": target = Vector2(0.97, 0.97)
+		"lifted", "dragging", "hovering": target = Vector2(1.08, 1.08)
+		"correct": tint = Color(0.65, 1.0, 0.70)
+		"incorrect": tint = Color(1.0, 0.55, 0.55)
+		"disabled", "locked": tint = Color(0.55, 0.55, 0.55)
+	pivot_offset = size / 2.0
+	_motion = create_tween().set_parallel(true)
+	_motion.tween_property(self, "scale", target, 0.12)
+	_motion.tween_property(self, "modulate", tint, 0.12)
+	if state == "incorrect":
+		_motion.chain().tween_property(texture, "position:x", 6.0, 0.05)
+		_motion.chain().tween_property(texture, "position:x", -6.0, 0.05)
+		_motion.chain().tween_property(texture, "position:x", 0.0, 0.05)

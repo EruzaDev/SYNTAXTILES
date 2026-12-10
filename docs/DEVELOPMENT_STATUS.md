@@ -1,5 +1,14 @@
 # Development Status
 
+## Phase 02 - Asset processing and UI components
+
+Status: in progress; component foundations and asset processing are implemented, but production polish and physical-device acceptance remain open.
+
+- `python syntaxtiles/tools/process_assets.py` preserved 34 originals under `assets_raw/` and generated 41 PNG derivatives (34 whole-image derivatives plus seven source-sheet regions), a source contact sheet and `docs/asset_audit/processed_manifest.json`. Source originals under `Assets/` were not changed. The pipeline supports optional `--grid-sheet` and `--grid CxR` slicing. It reports a painted background on the polished wooden sheet and missing fonts/audio.
+- Seventeen requested component scenes and a standalone gallery exist. The twelve gameplay tile artworks are represented. Sentence text and reasoning labels remain editable Godot text. The visual layer emits placement intentions and does not grade answers. See `ARCHITECTURE.md` for component APIs and incompleteness.
+- `scripts/run-tests.ps1`: smoke passed, Phase 01 38 checks passed, Phase 02 44 checks passed. `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`: four tests passed. Godot gallery rendered at 320×568, 360×800 and 390×844 on Windows; images were inspected and the sentence board was adjusted to allow scrolling. These are desktop captures and synthetic events, not Android device results.
+- Still required: refine the structural component scenes to match Stitch (especially HUD, tray, modal, selectable spans, and map states), validate nine-slice assets and long content visually, test real multi-touch and mouse emulation on Android, profile texture memory/frame rate, and confirm approved fonts/audio and asset rights. Android build toolchain and export templates remain unavailable. Gallery controls are not connected to the student shell.
+
 ## Phase 01 - Content and game-system foundations
 
 Implemented: four versioned source-draft JSON files containing all 20 original sentences, source analysis paragraphs, structural classifications, provenance and stable token IDs; four synthetic development exercises covering all sentence structures and S/V/O/C/A; content and answer validators; scene-independent round state; bundled/custom lesson repository and versioned two-slot local storage for lessons, progress, attempts and settings. None of the client content or synthetic questions is adviser-approved. The source drafts are not playable lesson packages.

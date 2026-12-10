@@ -23,4 +23,4 @@ Lift: roughly 120 ms. Snap: roughly 180 ms with a small overshoot. Panels: rough
 
 ## Asset readiness
 
-The inventory contains coherent background, logo, tile, map, icon, and UI-sheet art. It does not contain installed font files, audio, individual pre-sliced UI sprites, a separate dynamic map path/node set, or provenance/license records. These are asset-integration blockers, not permission to replace the style with flat controls.
+The source inventory contains background, logo, all twelve gameplay tile artworks, map art, reward icons and UI sheets. Phase 02 produces a separate manifest at `docs/asset_audit/processed_manifest.json` and an original-image contact sheet. All 34 originals remain under `Assets/` and are mirrored byte-for-byte under `assets_raw/`. Fonts, audio, provenance/license records and a standalone dynamic map path are missing. The polished wooden sprite sheet has a painted background and needs manual extraction or a clean source. Map backgrounds include painted paths; interactive nodes must remain separate.

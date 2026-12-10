@@ -21,6 +21,8 @@ python -m unittest discover -s syntaxtiles/tests -p test_source_drafts.py -v
 
 Set `GODOT_BIN` or pass `-GodotPath` to the smoke script on another machine.
 
+To regenerate the Phase 02 derivatives (requires Pillow): `python syntaxtiles/tools/process_assets.py`. Source art is retained in `Assets/` and mirrored to `assets_raw/`. Inspect `docs/asset_audit/processed_manifest.json` and its warnings. For a development-only gallery, run Godot with `--path syntaxtiles res://tools/gallery/ComponentGallery.tscn`; it is not linked from the student shell.
+
 ## Verified environment - 2026-12-11
 
 | Tool | Result |
