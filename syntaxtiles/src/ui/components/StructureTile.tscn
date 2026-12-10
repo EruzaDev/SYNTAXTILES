@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://src/ui/components/PhysicalTile.tscn" id="1"]
+[node name="StructureTile" instance=ExtResource("1")]
+custom_minimum_size = Vector2(150, 96)
+artwork = "res://assets/structures/glossy_sapphire_simple_syntax_tile.png"
+tile_id = "simple"

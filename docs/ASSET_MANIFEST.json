@@ -6,6 +6,7 @@
   "asset_count": 34,
   "license_status": "unverified_client_provided",
   "integration_status": "source_archive_outside_godot_res_root",
+  "phase_02_processed_manifest": "docs/asset_audit/processed_manifest.json",
   "assets": [
     {"path": "Assets/backgrounds/Emerald Meadows at Morning Light.png", "category": "background", "dimensions": [941, 1672], "sha256_prefix": "6015be6490e6", "intended_use": "portrait scenic backdrop"},
     {"path": "Assets/boards, button/Glossy Puzzle Game UI Asset Sheet.png", "category": "ui_sheet", "dimensions": [1448, 1086], "sha256_prefix": "2532d0c2632b", "intended_use": "wood, ribbon, pills, button, and effect source sheet"},

@@ -13,7 +13,7 @@ An incorrect justification remains in the same justification state, records the 
 
 ## Input and feedback
 
-Primary input is a lifted drag-and-drop tile; a tap-to-select/tap-to-place path must produce the same gameplay command. Stage 2 permits contiguous token spans, repeated role labels, replacement, undo, and reset until submission. Correct feedback combines color with text/icon state; errors shake briefly and corrected answers appear only after original attempts are recorded.
+Primary input is a lifted drag-and-drop tile; a tap-to-select/tap-to-place path must produce the same gameplay command. Stage 2 permits contiguous spans and multiple linked segments for one assignment, scoped overlapping annotations, repeated role labels, replacement, undo, and reset until submission. Correct feedback combines color with text/icon state; errors shake briefly and corrected answers appear only after original attempts are recorded.
 
 ## Visual interaction contract
 

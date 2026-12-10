@@ -20,6 +20,7 @@ Researchers and the thesis adviser own grammar-answer approval. Never invent ans
 - Store bundled lessons under `res://data/`; keep player and teacher data in `user://`; version schemas and use stable IDs.
 - Never commit secrets, private signing keys, generated Android signing material, or personal student data.
 - Never discard another developer's uncommitted work.
+- Follow the engineering document's Git workflow: `main` is reviewed stable release, `develop` is integration, and focused feature branches use reviewed pull requests. Keep commits small and verified; coordinate merges and avoid shared long-lived feature branches.
 
 ## Quality and handoff
 
