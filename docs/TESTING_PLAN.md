@@ -12,6 +12,11 @@ The smoke test verifies pure navigation-state behavior and that the boot scene i
 
 ## Later automated coverage
 
+- T17 corpus parity: exactly 20 unique exercise IDs, four topics of five, 5/4/4/7 source structures, and exact source sentence wording; verify all source analyses survive ingestion with provenance.
+- T18 complex annotations: `ex-07` and `ex-10` discontinuous verb segments, `ex-19` nested scopes and overlaps, repeated words/roles, modifiers and ambiguous labels retain scope without forced mappings or unintended token expansion.
+- T19 publication gate: unsupported schemas, invalid/overlapping range segments, invalid references, stale text, unresolved labels, absent approval, or any missing stage justification block publication; editable drafts retain diagnostics.
+- T20 after content approval: play all 20 exercises through each stage and justification, correct/incorrect paths, review, score, restart and lesson switching. Record build, tester/date, device, observed result and defects.
+- Verify 60 distinct exercise/stage review records and that edits invalidate relevant approvals; ensure approved alternatives alone are accepted. Validate source archive hash and deterministic IDs across repeated ingestion.
 - Lesson schema parsing, migration, validation, and publish gates.
 - Stage answer validation, accepted alternatives, immutable snapshots, duplicate submission protection, and score calculation.
 - Justification retries, timeout/pause policy, one-time finalization, persistence recovery, and progression unlocks.
@@ -20,6 +25,7 @@ The smoke test verifies pure navigation-state behavior and that the boot scene i
 ## Manual verification
 
 - Portrait layouts at small and large target Android screen sizes; no clipped instructional text.
+- Exercise long and nested sentences on small screens with wrapping, scrolling, scope selection, and linked discontinuous segments.
 - Tap, drag, and accessible feedback paths; 48 dp touch-target review.
 - Approved-art comparison against each relevant Stitch screen.
 - Android install/offline/restart/background/device performance checks after toolchain setup.

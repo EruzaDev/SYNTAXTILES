@@ -3,7 +3,7 @@
 | Milestone | Scope | Exit evidence |
 | --- | --- | --- |
 | 00 - Foundation | Repository audit, docs, portrait shell, navigation boundary, smoke test | Complete; see `DEVELOPMENT_STATUS.md` |
-| 01 - Content core | Versioned lesson schema, reviewed development fixture, domain validation, safe local repository | Headless schema/validation tests |
+| 01 - Content core | Ingest all 20 source exercises into four versioned JSON drafts, scoped/discontinuous models, provenance, validation and safe local repository | Corpus parity and draft/publish-gate tests; unresolved content remains draft |
 | 02 - Student round: clauses | Immutable round snapshot, Stage 1 tile input/feedback, justification flow | Unit tests plus manual touch check |
 | 03 - Components and structure | Stage 2 spans/undo/reset, Stage 3, final review, one-time finalization | Round-state and validator tests |
 | 04 - Progression and persistence | Timer policy, scoring configuration, atomic saves, recovery, map data model | Fault/restart tests |
@@ -12,3 +12,5 @@
 | 07 - Android release | Shared toolchain, signing process, Android export, device matrix, handover | Reproducible signed release candidate |
 
 Do not advance a milestone merely because UI appears usable. Required behavior, tests, documentation, and approval dependencies must all be resolved or recorded.
+
+Corpus sign-off is a later release gate: prepare at least 60 justifications and obtain client/adviser approval of every analysis, choice, answer, explanation and hint. Play all approved exercises end-to-end on the actual student system before research release. Milestone names here are project-specific; the engineering document's Phase 04/07/08 labels refer to component interactions, teacher editing and corpus acceptance respectively, and must not be assumed to match this table's numbering.

@@ -43,6 +43,8 @@ Ownership is a review/merge boundary, not permission to bypass interface review.
 - `src/gameplay/`: scene-specific adapters only; no authoritative scoring or validation.
 - `data/lessons/`: versioned bundled lessons and development fixtures.
 
+Phase 01 will add a source-to-draft ingestion boundary and scoped domain models. Ingestion must preserve original text, annotations, provenance and unresolved issues, with deterministic IDs from `docs/content/SOURCE_REGISTER.md`; it must not infer grammar. Validators distinguish draft diagnostics from the stricter publication gate. Repositories store immutable published versions and recoverable local edits; teacher preview does not write student progress. Rendering must support scrolling, wrapping, and linked discontinuous spans, with a scope selection strategy reviewed against the supplied corpus. Developer 1 owns transformation/validation; Developer 2 owns readable interaction and layout, with joint review.
+
 ## Asset boundary
 
 Original art remains at repository `Assets/`, outside `res://`. Phase 00 makes no copy, move, or destructive conversion. Before a visual scene consumes it on Android, agree whether to relocate the approved source assets under `syntaxtiles/assets/`, generate tracked derivatives from a documented source manifest, or make the repository root the Godot project root. The chosen method must retain provenance and avoid duplicate editable masters.

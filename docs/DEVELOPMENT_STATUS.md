@@ -4,6 +4,12 @@
 
 Status: complete on 2026-12-11 (Asia/Manila).
 
+### Client corpus update
+
+Registered 20 source exercises across four topics, with structural distribution 5 simple / 4 compound / 4 complex / 7 compound-complex. Reserved stable IDs and documented a review queue in `docs/content/SOURCE_REGISTER.md`. JSON imports: 0; complete stage justifications: 0 of at least 60; explicit `O/Complement` ambiguities identified: 2; total unresolved annotation issues: not yet counted. No content has been academically approved. Phase 01 will transcribe and validate drafts, not publish them.
+
+The requested engineering document path is absent; the available source is `docs/Soft Eng/SYNTAXTILES_Software_Engineering_Documentation_v0.2.docx`. Its Git policy calls for reviewed stable `main`, integration `develop`, focused feature branches and reviewed pull requests, with no cache, exports, local saves or secrets committed. The source corpus copy in `docs/content/source/` has the same SHA-256 as the original in `docs/sentences/`.
+
 ### Findings
 
 - The Git repository had no commits and all supplied files were untracked. Original content was retained.
@@ -45,4 +51,4 @@ Status: complete on 2026-12-11 (Asia/Manila).
 
 ### Next task
 
-Phase 01: implement the versioned lesson package, schema validator, explicitly unapproved development fixture, and safe local lesson repository with headless tests. Do not implement gameplay or Teacher Mode in that milestone.
+Phase 01: implement source ingestion into 20 versioned, unapproved draft exercises, scoped/discontinuous data, schema validation, review diagnostics, and safe local lesson repository with headless tests. Do not implement gameplay or Teacher Mode in that milestone.

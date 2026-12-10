@@ -50,5 +50,5 @@ syntaxtiles/            Godot project root
 ## Important limitations
 
 - The original art is outside the Godot resource root. Phase 00 keeps it untouched; the next art-integration milestone must use a reviewed, non-destructive ingestion plan.
-- `docs/sentences/sentences.docx` contains 20 candidate exercises, not published lesson data. It has no authored justification questions and still needs adviser approval.
+- `docs/content/source/sentences.docx` is a byte-identical registered copy of the supplied master in `docs/sentences/`. Its 20 source exercises need transcription and adviser review; no lesson JSON or complete justification sets have been published.
 - No Android export is configured because its JDK, SDK, platform tools, and matching Godot export templates are absent.

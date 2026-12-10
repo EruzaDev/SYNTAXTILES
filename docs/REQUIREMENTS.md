@@ -16,6 +16,10 @@ The client brief and `SYNTAXTILES_Software_Engineering_Documentation_v0.2.docx` 
 
 ## Content and safety constraints
 
+- The source corpus is registered in `docs/content/SOURCE_REGISTER.md`: 20 exercises across four formal-letter topics. Its wording and original analyses are authoritative source records, not automatically approved answer keys.
+- Plan four initial lessons with five levels and one exercise per level, driven by editable data. Teacher-created lessons remain possible without rebuilding the app.
+- Preserve nested/non-finite scopes, repeated roles, discontinuous segments, cross-scope overlap, source modifiers, ambiguous labels and explicitly approved alternatives. Long sentences require wrapping and scrolling.
+- Track at least 60 stage-specific justification questions; no generated or authored question, choice, answer, hint or explanation is publishable without client/adviser approval.
 - A normal complete-sentence exercise needs at least one independent clause. Dependent-only fragments require an explicitly approved compatible rule set.
 - Author accepted alternatives rather than inferring them.
 - Changing sentence text invalidates its annotations until reviewed.
