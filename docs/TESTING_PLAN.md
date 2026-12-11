@@ -18,6 +18,8 @@ Phase 03's `Phase03Test.gd` exercises the Stage 1 development preview using synt
 
 `Phase05Test.gd` covers the complete three-stage round, synthetic Stage 3 mouse drag, mandatory justification retry, final review, scoring overrides, duplicate finalization, saved progress, persistent unlocks, timeout races, review/retry, background and manual pause, and unique preview retries. `tools/preview/CaptureStage3.gd` renders Stage 3, review and results at 320×568 and 390×844. Captures are not physical input or Android acceptance tests.
 
+`Phase06Test.gd` covers the publication gate, synthetic approval metadata in an isolated test store, lesson selection, settings reload, stable-ID progress, score-gated unlock/replay, multi-exercise progression, extensible maps, level previews, modal navigation, synthetic Android-back actions, timeout, and tutorial drag/tap interactions. `tools/preview/CaptureStudent.gd` renders student screens and overlays at 320×568 and 390×844; no capture is evidence of physical-device or adviser acceptance.
+
 ## Later automated coverage
 
 - T17 corpus parity: exactly 20 unique exercise IDs, four topics of five, 5/4/4/7 source structures, and exact source sentence wording; verify all source analyses survive ingestion with provenance.

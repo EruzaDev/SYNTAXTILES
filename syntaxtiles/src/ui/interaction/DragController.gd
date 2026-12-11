@@ -156,6 +156,9 @@ func _clear_drag() -> void:
 
 
 func _return_preview(tile: Control) -> void:
+	if Engine.get_meta("syntaxtiles_reduced_motion", false):
+		_preview.visible = false
+		return
 	_preview.set_meta("returning", true)
 	var origin := tile.get_global_transform_with_canvas() * Vector2.ZERO
 	_return_tween = create_tween()

@@ -39,6 +39,11 @@ func set_visual_state(state: String) -> void:
 		"incorrect": tint = Color(1.0, 0.55, 0.55)
 		"disabled", "locked": tint = Color(0.55, 0.55, 0.55)
 	pivot_offset = size / 2.0
+	if Engine.get_meta("syntaxtiles_reduced_motion", false):
+		scale = target
+		modulate = tint
+		texture.position.x = 0
+		return
 	_motion = create_tween().set_parallel(true)
 	_motion.tween_property(self, "scale", target, 0.12)
 	_motion.tween_property(self, "modulate", tint, 0.12)

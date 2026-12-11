@@ -18,6 +18,8 @@ const COMPONENT_STAGE = preload("res://src/ui/gameplay/ComponentStage.gd")
 const SUMMARY = preload("res://src/ui/gameplay/RoundSummary.gd")
 const OUTCOME = preload("res://src/domain/RoundOutcome.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
+const OVERLAY = preload("res://src/ui/gameplay/GameOverlay.gd")
+const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const ART := {"independent": "res://assets/clauses/glossy_independent_clause_tile.png", "dependent": "res://assets/clauses/glossy_purple_dependent_clause_tile.png", "both": "res://assets/clauses/ic_dc_both_tile.png"}
 const STRUCTURE_ART := {"simple": "res://assets/structures/glossy_sapphire_simple_syntax_tile.png", "compound": "res://assets/structures/glossy_compound_puzzle_tile.png", "complex": "res://assets/structures/complex_sentence_structure_badge.png", "compound_complex": "res://assets/structures/glossy_compound_complex_puzzle_tile.png"}
@@ -70,6 +72,8 @@ var _save_error := ""
 var storage_base := ""
 var _pause_button: TextureButton
 var _manual_paused := false
+var _overlay: CanvasLayer
+var _new_unlock := false
 
 
 func _ready() -> void:
@@ -88,6 +92,7 @@ func start_lesson(lesson: Dictionary, level_id: String, exercise_id: String, att
 	var recovery: Dictionary = _archive.reconcile()
 	_exercise = session.snapshot().exercise
 	_sentence.text = _exercise.sentence
+	if Engine.get_meta("syntaxtiles_large_text", false): _sentence.add_theme_font_size_override("font_size", 22)
 	var scoring: Variant = lesson.settings.get("scoring", {})
 	if scoring is Dictionary:
 		if scoring.get("stage_points", 20) is int or scoring.get("stage_points", 20) is float: _stage_points = maxi(0, int(scoring.get("stage_points", 20)))
@@ -105,8 +110,17 @@ func start_lesson(lesson: Dictionary, level_id: String, exercise_id: String, att
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if _dialog.visible and event.is_action_pressed("ui_cancel"):
+	if not event.is_action_pressed("ui_cancel"): return
+	if _dialog.visible:
 		get_viewport().set_input_as_handled()
+		return
+	if _overlay.visible:
+		if _overlay.kind == "pause": _toggle_pause()
+		elif _overlay.kind == "exit": _cancel_exit()
+		get_viewport().set_input_as_handled()
+		return
+	_exit()
+	get_viewport().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:
@@ -135,6 +149,7 @@ func _timeout() -> void:
 	_notice.text = "Time is up. This attempt is incomplete."
 	_save_attempt()
 	_show_review(true)
+	_overlay.present("timeout", "Time Up", "This attempt is incomplete. Review your answers and retry when you are ready.", [["Review Answers", "review"]])
 
 
 func _on_drop(tile: Control, target: Control) -> void:
@@ -328,6 +343,8 @@ func _toggle_pause() -> void:
 		_component_stage.set_locked(_manual_paused or not _active)
 	if is_instance_valid(_summary): _summary.visible = not _manual_paused
 	_notice.text = "Paused" if _manual_paused else "Continue your round."
+	if _manual_paused: _overlay.present("pause", "Game Paused", "Your placements are safe. Resume or return to the map.", [["Resume Game", "resume"], ["Exit Level", "exit"]])
+	else: _overlay.dismiss()
 
 
 func _notification(what: int) -> void:
@@ -393,26 +410,61 @@ func _finalize() -> void:
 	_update_score()
 	_stage_label.text = "RESULTS"
 	_notice.text = "Round complete!"
-	_summary.show_results(_outcome, not _next_level().is_empty())
+	var next := _next_level()
+	_summary.show_results(_outcome, not next.is_empty(), "Next level unlocked!" if _new_unlock and not next.is_empty() and next != _level_id else "")
 
 
 func _save_attempt() -> bool:
 	var attempt: Dictionary = session.snapshot().attempt
 	_outcome = OUTCOME.calculate(attempt, _scoring)
+	var before: bool = _archive.is_next_unlocked(attempt.lesson_id, attempt.level_id)
 	var result: Dictionary = _archive.save(attempt, _outcome, int(_scoring.get("unlock_points", 70)))
+	if result.ok and not before and _archive.is_next_unlocked(attempt.lesson_id, attempt.level_id): _new_unlock = true
 	_save_error = "" if result.ok else str(result.get("error", "unknown error"))
 	return result.ok
 
 
 func _next_level() -> String:
-	if not _outcome.get("complete", false) or not _archive.is_next_unlocked(_lesson.lesson_id, _level_id): return ""
-	for i in range(_lesson.levels.size() - 1):
-		if _lesson.levels[i].level_id == _level_id: return _lesson.levels[i + 1].level_id
+	if not _outcome.get("complete", false): return ""
+	var saved: Dictionary = _archive._store.read("progress", _lesson.lesson_id)
+	if not saved.ok: return ""
+	var states: Array = PROGRESSION.levels(_lesson, saved.data)
+	for i in range(states.size()):
+		if states[i].level_id != _level_id: continue
+		if states[i].current and states[i].exercise_id != _exercise.exercise_id: return _level_id
+		if i + 1 < states.size() and states[i + 1].unlocked: return states[i + 1].level_id
+		# The isolated direct-gameplay fixture deliberately starts at level 3.
+		if _preview and _lesson.levels[i].exercises.size() == 1 and i + 1 < states.size() and _archive.is_next_unlocked(_lesson.lesson_id, _level_id): return states[i + 1].level_id
 	return ""
 
 
 func _exit() -> void:
 	if _dialog.visible: return
+	if _overlay.visible and _overlay.kind == "exit": return
+	if _timer_running and _timer_policy.get("pause_on_pause", true): _set_clock_pause("exit", true)
+	_drag.set_interaction_enabled(false)
+	_overlay.present("exit", "Leave Level?", "Your current attempt will be marked incomplete.", [["Leave Level", "confirm_exit"], ["Stay", "stay"]])
+
+
+func _cancel_exit() -> void:
+	_set_clock_pause("exit", false)
+	if _manual_paused:
+		_overlay.present("pause", "Game Paused", "Your placements are safe. Resume or return to the map.", [["Resume Game", "resume"], ["Exit Level", "exit"]])
+	else:
+		_overlay.dismiss()
+		_drag.set_interaction_enabled(_active)
+
+
+func _overlay_action(action: String) -> void:
+	match action:
+		"resume": _toggle_pause()
+		"exit": _exit()
+		"stay": _cancel_exit()
+		"review": _overlay.dismiss()
+		"confirm_exit": _confirm_exit()
+
+
+func _confirm_exit() -> void:
 	_epoch += 1
 	_timer_running = false
 	_drag.set_interaction_enabled(false)
@@ -562,3 +614,7 @@ func _build() -> void:
 	_dialog = DIALOG.instantiate()
 	add_child(_dialog)
 	_dialog.choice_submitted.connect(_on_justification)
+	_overlay = OVERLAY.new()
+	add_child(_overlay)
+	_overlay.visible = false
+	_overlay.action_selected.connect(_overlay_action)

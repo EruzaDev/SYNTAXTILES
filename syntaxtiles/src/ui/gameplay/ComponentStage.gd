@@ -198,7 +198,7 @@ func _render() -> void:
 		word.text = token.text
 		word.flat = false
 		word.custom_minimum_size = Vector2(44, 28)
-		word.add_theme_font_size_override("font_size", 14)
+		word.add_theme_font_size_override("font_size", 18 if Engine.get_meta("syntaxtiles_large_text", false) else 14)
 		word.add_theme_color_override("font_color", Color("231910"))
 		word.add_theme_color_override("font_disabled_color", Color("6d5b4b"))
 		var word_style := StyleBoxFlat.new()

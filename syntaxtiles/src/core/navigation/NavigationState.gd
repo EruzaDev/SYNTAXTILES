@@ -10,13 +10,16 @@ enum Route {
 	HOW_TO_PLAY,
 	TEACHER_MODE,
 	LEVEL_MAP,
+	LESSONS,
+	PROGRESS,
+	SETTINGS,
 }
 
 var current_route: int = Route.WELCOME
 
 
 func navigate(route: int) -> bool:
-	if route < Route.WELCOME or route > Route.LEVEL_MAP:
+	if route < Route.WELCOME or route > Route.SETTINGS:
 		return false
 	current_route = route
 	return true

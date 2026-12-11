@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/emerald_meadows_at_morning_light.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/branding/glossy_syntaxtiles_puzzle_logo.png" id="2"]
+[ext_resource type="PackedScene" path="res://src/ui/components/GameButton.tscn" id="3"]
+[node name="Splash" type="CanvasLayer"]
+layer = 130
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 6
+[node name="Content" type="VBoxContainer" parent="Background"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -130.0
+offset_right = 150.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+[node name="Logo" type="TextureRect" parent="Background/Content"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+[node name="Tagline" type="Label" parent="Background/Content"]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "Build. Analyze. Justify."
+horizontal_alignment = 1
+[node name="Continue" parent="Background/Content" instance=ExtResource("3")]
+layout_mode = 2
+label = "Tap to Continue"
