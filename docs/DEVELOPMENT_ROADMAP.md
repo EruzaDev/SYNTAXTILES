@@ -9,7 +9,8 @@
 | 04 - Component identification | Stage 2 scoped spans, placement editing, feedback and mandatory justification | Development preview and automated checks implemented; real-device acceptance pending |
 | 05 - Complete round | Stage 3, timer, review, configurable scoring, results, retry and local progress | Development preview and automated tests implemented; policy approval, visual and physical-device acceptance remain |
 | Later - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |
-| 06 - Visual and accessibility polish | Approved art ingestion, reusable 2.5D components, audio, reduced motion, responsive screens | Stitch comparison and device review |
+| 06 - Student Mode | Welcome, tutorial, lesson/map selection, progression, settings, dialogs and achievement views | Development implementation and automated checks; approved content/audio, visual and Android acceptance remain |
+| Later - Visual and accessibility polish | Licensed assets, audio, accessibility and responsive screens | Stitch comparison and device review |
 | 07 - Android release | Shared toolchain, signing process, Android export, device matrix, handover | Reproducible signed release candidate |
 
 Do not advance a milestone merely because UI appears usable. Required behavior, tests, documentation, and approval dependencies must all be resolved or recorded.

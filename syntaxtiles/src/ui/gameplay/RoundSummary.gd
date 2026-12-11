@@ -42,6 +42,28 @@ func show_results(outcome: Dictionary, can_next: bool, message: String = "") -> 
 		star.custom_minimum_size = Vector2(40, 40)
 		star.modulate = Color.WHITE if i < int(outcome.stars) else Color(0.4, 0.4, 0.4, 0.6)
 		stars.add_child(star)
+		if i < int(outcome.stars) and not Engine.get_meta("syntaxtiles_reduced_motion", false):
+			star.pivot_offset = Vector2(20, 20)
+			star.scale = Vector2(0.6, 0.6)
+			var tween := create_tween()
+			tween.tween_interval(i * 0.12)
+			tween.tween_property(star, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if int(outcome.stars) > 0 and not Engine.get_meta("syntaxtiles_reduced_motion", false):
+		var particles := CPUParticles2D.new()
+		particles.texture = STAR
+		particles.position = Vector2(90, 15)
+		particles.amount = 12
+		particles.one_shot = true
+		particles.lifetime = 0.8
+		particles.direction = Vector2.UP
+		particles.spread = 75
+		particles.gravity = Vector2(0, 60)
+		particles.initial_velocity_min = 20
+		particles.initial_velocity_max = 45
+		particles.scale_amount_min = 0.05
+		particles.scale_amount_max = 0.12
+		stars.add_child(particles)
+		particles.emitting = true
 	_add_text(content, "%d points   •   %d stars" % [outcome.points, outcome.stars])
 	_add_text(content, "Accuracy: %d%%  •  %.1f sec" % [roundi(outcome.accuracy * 100), outcome.elapsed_seconds])
 	_add_text(content, "Rewards: %d earned star%s" % [outcome.stars, "" if outcome.stars == 1 else "s"])

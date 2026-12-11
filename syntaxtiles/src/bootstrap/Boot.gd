@@ -5,24 +5,35 @@ extends Node
 
 const NavigationStateScript := preload("res://src/core/navigation/NavigationState.gd")
 const DevelopmentPreview := preload("res://tools/preview/Stage1Preview.tscn")
+const StudentService := preload("res://src/application/StudentService.gd")
+const GameplayBoard := preload("res://src/ui/gameplay/GameplayBoard.tscn")
 
 @onready var screen_router: Control = $ScreenRouter
 
 var navigation_state = NavigationStateScript.new()
 var _development_preview: Node
+var student = StudentService.new()
+var _gameplay: Control
 
 
 func _ready() -> void:
+	student.load_all()
+	screen_router.setup(student)
 	screen_router.route_requested.connect(_on_route_requested)
 	screen_router.development_preview_requested.connect(_open_development_preview)
+	screen_router.development_student_requested.connect(_open_development_student)
+	screen_router.play_requested.connect(_start_level)
 	screen_router.present(navigation_state.current_route)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if is_instance_valid(_development_preview): return
-	if event.is_action_pressed("ui_cancel") and navigation_state.current_route != NavigationStateScript.Route.WELCOME:
-		_on_route_requested(NavigationStateScript.Route.WELCOME)
-		get_viewport().set_input_as_handled()
+	if is_instance_valid(_development_preview) or is_instance_valid(_gameplay): return
+	if event.is_action_pressed("ui_cancel"):
+		if screen_router.close_splash() or screen_router.close_modal():
+			get_viewport().set_input_as_handled()
+		elif navigation_state.current_route != NavigationStateScript.Route.WELCOME:
+			_on_route_requested(NavigationStateScript.Route.WELCOME)
+			get_viewport().set_input_as_handled()
 
 
 func _on_route_requested(route: int) -> void:
@@ -42,3 +53,48 @@ func _close_development_preview() -> void:
 	if is_instance_valid(_development_preview): _development_preview.queue_free()
 	_development_preview = null
 	screen_router.visible = true
+
+
+func _open_development_student() -> void:
+	if not OS.is_debug_build(): return
+	student = StudentService.new("user://student_demo")
+	student.load_all()
+	if student.enable_development_fixture():
+		screen_router.setup(student)
+		_on_route_requested(NavigationStateScript.Route.WELCOME)
+
+
+func _start_level(level_id: String) -> void:
+	if is_instance_valid(_gameplay): return
+	var choice: Dictionary = student.playable(level_id)
+	if not choice.ok:
+		screen_router.show_message("Unable to start", str(choice.error))
+		return
+	_gameplay = GameplayBoard.instantiate()
+	_gameplay.storage_base = student.base
+	_gameplay.exit_requested.connect(_close_gameplay)
+	_gameplay.restart_requested.connect(_restart_level)
+	add_child(_gameplay)
+	var attempt_id := "round-" + Crypto.new().generate_random_bytes(16).hex_encode()
+	var result: Dictionary = _gameplay.start_lesson(student.active(), choice.level_id, choice.exercise_id, attempt_id, student.development)
+	if not result.ok:
+		_gameplay.queue_free()
+		_gameplay = null
+		screen_router.show_message("Unable to start", str(result.error))
+		return
+	screen_router.visible = false
+
+
+func _restart_level(level_id: String) -> void:
+	if is_instance_valid(_gameplay):
+		remove_child(_gameplay)
+		_gameplay.queue_free()
+		_gameplay = null
+	_start_level.call_deferred(level_id)
+
+
+func _close_gameplay() -> void:
+	if is_instance_valid(_gameplay): _gameplay.queue_free()
+	_gameplay = null
+	screen_router.visible = true
+	_on_route_requested(NavigationStateScript.Route.LEVEL_MAP)

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://src/ui/student/AdventureMap.gd" id="1"]
+[node name="AdventureMap" type="Control"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(280, 280)
+script = ExtResource("1")

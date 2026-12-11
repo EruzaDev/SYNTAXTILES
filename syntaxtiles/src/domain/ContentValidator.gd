@@ -45,6 +45,19 @@ func validate(lesson: Variant, publish: bool = false) -> Array[String]:
 		else:
 			for key in ["pause_on_pause", "pause_in_background"]:
 				if timer_policy.has(key) and not timer_policy[key] is bool: errors.append("invalid " + key)
+		var anchors: Variant = lesson.settings.get("map_anchor_points", [])
+		if not anchors is Array: errors.append("invalid map_anchor_points")
+		else:
+			for anchor in anchors:
+				if not anchor is Array or anchor.size() != 2:
+					errors.append("invalid map_anchor_points")
+					break
+				var valid := true
+				for coordinate in anchor:
+					if not (coordinate is int or coordinate is float) or not is_finite(float(coordinate)) or coordinate < 0 or coordinate > 1: valid = false
+				if not valid:
+					errors.append("invalid map_anchor_points")
+					break
 	var levels: Variant = lesson.get("levels")
 	if not levels is Array or levels.is_empty():
 		errors.append("missing levels")

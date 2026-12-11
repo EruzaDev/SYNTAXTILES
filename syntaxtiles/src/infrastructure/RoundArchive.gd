@@ -35,6 +35,17 @@ func save(attempt: Dictionary, outcome: Dictionary, unlock_at: int) -> Dictionar
 	level.best_points = maxi(int(level.best_points), int(outcome.points))
 	level.best_stars = maxi(int(level.best_stars), int(outcome.stars))
 	level.unlocked_next = bool(level.unlocked_next) or int(outcome.points) >= unlock_at
+	if not level.get("exercises", {}) is Dictionary or not attempt.get("exercise_id") is String: return {"ok": false, "error": "invalid exercise progress"}
+	var exercises: Dictionary = level.get("exercises", {})
+	var exercise: Variant = exercises.get(attempt.exercise_id, {"completed": false, "best_points": 0, "best_stars": 0, "unlocked_next": false})
+	if not exercise is Dictionary or not exercise.get("completed") is bool or not exercise.get("unlocked_next") is bool: return {"ok": false, "error": "invalid exercise progress"}
+	if not (exercise.get("best_points") is int or exercise.get("best_points") is float) or not (exercise.get("best_stars") is int or exercise.get("best_stars") is float): return {"ok": false, "error": "invalid exercise progress"}
+	exercise.completed = true
+	exercise.best_points = maxi(int(exercise.best_points), int(outcome.points))
+	exercise.best_stars = maxi(int(exercise.best_stars), int(outcome.stars))
+	exercise.unlocked_next = bool(exercise.unlocked_next) or int(outcome.points) >= unlock_at
+	exercises[attempt.exercise_id] = exercise
+	level.exercises = exercises
 	for star in range(1, int(outcome.stars) + 1):
 		var reward := "star-%d" % star
 		if reward not in level.rewards: level.rewards.append(reward)
