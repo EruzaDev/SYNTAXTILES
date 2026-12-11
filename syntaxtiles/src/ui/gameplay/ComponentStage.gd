@@ -8,7 +8,15 @@ const BOARD = preload("res://src/ui/components/SentenceBoard.tscn")
 const BUTTON = preload("res://src/ui/components/GameButton.tscn")
 const TARGET = preload("res://src/ui/gameplay/TokenTarget.gd")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
+const SFX = preload("res://src/ui/components/SfxPlayer.gd")
 const ART := {"S": "res://assets/components/glossy_blue_subject_tile.png", "V": "res://assets/components/glossy_golden_verb_tile.png", "O": "res://assets/components/glossy_purple_object_tile.png", "C": "res://assets/components/glossy_pink_complement_tile.png", "A": "res://assets/components/glossy_teal_adverbial_grammar_tile.png"}
+const ROLE_COLORS := {
+	"S": {"bg": Color("2563eb"), "border": Color("1e3a8a"), "text": Color("ffffff")},
+	"V": {"bg": Color("d97706"), "border": Color("92400e"), "text": Color("ffffff")},
+	"O": {"bg": Color("7c3aed"), "border": Color("4c1d95"), "text": Color("ffffff")},
+	"C": {"bg": Color("db2777"), "border": Color("831843"), "text": Color("ffffff")},
+	"A": {"bg": Color("0d9488"), "border": Color("115e59"), "text": Color("ffffff")},
+}
 
 var workspace
 var _exercise: Dictionary
@@ -39,6 +47,7 @@ func handle_drop(tile: Control, target: Control) -> bool:
 	var result: Dictionary = workspace.place(tile.tile_id, target.token_id, str(tile.get_meta("placement_id", "")))
 	if is_instance_valid(tile): tile.set_visual_state("resting")
 	if result.ok:
+		SFX.play(self, "click", 0.07)
 		_selected_id = result.id
 		_display_assignments = workspace.assignments.duplicate(true)
 		_render()
@@ -83,7 +92,9 @@ func _scope_changed(index: int) -> void:
 
 func _select_token(id: String) -> void:
 	if _locked: return
-	if workspace.select_token(id): _render()
+	if workspace.select_token(id):
+		SFX.play(self, "click", 0.08)
+		_render()
 
 
 func _add_segment() -> void:
@@ -121,10 +132,21 @@ func _build() -> void:
 	var scope_row := HBoxContainer.new()
 	scope_row.add_theme_constant_override("separation", 4)
 	add_child(scope_row)
+	var compact_w := get_viewport_rect().size.x < 350
 	_scope_picker = OptionButton.new()
-	_scope_picker.custom_minimum_size.y = 48
+	_scope_picker.custom_minimum_size = Vector2(120, 42 if compact_w else 44)
 	_scope_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]: _scope_picker.add_theme_stylebox_override(state, STYLE.wood_pill())
+	_scope_picker.clip_text = true
+	_scope_picker.add_theme_font_override("font", STYLE.TITLE_FONT)
+	_scope_picker.add_theme_font_size_override("font_size", 11 if compact_w else 13)
+	for col_key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		_scope_picker.add_theme_color_override(col_key, Color("fff6dc"))
+	var scope_sb := STYLE.svg_button("wood", "normal")
+	if compact_w:
+		scope_sb.content_margin_left = 10
+		scope_sb.content_margin_right = 10
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		_scope_picker.add_theme_stylebox_override(state, scope_sb)
 	for i in range(_exercise.scopes.size()):
 		var scope: Dictionary = _exercise.scopes[i]
 		_scope_ids.append(scope.id)
@@ -133,25 +155,23 @@ func _build() -> void:
 	scope_row.add_child(_scope_picker)
 	_add_segment_button = BUTTON.instantiate()
 	_add_segment_button.label = "Add part"
-	_add_segment_button.custom_minimum_size = Vector2(88, 48)
-	_add_segment_button.get_node("Label").add_theme_font_size_override("font_size", 12)
+	_add_segment_button.custom_minimum_size = Vector2(78 if compact_w else 96, 42 if compact_w else 44)
+	STYLE.style_texture_button(_add_segment_button, "parchment")
+	_add_segment_button.get_node("Label").add_theme_font_size_override("font_size", 11 if compact_w else 12)
 	_add_segment_button.pressed.connect(_add_segment)
 	scope_row.add_child(_add_segment_button)
 	var board := PanelContainer.new()
 	var viewport_height := get_viewport_rect().size.y
-	board.custom_minimum_size.y = 135 if viewport_height < 700 else (200 if viewport_height < 820 else 225)
-	board.add_theme_stylebox_override("panel", STYLE.wood(5))
-	var inner := PanelContainer.new()
-	inner.add_theme_stylebox_override("panel", STYLE.parchment(10))
-	board.add_child(inner)
+	board.custom_minimum_size.y = 135 if viewport_height < 700 else (195 if viewport_height < 820 else 220)
+	board.add_theme_stylebox_override("panel", STYLE.svg_plaque(22, 24))
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	inner.add_child(scroll)
+	board.add_child(scroll)
 	_scroll = scroll
 	_flow = HFlowContainer.new()
 	_flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_flow.add_theme_constant_override("h_separation", 2)
-	_flow.add_theme_constant_override("v_separation", 4)
+	_flow.add_theme_constant_override("h_separation", 6)
+	_flow.add_theme_constant_override("v_separation", 8)
 	scroll.add_child(_flow)
 	add_child(board)
 	var space := Control.new()
@@ -176,12 +196,13 @@ func _build() -> void:
 	_controls.alignment = BoxContainer.ALIGNMENT_CENTER
 	_controls.add_theme_constant_override("separation", 2)
 	add_child(_controls)
-	for data in [["Undo", _undo], ["Reset", _reset], ["Remove", _remove], ["Submit", _submit]]:
+	for data in [["Undo", _undo, "wood"], ["Reset", _reset, "wood"], ["Remove", _remove, "wood"], ["Submit", _submit, "emerald"]]:
 		var button = BUTTON.instantiate()
 		button.label = data[0]
-		button.custom_minimum_size = Vector2(0, 48)
+		button.custom_minimum_size = Vector2(64 if compact_w else 0, 44 if compact_w else 46)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.get_node("Label").add_theme_font_size_override("font_size", 13)
+		STYLE.style_texture_button(button, data[2])
+		button.get_node("Label").add_theme_font_size_override("font_size", 11 if compact_w else 13)
 		button.pressed.connect(data[1])
 		_controls.add_child(button)
 
@@ -196,40 +217,70 @@ func _render() -> void:
 	_word_buttons.clear()
 	for index in range(_exercise.tokens.size()):
 		var token: Dictionary = _exercise.tokens[index]
-		var cell := VBoxContainer.new()
-		cell.add_theme_constant_override("separation", 0)
+		var raw_text := str(token.text).strip_edges()
+		var is_symbol := raw_text in [".", ",", "!", "?", ";", ":", "—", "-"]
+		var in_scope: bool = workspace.token_in_scope(index) and not is_symbol
+		var role_info := _role_for_token(index)
+		var role_key: String = str(role_info.get("role", ""))
+		var cell := MarginContainer.new()
 		_flow.add_child(cell)
-		var target = TARGET.new()
-		target.token_id = token.id
-		target.accepts_tiles = not _locked and workspace.token_in_scope(index)
-		target.custom_minimum_size = Vector2(44, 36)
-		cell.add_child(target)
-		_targets.append(target)
 		var word := Button.new()
 		word.text = token.text
-		word.flat = false
-		word.custom_minimum_size = Vector2(44, 32)
+		word.flat = is_symbol and role_key.is_empty()
+		word.custom_minimum_size = Vector2(14, 38) if (is_symbol and role_key.is_empty()) else Vector2(46, 38)
 		word.add_theme_font_size_override("font_size", 18 if Engine.get_meta("syntaxtiles_large_text", false) else 16)
-		word.add_theme_color_override("font_color", Color("231910"))
-		word.add_theme_color_override("font_disabled_color", Color("6d5b4b"))
 		var word_style := StyleBoxFlat.new()
-		word_style.bg_color = Color("fffbf0")
-		word_style.border_color = Color("d6ccb4")
-		word_style.set_border_width_all(1)
-		word_style.set_corner_radius_all(5)
-		if _is_covered(index):
-			word_style.border_color = Color("d49b2e")
-			word_style.border_width_bottom = 2
-		for style_name in ["normal", "hover", "pressed", "disabled"]:
-			word.add_theme_stylebox_override(style_name, word_style)
-		word.disabled = _locked or not workspace.token_in_scope(index)
+		word_style.content_margin_left = 2 if (is_symbol and role_key.is_empty()) else 10
+		word_style.content_margin_right = 2 if (is_symbol and role_key.is_empty()) else 10
+		word_style.content_margin_top = 4
+		word_style.content_margin_bottom = 4
+		word_style.set_corner_radius_all(8)
+		var is_selected := false
 		for selected in workspace.selected_ranges():
 			if index >= selected[0] and index < selected[1]:
-				word.add_theme_color_override("font_color", Color("b45309"))
-				word.add_theme_color_override("font_hover_color", Color("b45309"))
+				is_selected = true
+				break
+		if is_symbol and role_key.is_empty():
+			word_style.bg_color = Color(0, 0, 0, 0)
+			word_style.border_color = Color(0, 0, 0, 0)
+			word_style.set_border_width_all(0)
+			for col_key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+				word.add_theme_color_override(col_key, Color("3b1d0b"))
+		elif not role_key.is_empty() and ROLE_COLORS.has(role_key):
+			var rc: Dictionary = ROLE_COLORS[role_key]
+			word_style.bg_color = rc.bg
+			word_style.border_color = rc.border
+			word_style.set_border_width_all(2)
+			word_style.border_width_bottom = 2
+			if role_info.has("feedback"):
+				word_style.border_color = Color("22c55e") if bool(role_info.feedback) else Color("ef4444")
+				word_style.set_border_width_all(3)
+				word_style.border_width_bottom = 2
+			for col_key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+				word.add_theme_color_override(col_key, rc.text)
+		else:
+			word_style.bg_color = Color("fef3c7") if is_selected else Color("fffbf0")
+			word_style.border_color = Color("d97706") if is_selected else Color("d6ccb4")
+			word_style.set_border_width_all(2 if is_selected else 1)
+			word.add_theme_color_override("font_color", Color("b45309") if is_selected else Color("231910"))
+			word.add_theme_color_override("font_hover_color", Color("b45309") if is_selected else Color("231910"))
+			word.add_theme_color_override("font_disabled_color", Color("7a6856"))
+		for style_name in ["normal", "hover", "pressed", "focus", "disabled"]:
+			word.add_theme_stylebox_override(style_name, word_style)
+		word.disabled = _locked or not in_scope
 		word.pressed.connect(_select_token.bind(token.id))
 		cell.add_child(word)
 		_word_buttons.append(word)
+
+		# TokenTarget overlays the exact word chip so dropping onto the word highlights & colors it
+		var target = TARGET.new()
+		target.token_id = token.id
+		target.accepts_tiles = not _locked and in_scope
+		target.has_role = not role_key.is_empty()
+		target.custom_minimum_size = Vector2(14, 38) if (is_symbol and role_key.is_empty()) else Vector2(46, 38)
+		cell.add_child(target)
+		_targets.append(target)
+
 	for index in range(_display_assignments.size()):
 		var item: Dictionary = _display_assignments[index]
 		if item.get("scope_id") != workspace.scope_id or not ART.has(item.get("role")): continue
@@ -237,15 +288,17 @@ func _render() -> void:
 		for segment in item.ranges:
 			var first := int(segment[0])
 			if first < 0 or first >= _targets.size(): continue
+			# Invisible drag handle matching the word chip so dragging/removing placed roles works seamlessly
 			var tile = TILE.instantiate()
 			tile.tile_id = item.role
 			tile.artwork = ART[item.role]
 			tile.interaction_enabled = not _locked
 			tile.set_meta("placement_id", item.get("id", ""))
 			tile.tooltip_text = "Linked segments" if item.ranges.size() > 1 else ""
-			tile.custom_minimum_size = Vector2(34, 32)
+			tile.custom_minimum_size = Vector2(36, 36)
+			tile.get_node("Texture").visible = false
 			_targets[first].add_child(tile)
-			tile.size = Vector2(34, 32)
+			tile.size = Vector2(36, 36)
 			if index < _feedback.size(): tile.set_visual_state("correct" if _feedback[index] else "incorrect")
 	_restore_scroll.call_deferred(previous_scroll)
 
@@ -254,9 +307,18 @@ func _restore_scroll(value: int) -> void:
 	if is_instance_valid(_scroll): _scroll.scroll_vertical = value
 
 
-func _is_covered(index: int) -> bool:
-	for item in _display_assignments:
+func _role_for_token(index: int) -> Dictionary:
+	for i in range(_display_assignments.size()):
+		var item: Dictionary = _display_assignments[i]
 		if item.get("scope_id") != workspace.scope_id: continue
 		for segment in item.get("ranges", []):
-			if index >= int(segment[0]) and index < int(segment[1]): return true
-	return false
+			if index >= int(segment[0]) and index < int(segment[1]):
+				var info := {"role": str(item.get("role", ""))}
+				if i < _feedback.size():
+					info["feedback"] = bool(_feedback[i])
+				return info
+	return {}
+
+
+func _is_covered(index: int) -> bool:
+	return not _role_for_token(index).is_empty()
