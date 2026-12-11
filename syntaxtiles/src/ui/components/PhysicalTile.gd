@@ -57,10 +57,6 @@ func set_visual_state(state: String) -> void:
 
 
 func _draw() -> void:
-	if visual_state not in ["correct", "incorrect"]: return
-	var glow := StyleBoxFlat.new()
-	glow.bg_color = Color(0.1, 0.8, 0.2, 0.2) if visual_state == "correct" else Color(0.9, 0.1, 0.1, 0.2)
-	glow.shadow_color = Color(0.2, 1.0, 0.3, 0.8) if visual_state == "correct" else Color(1.0, 0.15, 0.15, 0.8)
-	glow.shadow_size = 12
-	glow.set_corner_radius_all(20)
-	draw_style_box(glow, Rect2(Vector2(4, 4), size - Vector2(8, 8)))
+	# Feedback glow is handled cleanly by TileSocket (Stage 1/3) and word chips (Stage 2)
+	# so no oversized outer shadow ever bleeds outside the drop box.
+	return

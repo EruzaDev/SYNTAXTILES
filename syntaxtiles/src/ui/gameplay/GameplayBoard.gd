@@ -21,6 +21,8 @@ const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const OVERLAY = preload("res://src/ui/gameplay/GameOverlay.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
+const SFX = preload("res://src/ui/components/SfxPlayer.gd")
+const MUSIC = preload("res://src/ui/components/MusicPlayer.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const ANIMATED_BG = preload("res://src/ui/components/AnimatedMeadowBackground.tscn")
 const ART := {"independent": "res://assets/clauses/glossy_independent_clause_tile.png", "dependent": "res://assets/clauses/glossy_purple_dependent_clause_tile.png", "both": "res://assets/clauses/ic_dc_both_tile.png"}
@@ -80,6 +82,15 @@ var _new_unlock := false
 var _tray: Control
 var _upper_space: Control
 var _lower_space: Control
+var _board_margin: MarginContainer
+var _edge_glow: Control
+var _edge_glow_color: Color = Color(0.16, 0.88, 0.42, 0.0)
+var _edge_glow_alpha: float = 0.0
+var _shake_time: float = 0.0
+var _shake_strength: float = 0.0
+var _awaiting_continue: bool = false
+var _continue_callback: Callable = Callable()
+var _continue_banner: PanelContainer
 
 
 func _ready() -> void:
@@ -116,6 +127,10 @@ func start_lesson(lesson: Dictionary, level_id: String, exercise_id: String, att
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if _awaiting_continue and (event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER])):
+		_consume_continue()
+		get_viewport().set_input_as_handled()
+		return
 	if not event.is_action_pressed("ui_cancel"): return
 	if _dialog.visible:
 		get_viewport().set_input_as_handled()
@@ -129,7 +144,66 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _process(_delta: float) -> void:
+func _input(event: InputEvent) -> void:
+	if not _awaiting_continue:
+		return
+	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+		_consume_continue()
+		get_viewport().set_input_as_handled()
+
+
+func _wait_for_continue(prompt_text: String, next_cb: Callable) -> void:
+	if feedback_delay <= 0.0 or DisplayServer.get_name() == "headless":
+		if next_cb.is_valid():
+			next_cb.call()
+		return
+	_awaiting_continue = true
+	_continue_callback = next_cb
+	if is_instance_valid(_continue_banner):
+		var lbl: Label = _continue_banner.get_node_or_null("Label")
+		if is_instance_valid(lbl):
+			lbl.text = prompt_text
+		_continue_banner.visible = true
+
+
+func _consume_continue() -> void:
+	if not _awaiting_continue:
+		return
+	_awaiting_continue = false
+	if is_instance_valid(_continue_banner):
+		_continue_banner.visible = false
+	SFX.play(self, "click", 0.05)
+	var cb := _continue_callback
+	_continue_callback = Callable()
+	if cb.is_valid():
+		cb.call()
+
+
+func _trigger_answer_fx(correct: bool) -> void:
+	# Haptic vibration on Android/mobile + subtle screen shake on desktop
+	if DisplayServer.get_name() != "headless":
+		Input.vibrate_handheld(45 if correct else 130)
+	_edge_glow_color = Color(0.14, 0.88, 0.42, 1.0) if correct else Color(0.96, 0.20, 0.20, 1.0)
+	_edge_glow_alpha = 0.72 if correct else 0.82
+	if is_instance_valid(_edge_glow):
+		_edge_glow.queue_redraw()
+	if not bool(Engine.get_meta("syntaxtiles_reduced_motion", false)):
+		_shake_time = 0.14 if correct else 0.28
+		_shake_strength = 2.0 if correct else 6.0
+
+
+func _process(delta: float) -> void:
+	if _edge_glow_alpha > 0.005:
+		_edge_glow_alpha = maxf(0.0, _edge_glow_alpha - delta * 1.15)
+		if is_instance_valid(_edge_glow):
+			_edge_glow.queue_redraw()
+	if _shake_time > 0.0 and is_instance_valid(_board_margin):
+		_shake_time = maxf(0.0, _shake_time - delta)
+		if _shake_time <= 0.0:
+			_board_margin.position = Vector2.ZERO
+		else:
+			var mag := _shake_strength * (_shake_time / 0.28)
+			_board_margin.position = Vector2(randf_range(-mag, mag), randf_range(-mag * 0.5, mag * 0.5))
 	if not _timer_running: return
 	var remaining := maxi(0, ceili(_remaining()))
 	_timer_label.text = "%02d:%02d" % [remaining / 60, remaining % 60]
@@ -143,6 +217,9 @@ func _timeout() -> void:
 	_timer_running = false
 	_active = false
 	_manual_paused = false
+	_awaiting_continue = false
+	_continue_callback = Callable()
+	if is_instance_valid(_continue_banner): _continue_banner.visible = false
 	_pause_sources.clear()
 	_paused_at = 0
 	_pause_button.disabled = true
@@ -178,19 +255,30 @@ func _on_drop(tile: Control, target: Control) -> void:
 	_drag.set_interaction_enabled(false)
 	for item in _tiles + _structure_tiles: item.interaction_enabled = false
 	_show_slot(tile.tile_id, "correct" if result.feedback.correct else "incorrect")
+	_trigger_answer_fx(bool(result.feedback.correct))
+	MUSIC.duck(self, 0.85)
+	SFX.play(self, "correct" if result.feedback.correct else "wrong")
 	_notice.text = "Correct!" if result.feedback.correct else "Not quite. The correct tile is shown."
 	if result.feedback.correct:
 		_score += _stage_points
 		_update_score()
-	if feedback_delay > 0: await get_tree().create_timer(feedback_delay).timeout
-	if expected_epoch != _epoch: return
-	_show_slot(str(result.feedback.correction), "correct")
-	var question: Dictionary = {}
-	for entry in _exercise.justifications:
-		if int(entry.stage) == _stage_index: question = entry
-	var context: Dictionary = session.snapshot().attempt.stages[-1].duplicate(true)
-	context.sentence = _exercise.sentence
-	_dialog.present(question, result.feedback.correct, context)
+	var open_justify := func() -> void:
+		if expected_epoch != _epoch: return
+		_show_slot(str(result.feedback.correction), "correct")
+		var question: Dictionary = {}
+		for entry in _exercise.justifications:
+			if int(entry.stage) == _stage_index: question = entry
+		var context: Dictionary = session.snapshot().attempt.stages[-1].duplicate(true)
+		context.sentence = _exercise.sentence
+		_dialog.present(question, result.feedback.correct, context)
+	if feedback_delay > 0.0 and DisplayServer.get_name() != "headless":
+		if not result.feedback.correct:
+			await get_tree().create_timer(0.45).timeout
+			if expected_epoch != _epoch: return
+			_show_slot(str(result.feedback.correction), "correct")
+		_wait_for_continue("Tap anywhere to justify your answer →", open_justify)
+	else:
+		open_justify.call()
 
 
 func _on_justification(choice_id: String) -> void:
@@ -202,6 +290,9 @@ func _on_justification(choice_id: String) -> void:
 	var current_stage := _stage_index
 	var result: Dictionary = session.submit_justification(choice_id)
 	if not result.ok: return
+	_trigger_answer_fx(bool(result.feedback.correct))
+	MUSIC.duck(self, 0.75)
+	SFX.play(self, "correct" if result.feedback.correct else "wrong")
 	_dialog.show_feedback(result.feedback.correct, result.feedback.hint)
 	if not result.feedback.correct: return
 	var attempts: Array = session.snapshot().attempt.stages[current_stage - 1].justification_attempts
@@ -241,7 +332,7 @@ func _enter_stage_two() -> void:
 	_clause_bank.visible = false
 	_upper_space.visible = false
 	_lower_space.visible = false
-	_notice.text = "Select words, then drag a tile. Add part links spans."
+	_notice.text = "Tap words to select, then drag a role tile onto them to color-code."
 	_component_stage = COMPONENT_STAGE.new()
 	_component_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stack.add_child(_component_stage)
@@ -266,19 +357,30 @@ func _submit_components(assignments: Array) -> void:
 	_drag.set_interaction_enabled(false)
 	_component_stage.set_locked(true)
 	_component_stage.show_feedback(assignments, result.feedback.submission_results)
+	_trigger_answer_fx(bool(result.feedback.correct))
+	MUSIC.duck(self, 0.85)
+	SFX.play(self, "correct" if result.feedback.correct else "wrong")
 	_notice.text = "Correct!" if result.feedback.correct else "Review the corrected labels."
 	if result.feedback.correct:
 		_score += _stage_points
 		_update_score()
-	if feedback_delay > 0: await get_tree().create_timer(feedback_delay).timeout
-	if expected_epoch != _epoch: return
-	_component_stage.show_correction(result.feedback.correction)
-	var question: Dictionary = {}
-	for entry in _exercise.justifications:
-		if int(entry.stage) == 2: question = entry
-	var context: Dictionary = session.snapshot().attempt.stages[-1].duplicate(true)
-	context.sentence = _exercise.sentence
-	_dialog.present(question, result.feedback.correct, context)
+	var open_s2_justify := func() -> void:
+		if expected_epoch != _epoch: return
+		_component_stage.show_correction(result.feedback.correction)
+		var question: Dictionary = {}
+		for entry in _exercise.justifications:
+			if int(entry.stage) == 2: question = entry
+		var context: Dictionary = session.snapshot().attempt.stages[-1].duplicate(true)
+		context.sentence = _exercise.sentence
+		_dialog.present(question, result.feedback.correct, context)
+	if feedback_delay > 0.0 and DisplayServer.get_name() != "headless":
+		if not result.feedback.correct:
+			await get_tree().create_timer(0.5).timeout
+			if expected_epoch != _epoch: return
+			_component_stage.show_correction(result.feedback.correction)
+		_wait_for_continue("Review your labels • Tap anywhere to continue →", open_s2_justify)
+	else:
+		open_s2_justify.call()
 
 
 func _enter_stage_three() -> void:
@@ -289,23 +391,19 @@ func _enter_stage_three() -> void:
 	_board.visible = true
 	_upper_space.visible = true
 	_lower_space.visible = true
-	_socket.reparent(_stack, false)
-	_socket.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	_stack.move_child(_socket, _board.get_index() + 1)
-	_socket.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_socket.visible = true
 	_socket.accepts_tiles = true
 	_socket.wooden_frame = true
+	_socket.set_feedback_state("")
 	_socket.queue_redraw()
-	_socket.custom_minimum_size = Vector2(0, 70)
+	_socket.custom_minimum_size = Vector2(0, 52 if get_viewport_rect().size.y < 700 else 72)
 	if get_viewport_rect().size.y < 700:
-		_board.custom_minimum_size.y = 140
-		_socket.custom_minimum_size = Vector2(0, 52)
+		_board.custom_minimum_size.y = 126
 		_stack.add_theme_constant_override("separation", 3)
 		for tile in _structure_tiles: tile.custom_minimum_size = Vector2(115, 50)
 	_slot_tile.visible = false
-	_slot_hint.text = "Drag a structure tile into this slot"
-	_slot_hint.add_theme_font_size_override("font_size", 13 if get_viewport_rect().size.y < 700 else 14)
+	_slot_hint.text = "Drag a Structure tile here"
+	_slot_hint.add_theme_font_size_override("font_size", 13 if get_viewport_rect().size.y < 700 else 15)
 	_slot_hint.visible = true
 	_structure_bank.visible = true
 	for tile in _structure_tiles: tile.interaction_enabled = true
@@ -327,6 +425,7 @@ func _on_tile_selected(tile: Control) -> void:
 func _show_slot(id: String, state: String) -> void:
 	if not ART.has(id) and not STRUCTURE_ART.has(id): return
 	_slot_hint.visible = false
+	_socket.set_feedback_state(state)
 	_slot_tile.artwork = ART.get(id, STRUCTURE_ART.get(id, ""))
 	_slot_tile.set_visual_state(state)
 	_slot_tile.visible = true
@@ -501,6 +600,9 @@ func _overlay_action(action: String) -> void:
 func _confirm_exit() -> void:
 	_epoch += 1
 	_timer_running = false
+	_awaiting_continue = false
+	_continue_callback = Callable()
+	if is_instance_valid(_continue_banner): _continue_banner.visible = false
 	_drag.set_interaction_enabled(false)
 	if session.snapshot().attempt.get("status") == "active":
 		_record_clock()
@@ -518,6 +620,7 @@ func _build() -> void:
 	background.motion_intensity = 0.75
 	add_child(background)
 	var margin := MarginContainer.new()
+	_board_margin = margin
 	margin.name = "BoardMargin"
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for key in ["margin_left", "margin_right"]: margin.add_theme_constant_override(key, 16)
@@ -581,79 +684,82 @@ func _build() -> void:
 	_score_label.add_theme_constant_override("outline_size", 4)
 	_score_label.add_theme_color_override("font_outline_color", Color("231910"))
 	hud.add_child(_score_label)
+	var stage_banner := PanelContainer.new()
+	stage_banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	stage_banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 5 if compact_view else 7))
+	stack.add_child(stage_banner)
 	_stage_label = Label.new()
 	_stage_label.text = "STAGE 1 • IDENTIFY THE CLAUSES"
 	_stage_label.add_theme_font_override("font", STYLE.TITLE_FONT)
-	_stage_label.add_theme_font_size_override("font_size", 12 if compact_view else 15)
+	_stage_label.add_theme_font_size_override("font_size", 12 if compact_view else 14)
 	_stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_stage_label.add_theme_color_override("font_color", Color("ffffff"))
-	_stage_label.add_theme_color_override("font_shadow_color", Color("231910"))
-	_stage_label.add_theme_constant_override("shadow_offset_x", 2)
-	_stage_label.add_theme_constant_override("shadow_offset_y", 2)
-	stack.add_child(_stage_label)
+	_stage_label.add_theme_color_override("font_color", Color("ffe7a0"))
+	_stage_label.add_theme_color_override("font_outline_color", Color("2b1207"))
+	_stage_label.add_theme_constant_override("outline_size", 4)
+	stage_banner.add_child(_stage_label)
 	var tray_frame := PanelContainer.new()
-	tray_frame.add_theme_stylebox_override("panel", STYLE.wood(5))
+	tray_frame.add_theme_stylebox_override("panel", STYLE.wood(4))
 	stack.add_child(tray_frame)
 	var tray = PROGRESS_TRAY.instantiate()
 	_tray = tray
 	tray_frame.add_child(tray)
 	for i in range(3):
 		tray.get_child(i).custom_minimum_size.x = clampf((get_viewport_rect().size.x - 76.0) / 3.0, 72.0, 100.0)
-		tray.get_child(i).custom_minimum_size.y = 76
+		tray.get_child(i).custom_minimum_size.y = 48 if compact_view else 56
 		var badge := Label.new()
-		badge.text = ["1. CLAUSES", "2. PARTS\nLOCKED", "3. STRUCTURE\nLOCKED"][i]
+		badge.text = ["1. CLAUSES\nACTIVE", "2. PARTS\nLOCKED", "3. STRUCTURE\nLOCKED"][i]
 		badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		if i == 0:
-			badge.anchor_bottom = 0.0
-			badge.offset_bottom = 24
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		badge.add_theme_font_size_override("font_size", 10)
-		badge.add_theme_color_override("font_color", Color("ffffff"))
+		badge.add_theme_font_override("font", STYLE.TITLE_FONT)
+		badge.add_theme_font_size_override("font_size", 10 if compact_view else 11)
+		badge.add_theme_color_override("font_color", Color("fff6dc"))
 		tray.get_child(i).add_child(badge)
 		_progress_labels.append(badge)
 	tray.get_child(0).set_highlight(true)
+	_upper_space = Control.new()
+	_upper_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_upper_space.size_flags_stretch_ratio = 0.20
+	stack.add_child(_upper_space)
+	var board = BOARD.instantiate()
+	_board = board
+	board.custom_minimum_size.y = 128 if compact_view else 154
+	var sentence_margin: Control = board.get_node("Margin")
+	sentence_margin.offset_top = 46 if compact_view else 50
+	sentence_margin.offset_bottom = -18 if compact_view else -24
+	stack.add_child(board)
+	_sentence = board.get_node("Margin/Scroll/Sentence")
+	_sentence.add_theme_font_override("font", STYLE.body_font())
+	# Unified wooden dashed drop-guide box right below the sentence board for Stage 1 & Stage 3
 	_socket = SOCKET.instantiate()
 	_socket.socket_id = "clause"
-	_socket.custom_minimum_size = Vector2.ZERO
-	_socket.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_socket.offset_left = 4
-	_socket.offset_top = 24
-	_socket.offset_right = -4
-	_socket.offset_bottom = -4
-	tray.get_child(0).add_child(_socket)
+	_socket.wooden_frame = true
+	_socket.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_socket.custom_minimum_size = Vector2(0, 56 if compact_view else 76)
+	stack.add_child(_socket)
 	_slot_hint = Label.new()
-	_slot_hint.text = "Drop Tile"
+	_slot_hint.text = "Drag a Clause tile here"
 	_slot_hint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_slot_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_slot_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_slot_hint.add_theme_font_size_override("font_size", 11)
-	_slot_hint.add_theme_color_override("font_color", Color("f59e0b"))
+	_slot_hint.add_theme_font_override("font", STYLE.TITLE_FONT)
+	_slot_hint.add_theme_font_size_override("font_size", 12 if compact_view else 15)
+	_slot_hint.add_theme_color_override("font_color", Color("fde68a"))
 	_slot_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_socket.add_child(_slot_hint)
 	_slot_tile = TILE.instantiate()
 	_slot_tile.interaction_enabled = false
 	_slot_tile.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_slot_tile.offset_left = 8
+	_slot_tile.offset_top = 6
+	_slot_tile.offset_right = -8
+	_slot_tile.offset_bottom = -6
 	_slot_tile.visible = false
 	_socket.add_child(_slot_tile)
-	_upper_space = Control.new()
-	_upper_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_upper_space.size_flags_stretch_ratio = 0.25
-	stack.add_child(_upper_space)
-	var board = BOARD.instantiate()
-	_board = board
-	board.custom_minimum_size.y = 140 if compact_view else 150
-	if compact_view:
-		var sentence_margin: Control = board.get_node("Margin")
-		sentence_margin.offset_top = 50
-		sentence_margin.offset_bottom = -20
-	stack.add_child(board)
-	_sentence = board.get_node("Margin/Scroll/Sentence")
-	_sentence.add_theme_font_override("font", STYLE.body_font())
 	_lower_space = Control.new()
 	_lower_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_lower_space.size_flags_stretch_ratio = 1.75
+	_lower_space.size_flags_stretch_ratio = 0.80
 	stack.add_child(_lower_space)
 	_notice = Label.new()
 	_notice.add_theme_font_size_override("font_size", 13 if compact_view else 16)
@@ -664,32 +770,28 @@ func _build() -> void:
 	_notice.add_theme_constant_override("shadow_offset_x", 2)
 	_notice.add_theme_constant_override("shadow_offset_y", 2)
 	stack.add_child(_notice)
-	var bank: Container
-	var compact := compact_view
-	if compact: bank = HBoxContainer.new()
-	else: bank = VBoxContainer.new()
+	var bank := HBoxContainer.new()
 	_clause_bank = bank
-	bank.add_theme_constant_override("separation", 8)
+	bank.alignment = BoxContainer.ALIGNMENT_CENTER
+	bank.add_theme_constant_override("separation", 10 if compact_view else 14)
 	bank.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	stack.add_child(bank)
-	var first_row: HBoxContainer
-	var second_row: HBoxContainer
-	if not compact:
-		first_row = HBoxContainer.new()
-		first_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		first_row.add_theme_constant_override("separation", 16)
-		bank.add_child(first_row)
-		second_row = HBoxContainer.new()
-		second_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		bank.add_child(second_row)
+	var clause_tile_dim := 64 if compact_view else 88
 	for id in ["independent", "dependent", "both"]:
+		var holder := PanelContainer.new()
+		var hsb := StyleBoxFlat.new()
+		hsb.bg_color = Color("3b1e0a", 0.55)
+		hsb.border_color = Color("c58b3c", 0.70)
+		hsb.set_border_width_all(2)
+		hsb.set_corner_radius_all(14)
+		hsb.set_content_margin_all(4)
+		holder.add_theme_stylebox_override("panel", hsb)
+		bank.add_child(holder)
 		var tile = TILE.instantiate()
 		tile.tile_id = id
 		tile.artwork = ART[id]
-		tile.custom_minimum_size = Vector2(58, 58) if compact else Vector2(96, 96)
-		if compact: bank.add_child(tile)
-		elif id == "both": second_row.add_child(tile)
-		else: first_row.add_child(tile)
+		tile.custom_minimum_size = Vector2(clause_tile_dim, clause_tile_dim)
+		holder.add_child(tile)
 		_tiles.append(tile)
 	_structure_bank = GridContainer.new()
 	_structure_bank.columns = 2
@@ -717,3 +819,61 @@ func _build() -> void:
 	add_child(_overlay)
 	_overlay.visible = false
 	_overlay.action_selected.connect(_overlay_action)
+	# Screen-edge green/red feedback glow overlay
+	_edge_glow = Control.new()
+	_edge_glow.name = "EdgeGlowOverlay"
+	_edge_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_edge_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_edge_glow.z_index = 60
+	_edge_glow.draw.connect(_draw_edge_glow)
+	add_child(_edge_glow)
+	# Floating tap-anywhere-to-continue banner for unhurried answer review
+	_continue_banner = PanelContainer.new()
+	_continue_banner.name = "ContinueBanner"
+	_continue_banner.anchor_left = 0.5
+	_continue_banner.anchor_right = 0.5
+	_continue_banner.anchor_top = 1.0
+	_continue_banner.anchor_bottom = 1.0
+	_continue_banner.offset_left = -165.0
+	_continue_banner.offset_right = 165.0
+	_continue_banner.offset_top = -64.0
+	_continue_banner.offset_bottom = -16.0
+	_continue_banner.z_index = 70
+	_continue_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_continue_banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 8))
+	_continue_banner.visible = false
+	add_child(_continue_banner)
+	var cont_lbl := Label.new()
+	cont_lbl.name = "Label"
+	cont_lbl.text = "Tap anywhere to continue →"
+	cont_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cont_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cont_lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
+	cont_lbl.add_theme_font_size_override("font_size", 13)
+	cont_lbl.add_theme_color_override("font_color", Color("ffe7a0"))
+	cont_lbl.add_theme_color_override("font_outline_color", Color("2b1207"))
+	cont_lbl.add_theme_constant_override("outline_size", 4)
+	cont_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_continue_banner.add_child(cont_lbl)
+
+
+func _draw_edge_glow() -> void:
+	if not is_instance_valid(_edge_glow) or _edge_glow_alpha <= 0.005:
+		return
+	var sz := _edge_glow.size
+	if sz.x <= 1.0 or sz.y <= 1.0:
+		return
+	var base := _edge_glow_color
+	var thickness := clampf(minf(sz.x, sz.y) * 0.08, 16.0, 44.0)
+	var layers := 5
+	for i in range(layers):
+		var frac := 1.0 - float(i) / float(layers)
+		var inset := (float(i) / float(layers)) * thickness
+		var a := _edge_glow_alpha * frac * frac * 0.42
+		var col := Color(base.r, base.g, base.b, a)
+		var strip := thickness / float(layers) + 2.0
+		# Top, Bottom, Left, Right glowing edge bands
+		_edge_glow.draw_rect(Rect2(0.0, inset, sz.x, strip), col)
+		_edge_glow.draw_rect(Rect2(0.0, sz.y - inset - strip, sz.x, strip), col)
+		_edge_glow.draw_rect(Rect2(inset, 0.0, strip, sz.y), col)
+		_edge_glow.draw_rect(Rect2(sz.x - inset - strip, 0.0, strip, sz.y), col)

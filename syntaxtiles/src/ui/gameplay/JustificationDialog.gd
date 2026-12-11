@@ -7,8 +7,10 @@ const BUTTON = preload("res://src/ui/components/GameButton.tscn")
 const BOARD_TEXTURE = preload("res://assets/boards/board.png")
 const RIBBON = preload("res://assets/boards/ribbon.png")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
+const SFX = preload("res://src/ui/components/SfxPlayer.gd")
 
 var _question: Dictionary = {}
+var _panel: PanelContainer
 var _selected := ""
 var _busy := false
 var _choices: VBoxContainer
@@ -30,6 +32,9 @@ func present(question: Dictionary, initially_correct: bool, context: Dictionary 
 	_selected = ""
 	_busy = false
 	visible = true
+	if is_instance_valid(_panel):
+		var vp := get_viewport().get_visible_rect().size
+		_panel.custom_minimum_size = Vector2(minf(420.0, maxf(260.0, vp.x - 36.0)), minf(640.0, vp.y - 56.0))
 	_heading.text = "Correct! Now explain why." if initially_correct else "Let's understand the correct answer."
 	var stage := int(context.get("stage", 0))
 	var original: Variant = context.get("original", "")
@@ -50,6 +55,10 @@ func present(question: Dictionary, initially_correct: bool, context: Dictionary 
 	prompt.add_theme_font_override("font", STYLE.body_font())
 	prompt.add_theme_color_override("font_color", Color("261005"))
 	prompt.add_theme_font_size_override("font_size", 16)
+	var p_pad := StyleBoxEmpty.new()
+	p_pad.content_margin_top = 8
+	p_pad.content_margin_bottom = 4
+	prompt.add_theme_stylebox_override("normal", p_pad)
 	_choices.add_child(prompt)
 	if not str(context.get("sentence", "")).is_empty():
 		var sentence := Label.new()
@@ -94,7 +103,9 @@ func _fit_choice(tile: Control) -> void:
 func _on_selected(pressed: bool, choice_id: String) -> void:
 	if pressed and not _busy:
 		_selected = choice_id
-		if _choice_nodes.has(choice_id): _choice_nodes[choice_id].modulate = Color.WHITE
+		SFX.play(self, "click", 0.06)
+		for node in _choice_nodes.values():
+			node.modulate = Color.WHITE
 		_submit.disabled = false
 
 
@@ -132,6 +143,7 @@ func _build() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
+	_panel = panel
 	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(24, 18))
 	var viewport := get_viewport().get_visible_rect().size
 	panel.custom_minimum_size = Vector2(minf(420.0, maxf(260.0, viewport.x - 36.0)), minf(640.0, viewport.y - 56.0))
