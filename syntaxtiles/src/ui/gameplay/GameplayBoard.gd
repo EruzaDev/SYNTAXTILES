@@ -22,6 +22,7 @@ const OVERLAY = preload("res://src/ui/gameplay/GameOverlay.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
+const ANIMATED_BG = preload("res://src/ui/components/AnimatedMeadowBackground.tscn")
 const ART := {"independent": "res://assets/clauses/glossy_independent_clause_tile.png", "dependent": "res://assets/clauses/glossy_purple_dependent_clause_tile.png", "both": "res://assets/clauses/ic_dc_both_tile.png"}
 const STRUCTURE_ART := {"simple": "res://assets/structures/glossy_sapphire_simple_syntax_tile.png", "compound": "res://assets/structures/compound_trimmed.png", "complex": "res://assets/structures/complex_sentence_structure_badge.png", "compound_complex": "res://assets/structures/glossy_compound_complex_puzzle_tile.png"}
 
@@ -509,12 +510,9 @@ func _confirm_exit() -> void:
 
 
 func _build() -> void:
-	var background := TextureRect.new()
-	background.texture = BACKGROUND
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var background = ANIMATED_BG.instantiate()
+	background.name = "AnimatedBackground"
+	background.motion_intensity = 0.75
 	add_child(background)
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

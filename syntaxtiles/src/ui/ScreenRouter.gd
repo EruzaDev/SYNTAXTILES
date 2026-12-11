@@ -12,6 +12,8 @@ const MAP = preload("res://src/ui/student/AdventureMap.tscn")
 const TUTORIAL = preload("res://src/ui/student/Tutorial.tscn")
 const PAGE = preload("res://src/ui/student/StudentPage.tscn")
 const SPLASH = preload("res://src/ui/student/Splash.tscn")
+const LOADING = preload("res://src/ui/student/LoadingScreen.tscn")
+const ANIMATED_BG = preload("res://src/ui/components/AnimatedMeadowBackground.tscn")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const LOGO = preload("res://assets/branding/glossy_syntaxtiles_puzzle_logo.png")
 const BOARD = preload("res://assets/boards/board.png")
@@ -28,19 +30,18 @@ var _content: VBoxContainer
 var _page: Control
 var _modal: CanvasLayer
 var _splash: CanvasLayer
+var _loading: CanvasLayer
+var _background: Control
 var _map
 
 
 func _ready() -> void:
-	var bg := TextureRect.new()
-	bg.texture = BACKGROUND
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	_background = ANIMATED_BG.instantiate()
+	_background.name = "AnimatedBackground"
+	add_child(_background)
 	present(NAV.Route.WELCOME)
 	_show_splash()
+	show_loading(1.8)
 
 
 func setup(value) -> void:
@@ -462,10 +463,30 @@ func close_modal() -> bool:
 
 
 func close_splash() -> bool:
-	if not is_instance_valid(_splash): return false
-	_splash.queue_free()
-	_splash = null
-	return true
+	var closed := false
+	if is_instance_valid(_loading):
+		_loading.dismiss()
+		_loading = null
+		closed = true
+	if is_instance_valid(_splash):
+		_splash.queue_free()
+		_splash = null
+		closed = true
+	return closed
+
+
+func show_loading(duration: float = 1.8, messages: Array[String] = [], on_done: Callable = Callable()) -> CanvasLayer:
+	if is_instance_valid(_loading):
+		_loading.dismiss()
+		_loading = null
+	_loading = LOADING.instantiate()
+	add_child(_loading)
+	_loading.finished.connect(func() -> void:
+		_loading = null
+		if on_done.is_valid():
+			on_done.call())
+	_loading.start(duration, messages)
+	return _loading
 
 
 func _show_splash() -> void:
