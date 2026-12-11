@@ -1,5 +1,11 @@
 # Development Status
 
+## UI Motion Polish - Animated Meadow Background & Loading Screen
+
+Added a reusable `AnimatedMeadowBackground` (`meadow_loop.gdshader` + `AnimatedMeadowBackground.gd/.tscn`) and a Stitch-styled `LoadingScreen` (`LoadingScreen.gd/.tscn`) mounted across the app shell (`ScreenRouter.gd`), `Splash.tscn`, `GameplayBoard.gd`, and round-entry transitions (`Boot.gd`). The shader applies color-masked foliage sway to overhead canopy leaves, hillside trees, and foreground flowers, a fine grass-blade wind-gust shimmer across the meadow, and warm morning sun glare/sunbeams while keeping trunks, rocks, mountains, and sky stationary. Ambient overlays add drifting leaves, cloud wisps, sun motes, and meadow butterflies, and pause automatically when Reduced Motion is enabled.
+
+Verification (Godot 4.6.stable Linux): `HeadlessSmokeTest.gd` (PASS, including animated background loop/reduced-motion and loading screen checks), `Phase03Test.gd` (20/20), `Phase04Test.gd` (54/54), `Phase05Test.gd` (40/40), `Phase06Test.gd` (46/46), and `VisualLayoutTest.gd` (180/180) all passed with 0 failures, plus interactive OpenGL desktop verification with 0 shader or script errors. Manual visual acceptance on physical Android hardware remains pending.
+
 ## Phase 06.5 - Stitch fidelity correction, in progress
 
 On `feat/phase-06-5-design-fidelity`, based on Phase 06 commit `d2ffafa`. Chrome rendered all 18 supplied HTML exports at a verified 390×884 CSS viewport and seven overlay states. All 18 pages have missing hosted images; the twelve additional user-supplied screenshots were copied for local reference and the original uncommitted files were left unchanged. The screen-by-screen mapping, browser dependency failures, screenshot filename mismatch, remaining major discrepancies and approval limits are in `VISUAL_FIDELITY_AUDIT.md`.

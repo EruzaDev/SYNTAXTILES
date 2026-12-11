@@ -7,6 +7,7 @@ const NavigationStateScript := preload("res://src/core/navigation/NavigationStat
 const DevelopmentPreview := preload("res://tools/preview/Stage1Preview.tscn")
 const StudentService := preload("res://src/application/StudentService.gd")
 const GameplayBoard := preload("res://src/ui/gameplay/GameplayBoard.tscn")
+const LoadingScreenScene := preload("res://src/ui/student/LoadingScreen.tscn")
 
 @onready var screen_router: Control = $ScreenRouter
 
@@ -47,6 +48,7 @@ func _open_development_preview() -> void:
 	_development_preview = DevelopmentPreview.instantiate()
 	_development_preview.exit_requested.connect(_close_development_preview)
 	add_child(_development_preview)
+	_show_transition_loading(_development_preview, ["Opening preview board...", "Arranging grammar tiles...", "Ready!"])
 
 
 func _close_development_preview() -> void:
@@ -83,6 +85,15 @@ func _start_level(level_id: String) -> void:
 		screen_router.show_message("Unable to start", str(result.error))
 		return
 	screen_router.visible = false
+	_show_transition_loading(_gameplay, ["Loading lesson board...", "Preparing grammar tiles...", "Ready!"])
+
+
+func _show_transition_loading(host: Node, messages: Array[String]) -> void:
+	if DisplayServer.get_name() == "headless" or not is_instance_valid(host):
+		return
+	var loader := LoadingScreenScene.instantiate()
+	host.add_child(loader)
+	loader.start(0.65, messages)
 
 
 func _restart_level(level_id: String) -> void:
