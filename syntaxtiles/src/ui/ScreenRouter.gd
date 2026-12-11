@@ -22,6 +22,10 @@ const LOGO = preload("res://assets/branding/glossy_syntaxtiles_puzzle_logo.png")
 const BOARD = preload("res://assets/boards/board.png")
 const STAR = preload("res://assets/rewards/star_yellow1.png")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
+const SFX = preload("res://src/ui/components/SfxPlayer.gd")
+const MUSIC = preload("res://src/ui/components/MusicPlayer.gd")
+const MALE_ICON = preload("res://assets/characters/male_avatar.png")
+const FEMALE_ICON = preload("res://assets/characters/female_avatar.png")
 const CREAM = preload("res://assets/justification/reason_neutral.png")
 const RIBBON = preload("res://assets/boards/ribbon.png")
 const WELCOME_TEXT := "Master sentence construction by dissecting clauses, syntactic components, and sentence structures—and prove your grammar skills through interactive justifications."
@@ -105,6 +109,7 @@ func present(route: int) -> void:
 		_build_map(map_layer)
 		_update_map_hud_bounds()
 		return
+	MUSIC.play_track(self, "menu")
 	match route:
 		NAV.Route.WELCOME: _welcome()
 		NAV.Route.HOW_TO_PLAY: _tutorial()
@@ -297,7 +302,9 @@ func _header_button(parent: Control, label: String, callback: Callable, variant:
 	button.add_theme_stylebox_override("hover", STYLE.svg_button(variant, "hover"))
 	button.add_theme_stylebox_override("pressed", STYLE.svg_button(variant, "pressed"))
 	button.add_theme_stylebox_override("focus", STYLE.svg_button(variant, "hover"))
-	button.pressed.connect(callback)
+	button.pressed.connect(func() -> void:
+		SFX.play(self, "click", 0.06)
+		callback.call())
 	parent.add_child(button)
 
 
@@ -424,12 +431,32 @@ func _settings() -> void:
 	body.add_theme_constant_override("separation", 8)
 	panel.add_child(body)
 	if service:
+		var profile_row := HBoxContainer.new()
+		profile_row.add_theme_constant_override("separation", 8)
+		body.add_child(profile_row)
+		var p_name := str(service.settings.get("player_name", ""))
+		var p_gender := str(service.settings.get("player_gender", ""))
+		var p_summary := "Player: %s (%s)" % [
+			p_name if not p_name.is_empty() else "Not Set",
+			"Girl" if p_gender == "female" else ("Boy" if p_gender == "male" else "Choose"),
+		]
+		var p_lbl := Label.new()
+		p_lbl.text = "  " + p_summary
+		p_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		p_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		p_lbl.add_theme_font_override("font", DEV_FONTS.current_body_font())
+		p_lbl.add_theme_font_size_override("font_size", 15)
+		p_lbl.add_theme_color_override("font_color", Color("231910"))
+		profile_row.add_child(p_lbl)
+		_header_button(profile_row, "Edit", func() -> void: show_profile_dialog(func() -> void: present(current_route)), "gold", true)
 		_toggle("Adventure Music", "music", body)
+		_volume_slider("Music Volume", "music_volume", true, body)
 		_toggle("Tile Snap SFX", "sound", body)
+		_volume_slider("SFX Volume", "sound_volume", false, body)
 		_toggle("Large Sentence Text", "large_text", body)
 		_toggle("Reduced Tile Motion", "reduced_motion", body)
 		var note := Label.new()
-		note.text = "Audio awaits approved files."
+		note.text = "Music & sound effects are active."
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		note.add_theme_font_override("font", DEV_FONTS.current_body_font())
 		note.add_theme_color_override("font_color", Color("6e3b12"))
@@ -448,6 +475,51 @@ func _settings() -> void:
 		else: show_message("Unable to save", str(result.error)), "emerald")
 	save.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	save.custom_minimum_size = Vector2(210, 50)
+
+
+func _volume_slider(label: String, key: String, is_music: bool, parent: Control) -> void:
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", STYLE.reasoning(false))
+	frame.custom_minimum_size.y = 48
+	parent.add_child(frame)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	frame.add_child(row)
+	var caption := Label.new()
+	caption.text = "  " + label
+	caption.custom_minimum_size.x = 112
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	caption.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	caption.add_theme_font_size_override("font_size", 14)
+	caption.add_theme_color_override("font_color", Color("231910"))
+	row.add_child(caption)
+	var slider := HSlider.new()
+	slider.min_value = 0.0
+	slider.max_value = 1.0
+	slider.step = 0.05
+	slider.value = clampf(float(service.settings.get(key, 0.8)), 0.0, 1.0)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(slider)
+	var pct := Label.new()
+	pct.text = "%d%% " % int(round(slider.value * 100.0))
+	pct.custom_minimum_size.x = 44
+	pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	pct.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pct.add_theme_font_override("font", STYLE.TITLE_FONT)
+	pct.add_theme_font_size_override("font_size", 12)
+	pct.add_theme_color_override("font_color", Color("3b1d0b"))
+	row.add_child(pct)
+	slider.value_changed.connect(func(v: float) -> void:
+		service.settings[key] = v
+		pct.text = "%d%% " % int(round(v * 100.0))
+		if is_music:
+			MUSIC.set_volume(self, v)
+		else:
+			Engine.set_meta("syntaxtiles_sound_volume", v))
+	slider.drag_ended.connect(func(changed: bool) -> void:
+		if changed and not is_music:
+			SFX.play(self, "click", 0.05))
 
 
 func _toggle(label: String, key: String, parent: Control) -> void:
@@ -475,6 +547,11 @@ func _toggle(label: String, key: String, parent: Control) -> void:
 	row.add_child(button)
 	button.pressed.connect(func() -> void:
 		service.settings[key] = not service.settings[key]
+		if key == "sound":
+			Engine.set_meta("syntaxtiles_sfx_enabled", bool(service.settings[key]))
+		elif key == "music":
+			MUSIC.set_enabled(self, bool(service.settings[key]))
+		SFX.play(self, "click", 0.05)
 		button.text = "ON" if service.settings[key] else "OFF"
 		for state in ["normal", "hover", "pressed", "focus"]: button.add_theme_stylebox_override(state, STYLE.toggle(service.settings[key])))
 
@@ -513,7 +590,7 @@ func _build_map(parent: Control) -> void:
 	_map = MAP.instantiate()
 	_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	parent.add_child(_map)
-	_map.setup(active_lesson, states)
+	_map.setup(active_lesson, states, service.settings if service else {})
 	_map.level_selected.connect(_preview_level)
 
 	# Floating top wooden header bar
@@ -585,8 +662,18 @@ func _build_map(parent: Control) -> void:
 func _preview_level(id: String) -> void:
 	if id.begins_with("upcoming-"):
 		var num := id.trim_prefix("upcoming-")
+		var target_idx := maxi(0, int(num) - 1)
 		if not service or service.active().is_empty():
-			show_message("Level %s" % num, "No approved lesson is active yet. Open Settings -> Dev Tools to explore Student Mode (Draft), or choose an approved lesson when available.")
+			show_message(
+				"Level %s" % num,
+				"No approved lesson is active yet. Open Settings -> Dev Tools to play the Draft Lesson, or walk your character here to preview the path!",
+				"Walk Here",
+				func() -> void:
+					if service:
+						service.set_last_map_level_index(target_idx)
+					if is_instance_valid(_map):
+						_map.walk_to_level(target_idx)
+			)
 		else:
 			show_message("Level %s Locked" % num, "Complete earlier levels along the path to unlock Level %s." % num)
 		return
@@ -597,8 +684,143 @@ func _preview_level(id: String) -> void:
 	var states: Array = service.level_states().data
 	for i in range(states.size()):
 		if states[i].level_id == id:
-			show_message("Level %d" % (i + 1), "Best: %d points • %d stars\n%s" % [states[i].best_points, states[i].stars, "Replay this level?" if states[i].completed else "Ready to play?"], "Play", func() -> void: play_requested.emit(id))
+			var level_idx := i
+			show_message(
+				"Level %d" % (i + 1),
+				"Best: %d points • %d stars\n%s" % [states[i].best_points, states[i].stars, "Replay this level?" if states[i].completed else "Ready to play?"],
+				"Play",
+				func() -> void:
+					if service:
+						service.set_last_map_level_index(level_idx)
+					if is_instance_valid(_map) and DisplayServer.get_name() != "headless":
+						_map.walk_to_level(level_idx, func() -> void: play_requested.emit(id))
+					else:
+						play_requested.emit(id)
+			)
 			return
+
+
+func show_profile_dialog(on_saved: Callable = Callable()) -> void:
+	if is_instance_valid(_modal):
+		_modal.queue_free()
+	_modal = CanvasLayer.new()
+	_modal.layer = 125
+	add_child(_modal)
+	var overlay := ColorRect.new()
+	overlay.color = Color(0, 0, 0, 0.72)
+	overlay.theme = theme
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	_modal.add_child(overlay)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var modal_wrap := VBoxContainer.new()
+	modal_wrap.add_theme_constant_override("separation", -14)
+	center.add_child(modal_wrap)
+	var head_center := CenterContainer.new()
+	head_center.z_index = 2
+	modal_wrap.add_child(head_center)
+	var head_sign := PanelContainer.new()
+	head_sign.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(24, 8))
+	head_center.add_child(head_sign)
+	var heading := Label.new()
+	heading.text = "CHOOSE ADVENTURER"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 15)
+	heading.add_theme_color_override("font_color", Color("ffe7a0"))
+	heading.add_theme_constant_override("outline_size", 4)
+	heading.add_theme_color_override("font_outline_color", Color("2b1207"))
+	head_sign.add_child(heading)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(26, 22))
+	panel.custom_minimum_size = Vector2(310, 320)
+	modal_wrap.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+
+	var current_gender := str(service.settings.get("player_gender", "male")) if service else "male"
+	if current_gender != "female":
+		current_gender = "male"
+	var selected := {"gender": current_gender}
+
+	var preview_center := CenterContainer.new()
+	preview_center.custom_minimum_size = Vector2(0, 104)
+	box.add_child(preview_center)
+	var icon_frame := PanelContainer.new()
+	icon_frame.custom_minimum_size = Vector2(96, 96)
+	var frame_style := StyleBoxFlat.new()
+	frame_style.bg_color = Color("f6e7c5")
+	frame_style.border_color = Color("8c5523")
+	frame_style.set_border_width_all(4)
+	frame_style.set_corner_radius_all(20)
+	frame_style.set_content_margin_all(6)
+	icon_frame.add_theme_stylebox_override("panel", frame_style)
+	preview_center.add_child(icon_frame)
+	var icon_preview := TextureRect.new()
+	icon_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon_preview.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	icon_preview.texture = FEMALE_ICON if current_gender == "female" else MALE_ICON
+	icon_frame.add_child(icon_preview)
+
+	var name_input := LineEdit.new()
+	name_input.name = "PlayerNameInput"
+	name_input.placeholder_text = "Enter your name..."
+	name_input.text = str(service.settings.get("player_name", "")) if service else ""
+	name_input.max_length = 20
+	name_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_input.custom_minimum_size = Vector2(0, 44)
+	name_input.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	name_input.add_theme_font_size_override("font_size", 16)
+	name_input.add_theme_color_override("font_color", Color("261005"))
+	name_input.add_theme_color_override("font_placeholder_color", Color("7a5330"))
+	name_input.add_theme_stylebox_override("normal", STYLE.parchment(10))
+	name_input.add_theme_stylebox_override("focus", STYLE.parchment(10))
+	box.add_child(name_input)
+
+	var gender_row := HBoxContainer.new()
+	gender_row.add_theme_constant_override("separation", 8)
+	box.add_child(gender_row)
+
+	var boy_btn := BUTTON.instantiate()
+	boy_btn.label = "Boy"
+	boy_btn.custom_minimum_size = Vector2(0, 44)
+	boy_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gender_row.add_child(boy_btn)
+
+	var girl_btn := BUTTON.instantiate()
+	girl_btn.label = "Girl"
+	girl_btn.custom_minimum_size = Vector2(0, 44)
+	girl_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gender_row.add_child(girl_btn)
+
+	var refresh_gender := func() -> void:
+		var is_male: bool = selected.gender == "male"
+		_apply_svg_skin(boy_btn, "emerald" if is_male else "parchment")
+		_apply_svg_skin(girl_btn, "emerald" if not is_male else "parchment")
+		icon_preview.texture = MALE_ICON if is_male else FEMALE_ICON
+	refresh_gender.call()
+
+	boy_btn.pressed.connect(func() -> void:
+		selected.gender = "male"
+		refresh_gender.call())
+	girl_btn.pressed.connect(func() -> void:
+		selected.gender = "female"
+		refresh_gender.call())
+
+	var save_btn := BUTTON.instantiate()
+	save_btn.label = "Start Adventure"
+	save_btn.custom_minimum_size = Vector2(0, 48)
+	_apply_svg_skin(save_btn, "emerald")
+	save_btn.pressed.connect(func() -> void:
+		if service:
+			service.set_player_profile(name_input.text, selected.gender)
+		close_modal()
+		if on_saved.is_valid():
+			on_saved.call())
+	box.add_child(save_btn)
 
 
 func show_message(title: String, message: String, action: String = "OK", callback: Callable = Callable()) -> void:
@@ -681,6 +903,7 @@ func close_modal() -> bool:
 
 func close_splash() -> bool:
 	var closed := false
+	var splash_was_open := is_instance_valid(_splash)
 	if is_instance_valid(_loading):
 		_loading.dismiss()
 		_loading = null
@@ -689,6 +912,8 @@ func close_splash() -> bool:
 		_splash.queue_free()
 		_splash = null
 		closed = true
+	if splash_was_open and DisplayServer.get_name() != "headless" and service and not service.has_player_profile():
+		call_deferred("show_profile_dialog")
 	return closed
 
 
@@ -731,7 +956,9 @@ func _button_in(parent: Control, label: String, callback: Callable, variant: Str
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_apply_svg_skin(button, variant)
 	button.get_node("Label").add_theme_font_size_override("font_size", 16)
-	button.pressed.connect(callback)
+	button.pressed.connect(func() -> void:
+		SFX.play(self, "click", 0.06)
+		callback.call())
 	parent.add_child(button)
 	return button
 

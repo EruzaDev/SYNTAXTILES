@@ -9,7 +9,19 @@ var base: String
 var store
 var repo
 var lessons: Array = []
-var settings := {"schema_version": 1, "active_lesson_id": "", "music": true, "sound": true, "reduced_motion": false, "large_text": false}
+var settings := {
+	"schema_version": 1,
+	"active_lesson_id": "",
+	"music": true,
+	"sound": true,
+	"music_volume": 0.8,
+	"sound_volume": 0.85,
+	"reduced_motion": false,
+	"large_text": false,
+	"player_name": "",
+	"player_gender": "",
+	"last_map_level_index": 0,
+}
 var error := ""
 var development := false
 
@@ -83,6 +95,25 @@ func select_lesson(id: String) -> Dictionary:
 	return {"ok": false, "error": "Lesson is not published"}
 
 
+func has_player_profile() -> bool:
+	return not str(settings.get("player_gender", "")).is_empty()
+
+
+func set_player_profile(display_name: String, gender: String) -> Dictionary:
+	var clean_name := display_name.strip_edges().substr(0, 20)
+	if clean_name.is_empty():
+		clean_name = "Adventurer"
+	var clean_gender := "female" if gender.to_lower() == "female" else "male"
+	settings["player_name"] = clean_name
+	settings["player_gender"] = clean_gender
+	return save_settings()
+
+
+func set_last_map_level_index(idx: int) -> Dictionary:
+	settings["last_map_level_index"] = maxi(0, idx)
+	return save_settings()
+
+
 func save_settings() -> Dictionary:
 	_apply_preferences()
 	return store.write("settings", "student", settings)
@@ -91,6 +122,10 @@ func save_settings() -> Dictionary:
 func _apply_preferences() -> void:
 	Engine.set_meta("syntaxtiles_reduced_motion", settings.reduced_motion)
 	Engine.set_meta("syntaxtiles_large_text", settings.large_text)
+	Engine.set_meta("syntaxtiles_sfx_enabled", bool(settings.sound))
+	Engine.set_meta("syntaxtiles_music_enabled", bool(settings.music))
+	Engine.set_meta("syntaxtiles_music_volume", clampf(float(settings.get("music_volume", 0.8)), 0.0, 1.0))
+	Engine.set_meta("syntaxtiles_sound_volume", clampf(float(settings.get("sound_volume", 0.85)), 0.0, 1.0))
 	for entry in [["Music", "music"], ["SFX", "sound"]]:
 		var bus := AudioServer.get_bus_index(entry[0])
 		if bus >= 0: AudioServer.set_bus_mute(bus, not settings[entry[1]])

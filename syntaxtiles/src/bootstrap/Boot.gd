@@ -8,6 +8,8 @@ const DevelopmentPreview := preload("res://tools/preview/Stage1Preview.tscn")
 const StudentService := preload("res://src/application/StudentService.gd")
 const GameplayBoard := preload("res://src/ui/gameplay/GameplayBoard.tscn")
 const LoadingScreenScene := preload("res://src/ui/student/LoadingScreen.tscn")
+const CloudTransitionScript := preload("res://src/ui/student/CloudTransition.gd")
+const MUSIC := preload("res://src/ui/components/MusicPlayer.gd")
 
 @onready var screen_router: Control = $ScreenRouter
 
@@ -48,6 +50,7 @@ func _open_development_preview() -> void:
 	_development_preview = DevelopmentPreview.instantiate()
 	_development_preview.exit_requested.connect(_close_development_preview)
 	add_child(_development_preview)
+	MUSIC.play_track(self, "gameplay")
 	_show_transition_loading(_development_preview, ["Opening preview board...", "Arranging grammar tiles...", "Ready!"])
 
 
@@ -55,6 +58,7 @@ func _close_development_preview() -> void:
 	if is_instance_valid(_development_preview): _development_preview.queue_free()
 	_development_preview = null
 	screen_router.visible = true
+	MUSIC.play_track(self, "menu")
 
 
 func _open_development_student() -> void:
@@ -72,20 +76,28 @@ func _start_level(level_id: String) -> void:
 	if not choice.ok:
 		screen_router.show_message("Unable to start", str(choice.error))
 		return
-	_gameplay = GameplayBoard.instantiate()
-	_gameplay.storage_base = student.base
-	_gameplay.exit_requested.connect(_close_gameplay)
-	_gameplay.restart_requested.connect(_restart_level)
-	add_child(_gameplay)
-	var attempt_id := "round-" + Crypto.new().generate_random_bytes(16).hex_encode()
-	var result: Dictionary = _gameplay.start_lesson(student.active(), choice.level_id, choice.exercise_id, attempt_id, student.development)
-	if not result.ok:
-		_gameplay.queue_free()
-		_gameplay = null
-		screen_router.show_message("Unable to start", str(result.error))
+	var launch_board := func() -> void:
+		if is_instance_valid(_gameplay): return
+		_gameplay = GameplayBoard.instantiate()
+		_gameplay.storage_base = student.base
+		_gameplay.exit_requested.connect(_close_gameplay)
+		_gameplay.restart_requested.connect(_restart_level)
+		add_child(_gameplay)
+		var attempt_id := "round-" + Crypto.new().generate_random_bytes(16).hex_encode()
+		var result: Dictionary = _gameplay.start_lesson(student.active(), choice.level_id, choice.exercise_id, attempt_id, student.development)
+		if not result.ok:
+			_gameplay.queue_free()
+			_gameplay = null
+			screen_router.show_message("Unable to start", str(result.error))
+			return
+		screen_router.visible = false
+		MUSIC.play_track(self, "gameplay")
+	if DisplayServer.get_name() == "headless":
+		launch_board.call()
 		return
-	screen_router.visible = false
-	_show_transition_loading(_gameplay, ["Loading lesson board...", "Preparing grammar tiles...", "Ready!"])
+	var cloud := CloudTransitionScript.new()
+	add_child(cloud)
+	cloud.play(launch_board)
 
 
 func _show_transition_loading(host: Node, messages: Array[String]) -> void:

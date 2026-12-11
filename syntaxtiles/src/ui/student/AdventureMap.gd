@@ -7,6 +7,9 @@ const MAP_TEXTURE := preload("res://assets/level_map/background_levels.jpeg")
 const MAP_SHADER := preload("res://src/ui/student/map_idle.gdshader")
 const STYLE := preload("res://src/ui/components/GameStyle.gd")
 const IDLE_MOTION := preload("res://src/ui/components/IdleMotion.gd")
+const MAP_AVATAR := preload("res://src/ui/components/MapAvatar.gd")
+const SFX := preload("res://src/ui/components/SfxPlayer.gd")
+const MUSIC := preload("res://src/ui/components/MusicPlayer.gd")
 
 const TOTAL_MAP_LEVELS := 30
 
@@ -124,6 +127,22 @@ var _map_height: float = 2864.0
 var _has_focused: bool = false
 var _dragging: bool = false
 var _drag_last_y: float = 0.0
+var _avatar: MapAvatar
+var _avatar_level_index: int = 0
+var _profile: Dictionary = {}
+var _walk_path: Array[Vector2] = []
+var _walk_total_len: float = 0.0
+var _walk_dist: float = 0.0
+var _walk_speed: float = 140.0
+var _walking_active: bool = false
+var _walk_target_index: int = 0
+var _walk_on_arrived: Callable = Callable()
+var _travel_mode: String = "none" # "none", "bird", "teleport"
+var _travel_t: float = 0.0
+var _travel_dur: float = 1.45
+var _travel_from: Vector2 = Vector2.ZERO
+var _travel_to: Vector2 = Vector2.ZERO
+var _zone_music: String = ""
 var nodes := {}
 
 
@@ -131,7 +150,7 @@ func _ready() -> void:
 	resized.connect(_relayout)
 
 
-func setup(lesson: Dictionary, states: Array) -> void:
+func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -142,6 +161,11 @@ func setup(lesson: Dictionary, states: Array) -> void:
 	_current_index = 0
 	_current_ring_pos = Vector2(-1000.0, -1000.0)
 	_has_focused = false
+	_walking_active = false
+	_travel_mode = "none"
+	_zone_music = ""
+	_walk_path.clear()
+	_profile = profile.duplicate(true) if profile is Dictionary else {}
 
 	_scroll = ScrollContainer.new()
 	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -215,7 +239,23 @@ func setup(lesson: Dictionary, states: Array) -> void:
 		lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
 		lbl.add_theme_font_size_override("font_size", 15)
 
-		if bool(state.unlocked) or bool(state.current):
+		var stars_count := int(state.stars)
+		if bool(state.completed) and stars_count >= 3:
+			# 3 Stars — Gleaming Gold podium
+			button.modulate = Color(1.0, 0.92, 0.42, 1.0)
+			lbl.add_theme_color_override("font_color", Color("3b1d05"))
+			lbl.add_theme_constant_override("outline_size", 0)
+		elif bool(state.completed) and stars_count == 2:
+			# 2 Stars — Bright Silver podium
+			button.modulate = Color(0.84, 0.91, 1.0, 1.0)
+			lbl.add_theme_color_override("font_color", Color("1e293b"))
+			lbl.add_theme_constant_override("outline_size", 0)
+		elif bool(state.completed) and stars_count == 1:
+			# 1 Star — Warm Bronze podium
+			button.modulate = Color(0.90, 0.56, 0.32, 1.0)
+			lbl.add_theme_color_override("font_color", Color("2b1205"))
+			lbl.add_theme_constant_override("outline_size", 0)
+		elif bool(state.unlocked) or bool(state.current):
 			button.modulate = Color.WHITE
 			lbl.add_theme_color_override("font_color", Color("261005"))
 			lbl.add_theme_constant_override("outline_size", 0)
@@ -292,7 +332,25 @@ func setup(lesson: Dictionary, states: Array) -> void:
 			"badge": badge_lbl,
 			"flag": flag_lbl,
 			"is_current": bool(state.current),
+			"completed": bool(state.completed),
+			"star_count": stars_count,
+			"level_id": level_id,
 		})
+
+	# Place the player's avatar on the previous level they played (or current level)
+	var saved_idx := int(_profile.get("last_map_level_index", -1))
+	if saved_idx >= 0 and saved_idx < total_nodes:
+		_avatar_level_index = saved_idx
+	else:
+		_avatar_level_index = clampi(_current_index, 0, total_nodes - 1)
+	_avatar = MAP_AVATAR.new()
+	_avatar.name = "PlayerAvatar"
+	_avatar.z_index = 10
+	var p_gender := str(_profile.get("player_gender", "male"))
+	var p_name := str(_profile.get("player_name", ""))
+	_avatar.set_avatar(p_gender, p_name)
+	_canvas.add_child(_avatar)
+	_update_zone_music_for_index(_avatar_level_index)
 
 	call_deferred("_relayout")
 
@@ -345,10 +403,116 @@ func _relayout() -> void:
 		if bool(entry.is_current):
 			_current_ring_pos = center
 			_focus_y = center.y
+	if is_instance_valid(_avatar) and not _node_centers.is_empty():
+		var av_dim := 66.0 * node_scale
+		_avatar.set_avatar_size(av_dim)
+		var av_idx := clampi(_avatar_level_index, 0, _node_centers.size() - 1)
+		if not _walking_active:
+			_position_avatar_at(_node_centers[av_idx])
 	if not _has_focused:
 		_has_focused = true
 		_focus_current()
 		call_deferred("_focus_current")
+
+
+func _position_avatar_at(road_pos: Vector2) -> void:
+	if not is_instance_valid(_avatar):
+		return
+	var sz := _avatar.size
+	_avatar.position = Vector2(road_pos.x - sz.x * 0.5, road_pos.y - sz.y * 0.92)
+
+
+func index_for_level_id(level_id: String) -> int:
+	for i in range(_node_items.size()):
+		if str(_node_items[i].get("level_id", "")) == level_id:
+			return i
+	if level_id.begins_with("upcoming-"):
+		var n := int(level_id.trim_prefix("upcoming-")) - 1
+		if n >= 0 and n < _node_items.size():
+			return n
+	return _avatar_level_index
+
+
+func build_road_path(from_idx: int, to_idx: int) -> Array[Vector2]:
+	var pts: Array[Vector2] = []
+	if _node_centers.is_empty():
+		return pts
+	var a := clampi(from_idx, 0, _node_centers.size() - 1)
+	var b := clampi(to_idx, 0, _node_centers.size() - 1)
+	pts.append(_node_centers[a])
+	if a == b:
+		return pts
+	var step := 1 if b > a else -1
+	var cur := a
+	while cur != b:
+		var nxt := cur + step
+		var seg_key := cur if step > 0 else nxt
+		if SEGMENT_WAYPOINTS.has(seg_key):
+			var wps: Array = SEGMENT_WAYPOINTS[seg_key]
+			if step > 0:
+				for wp in wps:
+					pts.append(Vector2(wp.x * _map_width, wp.y * _map_height))
+			else:
+				for k in range(wps.size() - 1, -1, -1):
+					var wp: Vector2 = wps[k]
+					pts.append(Vector2(wp.x * _map_width, wp.y * _map_height))
+		pts.append(_node_centers[nxt])
+		cur = nxt
+	return pts
+
+
+func walk_to_level(target_idx: int, on_arrived: Callable = Callable()) -> void:
+	if _node_centers.is_empty():
+		if on_arrived.is_valid():
+			on_arrived.call()
+		return
+	var clamped := clampi(target_idx, 0, _node_centers.size() - 1)
+	var reduced := bool(Engine.get_meta("syntaxtiles_reduced_motion", false))
+	if DisplayServer.get_name() == "headless" or reduced or clamped == _avatar_level_index or not is_instance_valid(_avatar):
+		_avatar_level_index = clamped
+		_position_avatar_at(_node_centers[clamped])
+		if is_instance_valid(_avatar):
+			_avatar.set_walking(false)
+			_avatar.modulate.a = 1.0
+			_avatar.scale = Vector2.ONE
+		if on_arrived.is_valid():
+			on_arrived.call()
+		return
+
+	# Long-distance travel (3+ levels away): Bird shadow pickup for Boy, Star teleport for Girl!
+	if absi(clamped - _avatar_level_index) >= 3:
+		_walking_active = false
+		_walk_target_index = clamped
+		_walk_on_arrived = on_arrived
+		_travel_from = _node_centers[_avatar_level_index]
+		_travel_to = _node_centers[clamped]
+		_travel_t = 0.0
+		var is_female := str(_profile.get("player_gender", "male")).to_lower() == "female"
+		_travel_mode = "teleport" if is_female else "bird"
+		_travel_dur = 1.25 if is_female else 1.65
+		SFX.play(self, "teleport" if is_female else "fly_swoosh")
+		_avatar.set_walking(false, _travel_to.x - _travel_from.x)
+		return
+
+	_travel_mode = "none"
+	_walk_path = build_road_path(_avatar_level_index, clamped)
+	_walk_total_len = _polyline_length(_walk_path)
+	if _walk_total_len < 4.0:
+		_avatar_level_index = clamped
+		_position_avatar_at(_node_centers[clamped])
+		if on_arrived.is_valid():
+			on_arrived.call()
+		return
+	_walk_target_index = clamped
+	_walk_dist = 0.0
+	var s := clampf(_map_width / 360.0, 0.80, 1.55)
+	# Keep walk lively (~0.7s for 1 level, capped at ~2.0s for multi-level jumps)
+	var desired_dur := clampf(_walk_total_len / (145.0 * s), 0.65, 2.0)
+	_walk_speed = _walk_total_len / desired_dur
+	_walk_on_arrived = on_arrived
+	_walking_active = true
+	var initial := _sample_polyline_at(_walk_path, 2.0)
+	_avatar.set_walking(true, Vector2(initial.dir).x)
 
 
 func _anchor_for_index(i: int, authored: Variant) -> Vector2:
@@ -360,6 +524,36 @@ func _anchor_for_index(i: int, authored: Variant) -> Vector2:
 
 
 func _process(delta: float) -> void:
+	if _travel_mode != "none" and is_instance_valid(_avatar):
+		_update_special_travel(delta)
+	elif _walking_active and is_instance_valid(_avatar):
+		_walk_dist += _walk_speed * delta
+		if _walk_dist >= _walk_total_len:
+			_walking_active = false
+			_avatar_level_index = _walk_target_index
+			_position_avatar_at(_node_centers[_avatar_level_index])
+			_avatar.set_walking(false)
+			_update_zone_music_for_index(_avatar_level_index)
+			var cb := _walk_on_arrived
+			_walk_on_arrived = Callable()
+			if cb.is_valid():
+				cb.call()
+		else:
+			var sample := _sample_polyline_at(_walk_path, _walk_dist)
+			var pos: Vector2 = sample.pos
+			var dir: Vector2 = sample.dir
+			_position_avatar_at(pos)
+			_avatar.set_walking(true, dir.x)
+			if is_instance_valid(_scroll):
+				var target_scroll := maxi(0, int(pos.y - _scroll.size.y * 0.52))
+				_scroll.scroll_vertical = int(lerpf(float(_scroll.scroll_vertical), float(target_scroll), clampf(delta * 7.5, 0.0, 1.0)))
+	elif is_instance_valid(_scroll) and _map_height > 10.0:
+		# Progressing map music as player scrolls through Village -> Forest -> Deep Cavern/Summit
+		var center_ratio := clampf((float(_scroll.scroll_vertical) + _scroll.size.y * 0.5) / _map_height, 0.0, 1.0)
+		var zone := "village" if center_ratio > 0.66 else ("forest" if center_ratio > 0.34 else "cavern")
+		if zone != _zone_music:
+			_zone_music = zone
+			MUSIC.play_track(self, zone)
 	var reduced := bool(Engine.get_meta("syntaxtiles_reduced_motion", false))
 	if _shader_mat != null:
 		_shader_mat.set_shader_parameter("motion_scale", 0.0 if reduced else 1.0)
@@ -372,6 +566,81 @@ func _process(delta: float) -> void:
 		_shader_mat.set_shader_parameter("time_sec", _elapsed)
 	if is_instance_valid(_atmosphere):
 		_atmosphere.queue_redraw()
+
+
+func _update_zone_music_for_index(level_idx: int) -> void:
+	var zone := "village" if level_idx < 10 else ("forest" if level_idx < 20 else "cavern")
+	if zone != _zone_music:
+		_zone_music = zone
+		MUSIC.play_track(self, zone)
+
+
+func _update_special_travel(delta: float) -> void:
+	_travel_t += delta
+	var u := clampf(_travel_t / maxf(_travel_dur, 0.1), 0.0, 1.0)
+	if u >= 1.0:
+		_travel_mode = "none"
+		_avatar_level_index = _walk_target_index
+		_avatar.modulate.a = 1.0
+		_avatar.scale = Vector2.ONE
+		_avatar.rotation = 0.0
+		_avatar.set_walking(false)
+		_position_avatar_at(_travel_to)
+		var cb := _walk_on_arrived
+		_walk_on_arrived = Callable()
+		if cb.is_valid():
+			cb.call()
+		return
+
+	var focus_y := _travel_from.y
+	if _travel_mode == "bird":
+		# 0.00..0.22: bird shadow swoops in; 0.22..0.78: lifts & carries knight; 0.78..1.00: sets down & flies off
+		var s := clampf(_map_width / 360.0, 0.80, 1.55)
+		if u < 0.22:
+			_position_avatar_at(_travel_from)
+			_avatar.rotation = 0.0
+			focus_y = _travel_from.y
+		elif u < 0.78:
+			var fu := (u - 0.22) / 0.56
+			var eased := fu * fu * (3.0 - 2.0 * fu)
+			var ground_pos := _travel_from.lerp(_travel_to, eased)
+			var lift := sin(fu * PI) * 58.0 * s
+			_position_avatar_at(ground_pos + Vector2(0.0, -lift))
+			_avatar.rotation = sin(fu * PI * 4.0) * 0.12
+			focus_y = ground_pos.y
+		else:
+			var lu := (u - 0.78) / 0.22
+			var bounce := sin(lu * PI) * 6.0 * s
+			_position_avatar_at(_travel_to + Vector2(0.0, -bounce))
+			_avatar.rotation = 0.0
+			focus_y = _travel_to.y
+	elif _travel_mode == "teleport":
+		# 0.00..0.34: shrink & vanish in magic starlight; 0.34..0.66: streak to target; 0.66..1.00: materialize!
+		var sz := _avatar.size
+		_avatar.pivot_offset = Vector2(sz.x * 0.5, sz.y * 0.85)
+		if u < 0.34:
+			var vu := u / 0.34
+			_position_avatar_at(_travel_from)
+			_avatar.modulate.a = 1.0 - vu
+			var sc := 1.0 - vu * 0.65
+			_avatar.scale = Vector2(sc, 1.0 + vu * 0.35)
+			focus_y = _travel_from.y
+		elif u < 0.66:
+			var su := (u - 0.34) / 0.32
+			var eased := su * su * (3.0 - 2.0 * su)
+			_avatar.modulate.a = 0.0
+			focus_y = lerpf(_travel_from.y, _travel_to.y, eased)
+		else:
+			var ru := (u - 0.66) / 0.34
+			_position_avatar_at(_travel_to)
+			_avatar.modulate.a = ru
+			var sc := 0.35 + ru * 0.65
+			_avatar.scale = Vector2(sc, 1.35 - ru * 0.35)
+			focus_y = _travel_to.y
+
+	if is_instance_valid(_scroll):
+		var target_scroll := maxi(0, int(focus_y - _scroll.size.y * 0.52))
+		_scroll.scroll_vertical = int(lerpf(float(_scroll.scroll_vertical), float(target_scroll), clampf(delta * 8.5, 0.0, 1.0)))
 
 
 func _sample_polyline_at(pts: Array[Vector2], target_dist: float) -> Dictionary:
@@ -464,7 +733,21 @@ func _draw_atmosphere() -> void:
 		elif is_unlocked or (i % 2 == 0):
 			_draw_chevron(arrow_sample.pos, arrow_sample.dir, 5.2 * s, Color(1.0, 0.96, 0.80, 0.86), outline_col)
 
-	# 2. Pulsing golden aura ring under the current level
+	# 2. Gold (3★), Silver (2★), and Bronze (1★) podium rings under completed levels
+	for idx in range(mini(_node_centers.size(), _node_items.size())):
+		var item: Dictionary = _node_items[idx]
+		if not bool(item.get("completed", false)):
+			continue
+		var sc := int(item.get("star_count", 0))
+		if sc <= 0:
+			continue
+		var center := _node_centers[idx]
+		var rim_col := Color(1.0, 0.84, 0.22, 0.88) if sc >= 3 else (Color(0.80, 0.88, 0.98, 0.85) if sc == 2 else Color(0.84, 0.48, 0.24, 0.85))
+		var fill_col := Color(rim_col.r, rim_col.g, rim_col.b, 0.22)
+		_atmosphere.draw_circle(center, 25.0 * s, fill_col)
+		_atmosphere.draw_arc(center, 23.0 * s, 0.0, TAU, 28, rim_col, 2.6 * s)
+
+	# 2b. Pulsing golden aura ring under the current level
 	if _current_ring_pos.x > 0.0:
 		var pulse := 0.5 + 0.5 * sin(t * 2.6)
 		_atmosphere.draw_circle(_current_ring_pos, (27.0 + pulse * 6.0) * s, Color(1.0, 0.88, 0.36, 0.20 + pulse * 0.16))
@@ -524,6 +807,111 @@ func _draw_atmosphere() -> void:
 			])
 			_atmosphere.draw_colored_polygon(wing, bcol)
 		_atmosphere.draw_circle(bp, 1.2 * s, Color(0.24, 0.14, 0.06, 0.9))
+
+	# 8. Long-distance travel FX (giant bird shadow pickup for Boy / star teleport for Girl)
+	if _travel_mode == "bird":
+		_draw_bird_shadow_fx(s)
+	elif _travel_mode == "teleport":
+		_draw_teleport_fx(s)
+
+
+func _draw_bird_shadow_fx(s: float) -> void:
+	var u := clampf(_travel_t / maxf(_travel_dur, 0.1), 0.0, 1.0)
+	var bird_pos: Vector2
+	var bird_scale := 1.0
+	var bird_alpha := 0.42
+	if u < 0.22:
+		var au := u / 0.22
+		var start_p := _travel_from + Vector2(-_map_width * 0.65, -90.0 * s)
+		bird_pos = start_p.lerp(_travel_from, au * au * (3.0 - 2.0 * au))
+		bird_scale = lerpf(1.35, 0.95, au)
+		bird_alpha = lerpf(0.18, 0.46, au)
+	elif u < 0.78:
+		var fu := (u - 0.22) / 0.56
+		var eased := fu * fu * (3.0 - 2.0 * fu)
+		bird_pos = _travel_from.lerp(_travel_to, eased) + Vector2(0.0, 10.0 * s)
+		bird_scale = 0.95 + sin(fu * PI) * 0.35
+		bird_alpha = 0.44 - sin(fu * PI) * 0.08
+	else:
+		var lu := (u - 0.78) / 0.22
+		var end_p := _travel_to + Vector2(_map_width * 0.70, -110.0 * s)
+		bird_pos = _travel_to.lerp(end_p, lu)
+		bird_scale = lerpf(0.95, 1.4, lu)
+		bird_alpha = lerpf(0.42, 0.0, lu)
+		# Landing dust ring at destination
+		var dust_r := (12.0 + lu * 24.0) * s
+		_atmosphere.draw_arc(_travel_to, dust_r, 0.0, TAU, 24, Color(0.96, 0.92, 0.80, (1.0 - lu) * 0.65), 3.0 * s)
+
+	var flap := sin(_travel_t * 16.0)
+	var bs := 44.0 * s * bird_scale
+	var shadow_col := Color(0.08, 0.10, 0.14, bird_alpha)
+	# Swept bird-of-prey silhouette (body + tail + flapping left/right wings)
+	var body := PackedVector2Array([
+		bird_pos + Vector2(0.0, -bs * 0.62),
+		bird_pos + Vector2(bs * 0.18, -bs * 0.12),
+		bird_pos + Vector2(bs * 0.24, bs * 0.52),
+		bird_pos + Vector2(0.0, bs * 0.36),
+		bird_pos + Vector2(-bs * 0.24, bs * 0.52),
+		bird_pos + Vector2(-bs * 0.18, -bs * 0.12),
+	])
+	_atmosphere.draw_colored_polygon(body, shadow_col)
+	var wing_tip_y := -bs * 0.15 + flap * bs * 0.32
+	for side in [-1.0, 1.0]:
+		var wing := PackedVector2Array([
+			bird_pos + Vector2(side * bs * 0.12, -bs * 0.25),
+			bird_pos + Vector2(side * bs * 1.18, wing_tip_y),
+			bird_pos + Vector2(side * bs * 0.88, wing_tip_y + bs * 0.34),
+			bird_pos + Vector2(side * bs * 0.14, bs * 0.14),
+		])
+		_atmosphere.draw_colored_polygon(wing, shadow_col)
+
+
+func _draw_star_sparkle(pos: Vector2, rad: float, col: Color) -> void:
+	var pts := PackedVector2Array([
+		pos + Vector2(0.0, -rad),
+		pos + Vector2(rad * 0.28, -rad * 0.28),
+		pos + Vector2(rad, 0.0),
+		pos + Vector2(rad * 0.28, rad * 0.28),
+		pos + Vector2(0.0, rad),
+		pos + Vector2(-rad * 0.28, rad * 0.28),
+		pos + Vector2(-rad, 0.0),
+		pos + Vector2(-rad * 0.28, -rad * 0.28),
+	])
+	_atmosphere.draw_colored_polygon(pts, col)
+
+
+func _draw_teleport_fx(s: float) -> void:
+	var u := clampf(_travel_t / maxf(_travel_dur, 0.1), 0.0, 1.0)
+	if u < 0.42:
+		var vu := u / 0.42
+		var ring_r := (16.0 + vu * 34.0) * s
+		var a := (1.0 - vu) * 0.90
+		_atmosphere.draw_circle(_travel_from, ring_r * 0.72, Color(0.76, 0.52, 1.0, a * 0.38))
+		_atmosphere.draw_arc(_travel_from, ring_r, 0.0, TAU, 32, Color(1.0, 0.92, 0.55, a), 3.0 * s)
+		for k in range(7):
+			var ang := float(k) * (TAU / 7.0) + vu * 4.5
+			var sp_pos := _travel_from + Vector2(cos(ang) * ring_r * 0.9, sin(ang) * ring_r * 0.6 - vu * 28.0 * s)
+			_draw_star_sparkle(sp_pos, (6.0 + (1.0 - vu) * 4.0) * s, Color(1.0, 0.96, 0.68, a))
+	if u >= 0.28 and u <= 0.74:
+		var su := (u - 0.28) / 0.46
+		var eased := su * su * (3.0 - 2.0 * su)
+		var head_p := _travel_from.lerp(_travel_to, eased)
+		for trail in range(6):
+			var tu := clampf(eased - float(trail) * 0.055, 0.0, 1.0)
+			var tp := _travel_from.lerp(_travel_to, tu) + Vector2(sin(tu * 14.0 + float(trail)) * 8.0 * s, 0.0)
+			var ta := (1.0 - float(trail) / 6.0) * 0.85
+			_draw_star_sparkle(tp, (9.0 - float(trail) * 1.1) * s, Color(0.85, 0.68, 1.0, ta))
+		_draw_star_sparkle(head_p, 12.0 * s, Color(1.0, 0.96, 0.70, 0.95))
+	if u > 0.60:
+		var ru := (u - 0.60) / 0.40
+		var ring_r := (42.0 - ru * 18.0) * s
+		var a := (1.0 - ru) * 0.92
+		_atmosphere.draw_circle(_travel_to, ring_r * 0.78, Color(0.76, 0.52, 1.0, a * 0.40))
+		_atmosphere.draw_arc(_travel_to, ring_r, 0.0, TAU, 32, Color(1.0, 0.92, 0.55, a), 3.2 * s)
+		for k in range(8):
+			var ang := float(k) * (TAU / 8.0) - ru * 4.0
+			var sp_pos := _travel_to + Vector2(cos(ang) * (14.0 + ru * 28.0) * s, sin(ang) * (10.0 + ru * 20.0) * s - ru * 18.0 * s)
+			_draw_star_sparkle(sp_pos, (7.5 * (1.0 - ru * 0.5)) * s, Color(1.0, 0.95, 0.65, a))
 
 
 func _on_map_gui_input(event: InputEvent) -> void:

@@ -199,7 +199,7 @@ func _build() -> void:
 	top_center.add_child(pill)
 	var pill_label := Label.new()
 	pill_label.text = "Emerald Meadows Adventure"
-	pill_label.add_theme_font_size_override("font_size", 12)
+	pill_label.add_theme_font_size_override("font_size", 14)
 	pill_label.add_theme_color_override("font_color", Color("ffe7a0"))
 	pill_label.add_theme_constant_override("outline_size", 4)
 	pill_label.add_theme_color_override("font_outline_color", Color("2b1207"))
@@ -264,7 +264,7 @@ func _build() -> void:
 	var tagline := Label.new()
 	tagline.text = "Build. Analyze. Justify."
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tagline.add_theme_font_size_override("font_size", 16)
+	tagline.add_theme_font_size_override("font_size", 18)
 	tagline.add_theme_constant_override("outline_size", 5)
 	tagline.add_theme_color_override("font_color", Color("ffe7a0"))
 	tagline.add_theme_color_override("font_outline_color", Color("2b1207"))
@@ -274,10 +274,11 @@ func _build() -> void:
 	bottom_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(bottom_spacer)
 
-	# Bottom illustrated birch wooden loading panel (matching Welcome board)
+	# Bottom illustrated birch wooden loading panel (keep height >= 104 so 9-slice corners never fold)
 	var wood_frame := PanelContainer.new()
 	_loading_card = wood_frame
-	wood_frame.add_theme_stylebox_override("panel", STYLE.svg_plaque(24, 16))
+	wood_frame.custom_minimum_size = Vector2(0, 104)
+	wood_frame.add_theme_stylebox_override("panel", STYLE.svg_plaque(28, 22))
 	column.add_child(wood_frame)
 
 	var card_box := VBoxContainer.new()
