@@ -38,9 +38,14 @@ static func _manager(host: Node) -> MusicPlayer:
 	var existing := root.get_node_or_null(NODE_NAME)
 	if existing is MusicPlayer:
 		return existing
+	if Engine.has_meta("_syntaxtiles_music_mgr_pending"):
+		var pending: Variant = Engine.get_meta("_syntaxtiles_music_mgr_pending")
+		if is_instance_valid(pending) and pending is MusicPlayer:
+			return pending
 	var mgr := MusicPlayer.new()
 	mgr.name = NODE_NAME
-	root.add_child(mgr)
+	Engine.set_meta("_syntaxtiles_music_mgr_pending", mgr)
+	root.call_deferred("add_child", mgr)
 	return mgr
 
 
@@ -90,12 +95,18 @@ func _apply_volume() -> void:
 
 
 func _ready() -> void:
+	if Engine.has_meta("_syntaxtiles_music_mgr_pending"):
+		Engine.remove_meta("_syntaxtiles_music_mgr_pending")
 	_player = AudioStreamPlayer.new()
 	_player.name = "BgmStream"
 	if AudioServer.get_bus_index("Music") >= 0:
 		_player.bus = "Music"
 	_player.finished.connect(_on_finished)
 	add_child(_player)
+	if not _current_track.is_empty():
+		var queued := _current_track
+		_current_track = ""
+		_switch_to(queued)
 
 
 func _on_finished() -> void:
@@ -107,6 +118,10 @@ func _on_finished() -> void:
 
 func _switch_to(track_name: String) -> void:
 	if not TRACKS.has(track_name):
+		return
+	if not is_instance_valid(_player):
+		_current_track = track_name
+		_base_db = float(TRACK_VOLUMES.get(track_name, -10.0))
 		return
 	var enabled := bool(Engine.get_meta("syntaxtiles_music_enabled", true))
 	if _current_track == track_name:

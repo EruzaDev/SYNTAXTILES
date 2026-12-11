@@ -240,19 +240,19 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 		lbl.add_theme_font_size_override("font_size", 15)
 
 		var stars_count := int(state.stars)
-		if bool(state.completed) and stars_count >= 3:
+		if stars_count >= 3:
 			# 3 Stars — Gleaming Gold podium
-			button.modulate = Color(1.0, 0.92, 0.42, 1.0)
+			button.modulate = Color(1.22, 1.04, 0.36, 1.0)
 			lbl.add_theme_color_override("font_color", Color("3b1d05"))
 			lbl.add_theme_constant_override("outline_size", 0)
-		elif bool(state.completed) and stars_count == 2:
+		elif stars_count == 2:
 			# 2 Stars — Bright Silver podium
-			button.modulate = Color(0.84, 0.91, 1.0, 1.0)
+			button.modulate = Color(0.92, 0.98, 1.12, 1.0)
 			lbl.add_theme_color_override("font_color", Color("1e293b"))
 			lbl.add_theme_constant_override("outline_size", 0)
-		elif bool(state.completed) and stars_count == 1:
+		elif stars_count == 1:
 			# 1 Star — Warm Bronze podium
-			button.modulate = Color(0.90, 0.56, 0.32, 1.0)
+			button.modulate = Color(1.04, 0.62, 0.34, 1.0)
 			lbl.add_theme_color_override("font_color", Color("2b1205"))
 			lbl.add_theme_constant_override("outline_size", 0)
 		elif bool(state.unlocked) or bool(state.current):
@@ -733,19 +733,17 @@ func _draw_atmosphere() -> void:
 		elif is_unlocked or (i % 2 == 0):
 			_draw_chevron(arrow_sample.pos, arrow_sample.dir, 5.2 * s, Color(1.0, 0.96, 0.80, 0.86), outline_col)
 
-	# 2. Gold (3★), Silver (2★), and Bronze (1★) podium rings under completed levels
+	# 2. Gold (3★), Silver (2★), and Bronze (1★) metallic podium rings under starred levels
 	for idx in range(mini(_node_centers.size(), _node_items.size())):
 		var item: Dictionary = _node_items[idx]
-		if not bool(item.get("completed", false)):
-			continue
 		var sc := int(item.get("star_count", 0))
 		if sc <= 0:
 			continue
 		var center := _node_centers[idx]
-		var rim_col := Color(1.0, 0.84, 0.22, 0.88) if sc >= 3 else (Color(0.80, 0.88, 0.98, 0.85) if sc == 2 else Color(0.84, 0.48, 0.24, 0.85))
-		var fill_col := Color(rim_col.r, rim_col.g, rim_col.b, 0.22)
-		_atmosphere.draw_circle(center, 25.0 * s, fill_col)
-		_atmosphere.draw_arc(center, 23.0 * s, 0.0, TAU, 28, rim_col, 2.6 * s)
+		var rim_col := Color(1.0, 0.84, 0.16, 0.96) if sc >= 3 else (Color(0.82, 0.90, 0.98, 0.94) if sc == 2 else Color(0.86, 0.50, 0.24, 0.94))
+		var fill_col := Color(rim_col.r, rim_col.g, rim_col.b, 0.36)
+		_atmosphere.draw_circle(center, 29.0 * s, fill_col)
+		_atmosphere.draw_arc(center, 27.0 * s, 0.0, TAU, 32, rim_col, 3.4 * s)
 
 	# 2b. Pulsing golden aura ring under the current level
 	if _current_ring_pos.x > 0.0:
