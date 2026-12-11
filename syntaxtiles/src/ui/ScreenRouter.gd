@@ -55,14 +55,26 @@ func _apply_responsive_margins() -> void:
 	if not is_instance_valid(_page):
 		return
 	var view_w := size.x
+	var view_h := size.y
 	if view_w <= 1.0:
 		view_w = get_viewport_rect().size.x
+	if view_h <= 1.0:
+		view_h = get_viewport_rect().size.y
+	if current_route == NAV.Route.LEVEL_MAP:
+		_page.add_theme_constant_override("margin_left", 0)
+		_page.add_theme_constant_override("margin_right", 0)
+		_page.add_theme_constant_override("margin_top", 0)
+		_page.add_theme_constant_override("margin_bottom", 0)
+		_update_map_hud_bounds()
+		return
 	var max_w := 420.0
 	var h_margin := 12 if view_w < 350.0 else 16
 	if view_w > max_w + 32.0:
 		h_margin = int(round((view_w - max_w) * 0.5))
 	_page.add_theme_constant_override("margin_left", h_margin)
 	_page.add_theme_constant_override("margin_right", h_margin)
+	_page.add_theme_constant_override("margin_top", 12)
+	_page.add_theme_constant_override("margin_bottom", 12)
 
 
 func setup(value) -> void:
@@ -84,8 +96,14 @@ func present(route: int) -> void:
 	var scroll: ScrollContainer = _page.get_node("Vertical/Scroll")
 	_content = _page.get_node("Vertical/Scroll/Content")
 	if route == NAV.Route.LEVEL_MAP:
-		scroll.visible = false
-		_build_map(vertical)
+		vertical.visible = false
+		var map_layer := Control.new()
+		map_layer.name = "MapLayer"
+		map_layer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		map_layer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_page.add_child(map_layer)
+		_build_map(map_layer)
+		_update_map_hud_bounds()
 		return
 	match route:
 		NAV.Route.WELCOME: _welcome()
@@ -205,32 +223,32 @@ func _welcome() -> void:
 	var heading := Label.new()
 	heading.text = "Welcome to SYNTAXTILES"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_size_override("font_size", 13 if compact else 16)
+	heading.add_theme_font_size_override("font_size", 14 if compact else 16)
 	heading.add_theme_color_override("font_color", Color("fff6dc"))
 	heading.add_theme_constant_override("outline_size", 5)
 	heading.add_theme_color_override("font_outline_color", Color("1f0b03"))
 	header_sign.add_child(heading)
 	var plaque := PanelContainer.new()
-	plaque.add_theme_stylebox_override("panel", STYLE.svg_plaque(32 if compact else 42, 16 if compact else 22))
+	plaque.add_theme_stylebox_override("panel", STYLE.svg_plaque(30 if compact else 36, 16 if compact else 20))
 	plaque_wrap.add_child(plaque)
 	var description := Label.new()
 	description.text = WELCOME_TEXT
 	description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.add_theme_font_override("font", DEV_FONTS.current_body_font())
-	description.add_theme_font_size_override("font_size", 12 if compact else 14)
-	description.add_theme_constant_override("line_spacing", 4 if compact else 6)
+	description.add_theme_font_size_override("font_size", 13 if compact else 16)
+	description.add_theme_constant_override("line_spacing", 3 if compact else 5)
 	description.add_theme_color_override("font_color", Color("3b1d0b"))
 	plaque.add_child(description)
 	if service and not service.error.is_empty(): _text(service.error)
 	start_game_button = _button("Start Game", func() -> void: play_requested.emit(""), "emerald")
 	start_game_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	start_game_button.custom_minimum_size = Vector2(216 if compact else 236, 46 if compact else 54)
-	start_game_button.get_node("Label").add_theme_font_size_override("font_size", 15 if compact else 18)
+	start_game_button.custom_minimum_size = Vector2(216 if compact else 244, 46 if compact else 54)
+	start_game_button.get_node("Label").add_theme_font_size_override("font_size", 16 if compact else 18)
 	var how := _button("How to Play", func() -> void: route_requested.emit(NAV.Route.HOW_TO_PLAY), "gold")
 	how.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	how.custom_minimum_size = Vector2(196 if compact else 212, 42 if compact else 48)
-	how.get_node("Label").add_theme_font_size_override("font_size", 14 if compact else 17)
+	how.custom_minimum_size = Vector2(196 if compact else 220, 42 if compact else 48)
+	how.get_node("Label").add_theme_font_size_override("font_size", 15 if compact else 17)
 	var bottom_space := Control.new()
 	bottom_space.custom_minimum_size.y = 4 if compact else 10
 	bottom_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -254,12 +272,14 @@ func _welcome() -> void:
 
 
 func _header_button(parent: Control, label: String, callback: Callable, variant: String = "wood", dark_ink: bool = false, expand: bool = false) -> void:
+	var view_h := size.y if size.y > 1.0 else get_viewport_rect().size.y
+	var compact := view_h < 640.0
 	var button := Button.new()
 	button.text = label
-	button.custom_minimum_size = Vector2(0, 40)
+	button.custom_minimum_size = Vector2(0, 42)
 	if expand:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.add_theme_font_size_override("font_size", 12)
+	button.add_theme_font_size_override("font_size", 13 if compact else 14)
 	if dark_ink:
 		button.add_theme_color_override("font_color", Color("261005"))
 		button.add_theme_color_override("font_hover_color", Color("140702"))
@@ -392,7 +412,7 @@ func _settings() -> void:
 	var caption := Label.new()
 	caption.text = "AUDIO & OPTIONS"
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.add_theme_font_size_override("font_size", 13)
+	caption.add_theme_font_size_override("font_size", 15)
 	caption.add_theme_color_override("font_color", Color("ffe7a0"))
 	caption.add_theme_constant_override("outline_size", 4)
 	caption.add_theme_color_override("font_outline_color", Color("2b1207"))
@@ -443,7 +463,7 @@ func _toggle(label: String, key: String, parent: Control) -> void:
 	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.add_theme_font_override("font", DEV_FONTS.current_body_font())
-	caption.add_theme_font_size_override("font_size", 15)
+	caption.add_theme_font_size_override("font_size", 16)
 	caption.add_theme_color_override("font_color", Color("231910"))
 	row.add_child(caption)
 	var button := Button.new()
@@ -459,8 +479,54 @@ func _toggle(label: String, key: String, parent: Control) -> void:
 		for state in ["normal", "hover", "pressed", "focus"]: button.add_theme_stylebox_override(state, STYLE.toggle(service.settings[key])))
 
 
-func _build_map(parent: VBoxContainer) -> void:
+func _update_map_hud_bounds() -> void:
+	if not is_instance_valid(_page):
+		return
+	var map_layer: Control = _page.get_node_or_null("MapLayer")
+	if not is_instance_valid(map_layer):
+		return
+	var view_w := size.x if size.x > 1.0 else get_viewport_rect().size.x
+	var hud_pad := 12.0 if view_w <= 480.0 else maxf(16.0, (view_w - 460.0) * 0.5)
+	var top_bar: Control = map_layer.get_node_or_null("MapTopBar")
+	if is_instance_valid(top_bar):
+		top_bar.offset_left = hud_pad
+		top_bar.offset_right = -hud_pad
+	var bottom_row: Control = map_layer.get_node_or_null("MapBottomRow")
+	if is_instance_valid(bottom_row):
+		bottom_row.offset_left = hud_pad
+		bottom_row.offset_right = -hud_pad
+
+
+func _build_map(parent: Control) -> void:
+	var active_lesson: Dictionary = service.active() if service else {}
+	var states: Array = []
+	var header_title := "Emerald Meadows • 30 Levels"
+	if not active_lesson.is_empty():
+		header_title = active_lesson.title
+		var result: Dictionary = service.level_states()
+		if result.ok:
+			states = result.data
+		else:
+			header_title = str(result.error)
+
+	# Full-screen Adventure Map underneath floating top/bottom HUD controls
+	_map = MAP.instantiate()
+	_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	parent.add_child(_map)
+	_map.setup(active_lesson, states)
+	_map.level_selected.connect(_preview_level)
+
+	# Floating top wooden header bar
 	var top_frame := PanelContainer.new()
+	top_frame.name = "MapTopBar"
+	top_frame.anchor_left = 0.0
+	top_frame.anchor_right = 1.0
+	top_frame.anchor_top = 0.0
+	top_frame.anchor_bottom = 0.0
+	top_frame.offset_left = 12.0
+	top_frame.offset_right = -12.0
+	top_frame.offset_top = 10.0
+	top_frame.offset_bottom = 66.0
 	top_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 10, 6))
 	parent.add_child(top_frame)
 	var header := HBoxContainer.new()
@@ -472,44 +538,35 @@ func _build_map(parent: VBoxContainer) -> void:
 	_apply_svg_skin(back, "parchment")
 	back.get_node("Label").add_theme_color_override("font_color", Color("33190b"))
 	back.get_node("Label").add_theme_constant_override("outline_size", 0)
-	back.get_node("Label").add_theme_font_size_override("font_size", 13)
+	back.get_node("Label").add_theme_font_size_override("font_size", 14)
 	back.pressed.connect(func() -> void: route_requested.emit(NAV.Route.WELCOME))
 	header.add_child(back)
 	var label := Label.new()
-	label.text = "Adventure Map"
+	label.text = header_title
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.clip_text = true
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.y = 42
-	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_font_size_override("font_size", 15)
 	label.add_theme_color_override("font_color", Color("ffe7a0"))
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_FILL
 	label.add_theme_constant_override("outline_size", 4)
 	label.add_theme_color_override("font_outline_color", Color("2b1207"))
 	header.add_child(label)
-	if not service or service.active().is_empty():
-		label.text = "No approved lesson available"
-		var choose = BUTTON.instantiate()
-		choose.label = "Choose Lesson"
-		choose.custom_minimum_size = Vector2(0, 50)
-		_apply_svg_skin(choose, "gold")
-		choose.get_node("Label").add_theme_color_override("font_color", Color("33190b"))
-		choose.get_node("Label").add_theme_constant_override("outline_size", 0)
-		choose.pressed.connect(func() -> void: route_requested.emit(NAV.Route.LESSONS))
-		parent.add_child(choose)
-		return
-	label.text = service.active().title
-	var result: Dictionary = service.level_states()
-	if not result.ok:
-		label.text = str(result.error)
-		return
-	_map = MAP.instantiate()
-	parent.add_child(_map)
-	_map.setup(service.active(), result.data)
-	_map.level_selected.connect(_preview_level)
+
+	# Floating bottom bar (kept as direct last child of _map.get_parent() for Phase06Test)
 	var row := HBoxContainer.new()
+	row.name = "MapBottomRow"
+	row.anchor_left = 0.0
+	row.anchor_right = 1.0
+	row.anchor_top = 1.0
+	row.anchor_bottom = 1.0
+	row.offset_left = 12.0
+	row.offset_right = -12.0
+	row.offset_top = -60.0
+	row.offset_bottom = -10.0
 	row.add_theme_constant_override("separation", 8)
 	parent.add_child(row)
 	for item in [["Lessons", NAV.Route.LESSONS], ["Progress", NAV.Route.PROGRESS]]:
@@ -526,6 +583,13 @@ func _build_map(parent: VBoxContainer) -> void:
 
 
 func _preview_level(id: String) -> void:
+	if id.begins_with("upcoming-"):
+		var num := id.trim_prefix("upcoming-")
+		if not service or service.active().is_empty():
+			show_message("Level %s" % num, "No approved lesson is active yet. Open Settings -> Dev Tools to explore Student Mode (Draft), or choose an approved lesson when available.")
+		else:
+			show_message("Level %s Locked" % num, "Complete earlier levels along the path to unlock Level %s." % num)
+		return
 	var choice: Dictionary = service.playable(id)
 	if not choice.ok:
 		show_message("Level Locked", "Complete the previous level to unlock this level.")
