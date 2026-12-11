@@ -16,6 +16,8 @@ Phase 03's `Phase03Test.gd` exercises the Stage 1 development preview using synt
 
 `Phase04Test.gd` covers stable token selection, contiguous and linked segments, scope restrictions, overlaps, repeated labels, move/remove/undo/reset, approved alternatives and partial accuracy, synthetic mouse and touch interruption, no correctness before submission, justification gating and Stage 3 entry, long-content scrolling, and debug-menu navigation. These checks do not substitute for Android gestures or a real desktop mouse test.
 
+`Phase05Test.gd` covers the complete three-stage round, synthetic Stage 3 mouse drag, mandatory justification retry, final review, scoring overrides, duplicate finalization, saved progress, persistent unlocks, timeout races, review/retry, background and manual pause, and unique preview retries. `tools/preview/CaptureStage3.gd` renders Stage 3, review and results at 320×568 and 390×844. Captures are not physical input or Android acceptance tests.
+
 ## Later automated coverage
 
 - T17 corpus parity: exactly 20 unique exercise IDs, four topics of five, 5/4/4/7 source structures, and exact source sentence wording; verify all source analyses survive ingestion with provenance.

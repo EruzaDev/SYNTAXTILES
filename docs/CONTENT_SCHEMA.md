@@ -18,4 +18,6 @@ Source drafts keep `source_sentence_line`, `sentence`, source tokens, `source_an
 
 ## Persistence and migration
 
+Optional lesson `settings.scoring` keys are nonnegative integer `stage_points`, `justification_points`, `completion_bonus`, `unlock_points`, and three strictly increasing nonnegative `star_thresholds`. Defaults are 20, 10, 10, 70 and `[50, 70, 90]`, respectively. Optional `settings.timer_policy` boolean keys `pause_on_pause` (default true) and `pause_in_background` (default false) configure the provisional timer behavior. These defaults are not client-approved.
+
 `VersionedStore` uses two numbered JSON envelopes per key under `user://store/<kind>/`. Each contains envelope version 1, generation, JSON payload and SHA-256 of the payload. It writes the older slot, flushes, re-reads and checks it. Reads choose the newest valid generation and report `recovered` if another slot is corrupt. Both corrupt slots cause an error; unsupported envelope versions are reported and never overwritten. This is a single-process scheme, not a concurrent-writer or power-loss durability guarantee. Back up files before format migration; no migration from an older or future version exists yet. Callers must validate data after loading. Original answers and corrections are separate attempt fields.

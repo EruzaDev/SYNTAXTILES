@@ -126,7 +126,7 @@ func run() -> void:
 	board._dialog._choice_nodes["d3-a2"].button_pressed = true
 	board._dialog._submit.emit_signal("pressed")
 	check(board._stage2_locked and board.session.snapshot().stage == 3 and board._stage_label.text.begins_with("STAGE 3"), "justification locks stage two and enters stage three")
-	check(stage._locked and not board._drag.is_processing_input(), "locked stage does not accept placements")
+	check(stage._locked and board._drag.is_processing_input() and board._stage_index == 3, "locked stage two does not accept placements while stage three is active")
 	board.queue_free()
 	await process_frame
 	var complete = BOARD.instantiate()

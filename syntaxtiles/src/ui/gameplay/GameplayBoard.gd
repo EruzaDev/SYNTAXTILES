@@ -3,6 +3,7 @@ extends Control
 signal exit_requested
 signal stage_two_entered
 signal stage_three_entered
+signal restart_requested(level_id: String)
 
 const SESSION = preload("res://src/application/RoundSession.gd")
 const TILE = preload("res://src/ui/components/PhysicalTile.tscn")
@@ -14,8 +15,12 @@ const PROGRESS_TRAY = preload("res://src/ui/components/StageProgressTray.tscn")
 const DRAG = preload("res://src/ui/interaction/DragController.tscn")
 const DIALOG = preload("res://src/ui/gameplay/JustificationDialog.tscn")
 const COMPONENT_STAGE = preload("res://src/ui/gameplay/ComponentStage.gd")
+const SUMMARY = preload("res://src/ui/gameplay/RoundSummary.gd")
+const OUTCOME = preload("res://src/domain/RoundOutcome.gd")
+const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const ART := {"independent": "res://assets/clauses/glossy_independent_clause_tile.png", "dependent": "res://assets/clauses/glossy_purple_dependent_clause_tile.png", "both": "res://assets/clauses/ic_dc_both_tile.png"}
+const STRUCTURE_ART := {"simple": "res://assets/structures/glossy_sapphire_simple_syntax_tile.png", "compound": "res://assets/structures/glossy_compound_puzzle_tile.png", "complex": "res://assets/structures/complex_sentence_structure_badge.png", "compound_complex": "res://assets/structures/glossy_compound_complex_puzzle_tile.png"}
 
 @export var feedback_delay := 0.7
 var session = SESSION.new()
@@ -47,6 +52,24 @@ var _stack: VBoxContainer
 var _board: Control
 var _clause_bank: Control
 var _component_stage: VBoxContainer
+var _structure_bank: GridContainer
+var _structure_tiles: Array[Control] = []
+var _stage3_locked := false
+var _summary: VBoxContainer
+var _lesson: Dictionary = {}
+var _level_id := ""
+var _preview := false
+var _round_ms := 0
+var _paused_at := 0
+var _pause_sources := {}
+var _timer_policy := {}
+var _scoring := {}
+var _outcome := {}
+var _archive
+var _save_error := ""
+var storage_base := ""
+var _pause_button: TextureButton
+var _manual_paused := false
 
 
 func _ready() -> void:
@@ -56,6 +79,13 @@ func _ready() -> void:
 func start_lesson(lesson: Dictionary, level_id: String, exercise_id: String, attempt_id: String, preview: bool = false) -> Dictionary:
 	var result: Dictionary = session.start(lesson, level_id, exercise_id, attempt_id, preview)
 	if not result.ok: return result
+	_lesson = lesson.duplicate(true)
+	_level_id = level_id
+	_preview = preview
+	_scoring = lesson.settings.get("scoring", {}).duplicate(true) if lesson.settings.get("scoring", {}) is Dictionary else {}
+	_timer_policy = lesson.settings.get("timer_policy", {}).duplicate(true) if lesson.settings.get("timer_policy", {}) is Dictionary else {}
+	_archive = ARCHIVE.new(storage_base if not storage_base.is_empty() else ("user://development_rounds" if preview else "user://store"))
+	var recovery: Dictionary = _archive.reconcile()
 	_exercise = session.snapshot().exercise
 	_sentence.text = _exercise.sentence
 	var scoring: Variant = lesson.settings.get("scoring", {})
@@ -65,8 +95,9 @@ func start_lesson(lesson: Dictionary, level_id: String, exercise_id: String, att
 	for index in range(lesson.levels.size()):
 		if lesson.levels[index].level_id == level_id: _level_label.text = "LEVEL %d\nROUND 1 / 3" % (index + 1)
 	_preview_badge.visible = preview
-	_notice.text = "Lift a tile into the clause slot."
-	_deadline = Time.get_ticks_msec() + int(lesson.settings.round_seconds * 1000)
+	_notice.text = "Lift a tile into the clause slot." if recovery.ok else "Saved progress needs attention: " + str(recovery.get("error", "unknown error"))
+	_round_ms = int(lesson.settings.round_seconds * 1000)
+	_deadline = Time.get_ticks_msec() + _round_ms
 	_timer_running = true
 	_active = true
 	_drag.set_interaction_enabled(true)
@@ -80,31 +111,43 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	if not _timer_running: return
-	var remaining := maxi(0, ceili(float(_deadline - Time.get_ticks_msec()) / 1000.0))
+	var remaining := maxi(0, ceili(_remaining()))
 	_timer_label.text = "%02d:%02d" % [remaining / 60, remaining % 60]
 	if remaining == 0:
 		_timeout()
 
 
 func _timeout() -> void:
+	if not _timer_running: return
+	_record_clock()
 	_timer_running = false
 	_active = false
+	_manual_paused = false
+	_pause_sources.clear()
+	_paused_at = 0
+	_pause_button.disabled = true
 	_epoch += 1
-	session.interrupt("timed_out")
+	var interrupted: Dictionary = session.interrupt("timed_out")
+	if not interrupted.ok: return
 	_drag.set_interaction_enabled(false)
 	_dialog.visible = false
 	if is_instance_valid(_component_stage): _component_stage.set_locked(true)
 	_notice.text = "Time is up. This attempt is incomplete."
+	_save_attempt()
+	_show_review(true)
 
 
 func _on_drop(tile: Control, target: Control) -> void:
-	if _timer_running and Time.get_ticks_msec() >= _deadline:
+	if _manual_paused: return
+	if _expired():
 		_timeout()
 		return
 	if _stage_index == 2:
 		if _active and not _stage2_locked and is_instance_valid(_component_stage): _component_stage.handle_drop(tile, target)
 		return
-	if not _active or _locked or target != _socket or not _socket.accepts_tiles: return
+	if not _active or (_stage_index == 1 and _locked) or (_stage_index == 3 and _stage3_locked) or target != _socket or not _socket.accepts_tiles: return
+	if _stage_index == 3 and tile.tile_id not in STRUCTURE_ART: return
+	if _stage_index == 1 and tile.tile_id not in ART: return
 	var result: Dictionary = session.submit_answer(tile.tile_id)
 	if not result.ok: return
 	_active = false
@@ -112,7 +155,7 @@ func _on_drop(tile: Control, target: Control) -> void:
 	var expected_epoch := _epoch
 	_socket.accepts_tiles = false
 	_drag.set_interaction_enabled(false)
-	for item in _tiles: item.interaction_enabled = false
+	for item in _tiles + _structure_tiles: item.interaction_enabled = false
 	_show_slot(tile.tile_id, "correct" if result.feedback.correct else "incorrect")
 	_notice.text = "Correct!" if result.feedback.correct else "Not quite. The correct tile is shown."
 	if result.feedback.correct:
@@ -123,15 +166,16 @@ func _on_drop(tile: Control, target: Control) -> void:
 	_show_slot(str(result.feedback.correction), "correct")
 	var question: Dictionary = {}
 	for entry in _exercise.justifications:
-		if int(entry.stage) == 1: question = entry
+		if int(entry.stage) == _stage_index: question = entry
 	_dialog.present(question, result.feedback.correct)
 
 
 func _on_justification(choice_id: String) -> void:
-	if _timer_running and Time.get_ticks_msec() >= _deadline:
+	if _manual_paused: return
+	if _expired():
 		_timeout()
 		return
-	if not _dialog.visible or (_stage_index == 1 and _locked) or (_stage_index == 2 and _stage2_locked): return
+	if not _dialog.visible or (_stage_index == 1 and _locked) or (_stage_index == 2 and _stage2_locked) or (_stage_index == 3 and _stage3_locked): return
 	var current_stage := _stage_index
 	var result: Dictionary = session.submit_justification(choice_id)
 	if not result.ok: return
@@ -145,6 +189,11 @@ func _on_justification(choice_id: String) -> void:
 	if feedback_delay > 0: await get_tree().create_timer(feedback_delay).timeout
 	if expected_epoch != _epoch: return
 	_dialog.visible = false
+	if current_stage == 3:
+		_stage3_locked = true
+		_show_slot(str(session.snapshot().attempt.stages[2].correction), "locked")
+		_show_review(false)
+		return
 	if current_stage == 2:
 		_enter_stage_three()
 		return
@@ -173,7 +222,8 @@ func _enter_stage_two() -> void:
 
 
 func _submit_components(assignments: Array) -> void:
-	if _timer_running and Time.get_ticks_msec() >= _deadline:
+	if _manual_paused: return
+	if _expired():
 		_timeout()
 		return
 	if _stage_index != 2 or not _active or _stage2_locked: return
@@ -201,14 +251,26 @@ func _submit_components(assignments: Array) -> void:
 func _enter_stage_three() -> void:
 	_stage2_locked = true
 	_stage_index = 3
-	_timer_running = false
-	_active = false
-	_component_stage.allow_scope_review()
+	_active = true
+	_component_stage.visible = false
+	_board.visible = true
+	_socket.visible = true
+	_socket.accepts_tiles = true
+	_socket.custom_minimum_size = Vector2(150, 70)
+	if get_viewport_rect().size.y < 700:
+		_board.custom_minimum_size.y = 140
+		_socket.custom_minimum_size = Vector2(120, 52)
+		_stack.add_theme_constant_override("separation", 3)
+		for tile in _structure_tiles: tile.custom_minimum_size = Vector2(115, 50)
+	_slot_tile.visible = false
+	_structure_bank.visible = true
+	for tile in _structure_tiles: tile.interaction_enabled = true
+	_drag.set_interaction_enabled(true)
 	_stage_label.text = "STAGE 3 • SENTENCE STRUCTURE"
 	_level_label.text = _level_label.text.replace("ROUND 2 / 3", "ROUND 3 / 3")
 	_progress_labels[1].text = "2. PARTS\nLOCKED"
 	_progress_labels[2].text = "3. STRUCTURE\nACTIVE"
-	_notice.text = "Stage 2 complete and locked. Stage 3 is the next milestone."
+	_notice.text = "Clauses: %s • Drag a tile into the slot." % str(session.snapshot().attempt.stages[0].correction).capitalize()
 	stage_three_entered.emit()
 
 
@@ -217,8 +279,8 @@ func _on_tile_selected(tile: Control) -> void:
 
 
 func _show_slot(id: String, state: String) -> void:
-	if not ART.has(id): return
-	_slot_tile.artwork = ART[id]
+	if not ART.has(id) and not STRUCTURE_ART.has(id): return
+	_slot_tile.artwork = ART.get(id, STRUCTURE_ART.get(id, ""))
 	_slot_tile.set_visual_state(state)
 	_slot_tile.visible = true
 
@@ -227,12 +289,137 @@ func _update_score() -> void:
 	_score_label.text = "★ %d" % _score
 
 
+func _remaining() -> float:
+	var now := _paused_at if _paused_at > 0 else Time.get_ticks_msec()
+	return maxf(0.0, float(_deadline - now) / 1000.0)
+
+
+func _expired() -> bool:
+	return _timer_running and _remaining() <= 0.0
+
+
+func _record_clock() -> void:
+	var remaining := _remaining()
+	session.record_elapsed(float(_round_ms) / 1000.0 - remaining, remaining)
+
+
+func _set_clock_pause(source: String, pause: bool) -> void:
+	if not _timer_running: return
+	if pause:
+		if _pause_sources.is_empty(): _paused_at = Time.get_ticks_msec()
+		_pause_sources[source] = true
+	else:
+		_pause_sources.erase(source)
+		if _pause_sources.is_empty() and _paused_at > 0:
+			_deadline += Time.get_ticks_msec() - _paused_at
+			_paused_at = 0
+
+
+func _toggle_pause() -> void:
+	if _dialog.visible or not _timer_running: return
+	if _expired():
+		_timeout()
+		return
+	_manual_paused = not _manual_paused
+	_pause_button.label = "Resume" if _manual_paused else "Pause"
+	if _timer_policy.get("pause_on_pause", true): _set_clock_pause("manual", _manual_paused)
+	_drag.set_interaction_enabled(not _manual_paused and _active)
+	if _stage_index == 2 and is_instance_valid(_component_stage) and not _stage2_locked:
+		_component_stage.set_locked(_manual_paused or not _active)
+	if is_instance_valid(_summary): _summary.visible = not _manual_paused
+	_notice.text = "Paused" if _manual_paused else "Continue your round."
+
+
+func _notification(what: int) -> void:
+	if not is_node_ready() or not _timer_running: return
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _timer_policy.get("pause_in_background", false):
+		_set_clock_pause("focus", true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and _timer_policy.get("pause_in_background", false):
+		_set_clock_pause("focus", false)
+	elif what == NOTIFICATION_APPLICATION_PAUSED and _timer_policy.get("pause_in_background", false):
+		_set_clock_pause("application", true)
+	elif what == NOTIFICATION_APPLICATION_RESUMED and _timer_policy.get("pause_in_background", false):
+		_set_clock_pause("application", false)
+
+
+func _show_review(incomplete: bool) -> void:
+	_active = false
+	_drag.set_interaction_enabled(false)
+	_socket.visible = false
+	_board.visible = false
+	_clause_bank.visible = false
+	_structure_bank.visible = false
+	if is_instance_valid(_component_stage): _component_stage.visible = false
+	_stage_label.text = "TIME'S UP • LEARNING REVIEW" if incomplete else "FINAL REVIEW"
+	_notice.text = "Time is up. This attempt is incomplete." if incomplete else "Review your answers before finishing."
+	_progress_labels[2].text = "3. STRUCTURE\nLOCKED" if not incomplete else "3. STRUCTURE\nINCOMPLETE"
+	if not is_instance_valid(_summary):
+		_summary = SUMMARY.new()
+		_summary.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_stack.add_child(_summary)
+		_summary.action_requested.connect(_summary_action)
+	_summary.visible = true
+	_summary.show_review(_exercise, session.snapshot().attempt, _remaining(), incomplete)
+	if not _save_error.is_empty(): _notice.text = "Save failed: " + _save_error
+
+
+func _summary_action(action: String) -> void:
+	if _manual_paused: return
+	if action == "retry":
+		if not _save_error.is_empty() and not _save_attempt(): return
+		restart_requested.emit(_level_id)
+	elif action == "next":
+		if not _save_error.is_empty() and not _save_attempt(): return
+		var next := _next_level()
+		if not next.is_empty(): restart_requested.emit(next)
+	elif action == "check":
+		_finalize()
+
+
+func _finalize() -> void:
+	if _expired():
+		_timeout()
+		return
+	if session.snapshot().state == "review":
+		_record_clock()
+		if not session.finalize().ok: return
+		_timer_running = false
+		_pause_button.disabled = true
+	elif session.snapshot().state != "completed": return
+	if not _save_attempt():
+		_notice.text = "Save failed: " + _save_error + ". Press Check Answers to retry."
+		return
+	_score = int(_outcome.points)
+	_update_score()
+	_stage_label.text = "RESULTS"
+	_notice.text = "Round complete!"
+	_summary.show_results(_outcome, not _next_level().is_empty())
+
+
+func _save_attempt() -> bool:
+	var attempt: Dictionary = session.snapshot().attempt
+	_outcome = OUTCOME.calculate(attempt, _scoring)
+	var result: Dictionary = _archive.save(attempt, _outcome, int(_scoring.get("unlock_points", 70)))
+	_save_error = "" if result.ok else str(result.get("error", "unknown error"))
+	return result.ok
+
+
+func _next_level() -> String:
+	if not _outcome.get("complete", false) or not _archive.is_next_unlocked(_lesson.lesson_id, _level_id): return ""
+	for i in range(_lesson.levels.size() - 1):
+		if _lesson.levels[i].level_id == _level_id: return _lesson.levels[i + 1].level_id
+	return ""
+
+
 func _exit() -> void:
 	if _dialog.visible: return
 	_epoch += 1
 	_timer_running = false
 	_drag.set_interaction_enabled(false)
-	if session.snapshot().attempt.get("status") == "active": session.interrupt("abandoned")
+	if session.snapshot().attempt.get("status") == "active":
+		_record_clock()
+		session.interrupt("abandoned")
+		_save_attempt()
 	exit_requested.emit()
 
 
@@ -270,7 +457,14 @@ func _build() -> void:
 	back.label = "‹"
 	back.pressed.connect(_exit)
 	hud.add_child(back)
+	_pause_button = BUTTON.instantiate()
+	_pause_button.label = "Pause"
+	_pause_button.custom_minimum_size = Vector2(52, 40)
+	_pause_button.get_node("Label").add_theme_font_size_override("font_size", 14)
+	_pause_button.pressed.connect(_toggle_pause)
+	hud.add_child(_pause_button)
 	_level_label = Label.new()
+	_level_label.add_theme_font_size_override("font_size", 14)
 	_level_label.text = "LEVEL\nROUND 1 / 3"
 	_level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_level_label.add_theme_color_override("font_color", Color("ffffff"))
@@ -280,13 +474,13 @@ func _build() -> void:
 	hud.add_child(_level_label)
 	_timer_label = Label.new()
 	_timer_label.text = "02:00"
-	_timer_label.add_theme_font_size_override("font_size", 20)
+	_timer_label.add_theme_font_size_override("font_size", 16)
 	_timer_label.add_theme_constant_override("outline_size", 4)
 	_timer_label.add_theme_color_override("font_outline_color", Color("231910"))
 	hud.add_child(_timer_label)
 	_score_label = Label.new()
 	_score_label.text = "★ 0"
-	_score_label.add_theme_font_size_override("font_size", 20)
+	_score_label.add_theme_font_size_override("font_size", 16)
 	_score_label.add_theme_constant_override("outline_size", 4)
 	_score_label.add_theme_color_override("font_outline_color", Color("231910"))
 	hud.add_child(_score_label)
@@ -346,6 +540,20 @@ func _build() -> void:
 		tile.custom_minimum_size = Vector2(72, 72)
 		bank.add_child(tile)
 		_tiles.append(tile)
+	_structure_bank = GridContainer.new()
+	_structure_bank.columns = 2
+	_structure_bank.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_structure_bank.add_theme_constant_override("h_separation", 8)
+	_structure_bank.add_theme_constant_override("v_separation", 4)
+	_structure_bank.visible = false
+	stack.add_child(_structure_bank)
+	for id in ["simple", "compound", "complex", "compound_complex"]:
+		var tile = TILE.instantiate()
+		tile.tile_id = id
+		tile.artwork = STRUCTURE_ART[id]
+		tile.custom_minimum_size = Vector2(130, 65)
+		_structure_bank.add_child(tile)
+		_structure_tiles.append(tile)
 	_drag = DRAG.instantiate()
 	add_child(_drag)
 	_drag.set_interaction_enabled(false)

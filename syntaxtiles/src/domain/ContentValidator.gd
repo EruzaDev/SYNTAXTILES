@@ -25,6 +25,26 @@ func validate(lesson: Variant, publish: bool = false) -> Array[String]:
 		var seconds: Variant = lesson.settings.get("round_seconds")
 		if not _integer(seconds) or seconds < 1 or seconds > 86400:
 			errors.append("invalid round_seconds")
+		var scoring: Variant = lesson.settings.get("scoring", {})
+		if not scoring is Dictionary: errors.append("invalid scoring policy")
+		else:
+			for key in ["stage_points", "justification_points", "completion_bonus", "unlock_points"]:
+				if scoring.has(key) and (not _integer(scoring[key]) or scoring[key] < 0 or scoring[key] > 100000): errors.append("invalid " + key)
+			if scoring.has("star_thresholds"):
+				var thresholds: Variant = scoring.star_thresholds
+				if not thresholds is Array or thresholds.size() != 3: errors.append("invalid star_thresholds")
+				else:
+					var previous := -1
+					for threshold in thresholds:
+						if not _integer(threshold) or threshold < 0 or threshold > 100000 or threshold <= previous:
+							errors.append("invalid star_thresholds")
+							break
+						previous = int(threshold)
+		var timer_policy: Variant = lesson.settings.get("timer_policy", {})
+		if not timer_policy is Dictionary: errors.append("invalid timer_policy")
+		else:
+			for key in ["pause_on_pause", "pause_in_background"]:
+				if timer_policy.has(key) and not timer_policy[key] is bool: errors.append("invalid " + key)
 	var levels: Variant = lesson.get("levels")
 	if not levels is Array or levels.is_empty():
 		errors.append("missing levels")

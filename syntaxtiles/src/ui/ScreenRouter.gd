@@ -26,7 +26,7 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		var preview := Button.new()
 		preview.name = "DevelopmentPreview"
-		preview.text = "Development Preview (Stages 1–2)"
+		preview.text = "Development Preview (Stages 1–3)"
 		preview.custom_minimum_size.y = 48
 		preview.pressed.connect(func() -> void: development_preview_requested.emit())
 		start_game_button.get_parent().add_child(preview)

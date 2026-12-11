@@ -23,6 +23,8 @@ Tiles must read as dimensional ceramic pieces and slots as recessed surfaces. A 
 
 An active round uses an immutable snapshot of the selected published exercise and its scoring configuration. Corrections are display data, never replacements for original submissions. The provisional score rules are documented in `REQUIREMENTS.md`; they are not research-approved measurement rules.
 
-## Stage 1–2 development preview
+## Stage 1–3 development preview
 
-`res://tools/preview/Stage1Preview.tscn` runs the synthetic fixture through Stages 1 and 2. A valid clause drop checks the original answer, gives feedback, shows corrections, and requires reasoning. Stage 2 allows scoped token selection and physical label placement, without grading until Submit; its mandatory justification locks the stage and displays a Stage 3 entry placeholder. The fixture and its reasoning are development drafts, not adviser-approved learning content. The normal Start Game route still reports that no lesson is published. Active-lesson selection and the full student flow remain to be implemented.
+`res://tools/preview/Stage1Preview.tscn` runs the synthetic fixture through three stages, mandatory reasoning, review, results and retry. The score uses provisional configurable defaults: 20 points for each initially correct stage, 10 for each first-correct justification and 10 for completion; the displayed accuracy is initially correct stages divided by three. Stars default to 50/70/90 points and a new level unlocks at 70 points. Preview attempts are stored in a separate development namespace. The fixture and its reasoning are development drafts, not adviser-approved learning content. The normal Start Game route still reports that no lesson is published.
+
+The one countdown continues through justifications and final review until Check Answers, or until timeout. The provisional defaults pause it on the manual Pause control and continue it while backgrounded; `settings.timer_policy.pause_on_pause` and `pause_in_background` may change these. Pause is unavailable during the mandatory modal. Background behavior on real Android devices needs verification and policy approval.

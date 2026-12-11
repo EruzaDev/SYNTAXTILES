@@ -73,6 +73,12 @@ func interrupt(status: String) -> Dictionary:
 	return _result()
 
 
+func record_elapsed(seconds: float, remaining_seconds: float) -> void:
+	if _state in ["answer", "justification", "review"]:
+		_attempt["elapsed_seconds"] = maxf(0.0, seconds)
+		_attempt["remaining_seconds"] = maxf(0.0, remaining_seconds)
+
+
 func snapshot() -> Dictionary:
 	return {"state": _state, "stage": _stage, "exercise": _exercise.duplicate(true), "attempt": _attempt.duplicate(true)}
 
