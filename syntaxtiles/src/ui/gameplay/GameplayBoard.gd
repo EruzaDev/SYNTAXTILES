@@ -20,9 +20,10 @@ const OUTCOME = preload("res://src/domain/RoundOutcome.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const OVERLAY = preload("res://src/ui/gameplay/GameOverlay.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const ART := {"independent": "res://assets/clauses/glossy_independent_clause_tile.png", "dependent": "res://assets/clauses/glossy_purple_dependent_clause_tile.png", "both": "res://assets/clauses/ic_dc_both_tile.png"}
-const STRUCTURE_ART := {"simple": "res://assets/structures/glossy_sapphire_simple_syntax_tile.png", "compound": "res://assets/structures/glossy_compound_puzzle_tile.png", "complex": "res://assets/structures/complex_sentence_structure_badge.png", "compound_complex": "res://assets/structures/glossy_compound_complex_puzzle_tile.png"}
+const STRUCTURE_ART := {"simple": "res://assets/structures/glossy_sapphire_simple_syntax_tile.png", "compound": "res://assets/structures/compound_trimmed.png", "complex": "res://assets/structures/complex_sentence_structure_badge.png", "compound_complex": "res://assets/structures/glossy_compound_complex_puzzle_tile.png"}
 
 @export var feedback_delay := 0.7
 var session = SESSION.new()
@@ -34,6 +35,7 @@ var _deadline := 0
 var _score := 0
 var _socket: Control
 var _slot_tile: Control
+var _slot_hint: Label
 var _tiles: Array[Control] = []
 var _drag: CanvasLayer
 var _dialog: CanvasLayer
@@ -74,6 +76,9 @@ var _pause_button: TextureButton
 var _manual_paused := false
 var _overlay: CanvasLayer
 var _new_unlock := false
+var _tray: Control
+var _upper_space: Control
+var _lower_space: Control
 
 
 func _ready() -> void:
@@ -182,7 +187,9 @@ func _on_drop(tile: Control, target: Control) -> void:
 	var question: Dictionary = {}
 	for entry in _exercise.justifications:
 		if int(entry.stage) == _stage_index: question = entry
-	_dialog.present(question, result.feedback.correct)
+	var context: Dictionary = session.snapshot().attempt.stages[-1].duplicate(true)
+	context.sentence = _exercise.sentence
+	_dialog.present(question, result.feedback.correct, context)
 
 
 func _on_justification(choice_id: String) -> void:
@@ -221,13 +228,21 @@ func _enter_stage_two() -> void:
 	_stage_index = 2
 	_stage_label.text = "STAGE 2 • IDENTIFY COMPONENTS"
 	_level_label.text = _level_label.text.replace("ROUND 1 / 3", "ROUND 2 / 3")
-	_progress_labels[0].text = "1. CLAUSES\nLOCKED"
+	_progress_labels[0].set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_progress_labels[0].text = "1. CLAUSES\n" + str(session.snapshot().attempt.stages[0].correction).replace("_", " ").capitalize()
+	if get_viewport_rect().size.y < 820:
+		for slot in _tray.get_children(): slot.custom_minimum_size.y = 48
 	_progress_labels[1].text = "2. PARTS\nACTIVE"
+	_tray.get_child(0).set_highlight(false)
+	_tray.get_child(1).set_highlight(true)
 	_board.visible = false
 	_socket.visible = false
 	_clause_bank.visible = false
+	_upper_space.visible = false
+	_lower_space.visible = false
 	_notice.text = "Select words, then drag a tile. Add part links spans."
 	_component_stage = COMPONENT_STAGE.new()
+	_component_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stack.add_child(_component_stage)
 	_component_stage.setup(_exercise)
 	_component_stage.submit_requested.connect(_submit_components)
@@ -260,7 +275,9 @@ func _submit_components(assignments: Array) -> void:
 	var question: Dictionary = {}
 	for entry in _exercise.justifications:
 		if int(entry.stage) == 2: question = entry
-	_dialog.present(question, result.feedback.correct)
+	var context: Dictionary = session.snapshot().attempt.stages[-1].duplicate(true)
+	context.sentence = _exercise.sentence
+	_dialog.present(question, result.feedback.correct, context)
 
 
 func _enter_stage_three() -> void:
@@ -269,15 +286,26 @@ func _enter_stage_three() -> void:
 	_active = true
 	_component_stage.visible = false
 	_board.visible = true
+	_upper_space.visible = true
+	_lower_space.visible = true
+	_socket.reparent(_stack, false)
+	_socket.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_stack.move_child(_socket, _board.get_index() + 1)
+	_socket.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_socket.visible = true
 	_socket.accepts_tiles = true
-	_socket.custom_minimum_size = Vector2(150, 70)
+	_socket.wooden_frame = true
+	_socket.queue_redraw()
+	_socket.custom_minimum_size = Vector2(0, 70)
 	if get_viewport_rect().size.y < 700:
 		_board.custom_minimum_size.y = 140
-		_socket.custom_minimum_size = Vector2(120, 52)
+		_socket.custom_minimum_size = Vector2(0, 52)
 		_stack.add_theme_constant_override("separation", 3)
 		for tile in _structure_tiles: tile.custom_minimum_size = Vector2(115, 50)
 	_slot_tile.visible = false
+	_slot_hint.text = "Drag a structure tile into this slot"
+	_slot_hint.add_theme_font_size_override("font_size", 13 if get_viewport_rect().size.y < 700 else 14)
+	_slot_hint.visible = true
 	_structure_bank.visible = true
 	for tile in _structure_tiles: tile.interaction_enabled = true
 	_drag.set_interaction_enabled(true)
@@ -285,6 +313,8 @@ func _enter_stage_three() -> void:
 	_level_label.text = _level_label.text.replace("ROUND 2 / 3", "ROUND 3 / 3")
 	_progress_labels[1].text = "2. PARTS\nLOCKED"
 	_progress_labels[2].text = "3. STRUCTURE\nACTIVE"
+	_tray.get_child(1).set_highlight(false)
+	_tray.get_child(2).set_highlight(true)
 	_notice.text = "Clauses: %s • Drag a tile into the slot." % str(session.snapshot().attempt.stages[0].correction).capitalize()
 	stage_three_entered.emit()
 
@@ -295,6 +325,7 @@ func _on_tile_selected(tile: Control) -> void:
 
 func _show_slot(id: String, state: String) -> void:
 	if not ART.has(id) and not STRUCTURE_ART.has(id): return
+	_slot_hint.visible = false
 	_slot_tile.artwork = ART.get(id, STRUCTURE_ART.get(id, ""))
 	_slot_tile.set_visual_state(state)
 	_slot_tile.visible = true
@@ -366,6 +397,8 @@ func _show_review(incomplete: bool) -> void:
 	_board.visible = false
 	_clause_bank.visible = false
 	_structure_bank.visible = false
+	_upper_space.visible = false
+	_lower_space.visible = false
 	if is_instance_valid(_component_stage): _component_stage.visible = false
 	_stage_label.text = "TIME'S UP • LEARNING REVIEW" if incomplete else "FINAL REVIEW"
 	_notice.text = "Time is up. This attempt is incomplete." if incomplete else "Review your answers before finishing."
@@ -490,7 +523,8 @@ func _build() -> void:
 	add_child(margin)
 	var stack := VBoxContainer.new()
 	_stack = stack
-	stack.add_theme_constant_override("separation", 8)
+	var compact_view := get_viewport_rect().size.y < 700
+	stack.add_theme_constant_override("separation", 3 if compact_view else 8)
 	margin.add_child(stack)
 	_preview_badge = Label.new()
 	_preview_badge.text = "DEVELOPMENT PREVIEW • NOT APPROVED"
@@ -502,9 +536,12 @@ func _build() -> void:
 	_preview_badge.add_theme_constant_override("shadow_offset_y", 2)
 	_preview_badge.visible = false
 	stack.add_child(_preview_badge)
+	var hud_frame := PanelContainer.new()
+	hud_frame.add_theme_stylebox_override("panel", STYLE.wood(3) if compact_view else STYLE.wood_pill())
+	stack.add_child(hud_frame)
 	var hud := HBoxContainer.new()
-	hud.add_theme_constant_override("separation", 8)
-	stack.add_child(hud)
+	hud.add_theme_constant_override("separation", 4)
+	hud_frame.add_child(hud)
 	var back = ICON.instantiate()
 	back.label = "‹"
 	back.pressed.connect(_exit)
@@ -538,18 +575,28 @@ func _build() -> void:
 	hud.add_child(_score_label)
 	_stage_label = Label.new()
 	_stage_label.text = "STAGE 1 • IDENTIFY THE CLAUSES"
+	_stage_label.add_theme_font_size_override("font_size", 13 if compact_view else 16)
 	_stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_stage_label.add_theme_color_override("font_color", Color("ffffff"))
 	_stage_label.add_theme_color_override("font_shadow_color", Color("231910"))
 	_stage_label.add_theme_constant_override("shadow_offset_x", 2)
 	_stage_label.add_theme_constant_override("shadow_offset_y", 2)
 	stack.add_child(_stage_label)
+	var tray_frame := PanelContainer.new()
+	tray_frame.add_theme_stylebox_override("panel", STYLE.wood(5))
+	stack.add_child(tray_frame)
 	var tray = PROGRESS_TRAY.instantiate()
-	stack.add_child(tray)
+	_tray = tray
+	tray_frame.add_child(tray)
 	for i in range(3):
+		tray.get_child(i).custom_minimum_size.x = clampf((get_viewport_rect().size.x - 76.0) / 3.0, 72.0, 100.0)
+		tray.get_child(i).custom_minimum_size.y = 76
 		var badge := Label.new()
-		badge.text = ["1. CLAUSES\nACTIVE", "2. PARTS\nLOCKED", "3. STRUCTURE\nLOCKED"][i]
+		badge.text = ["1. CLAUSES", "2. PARTS\nLOCKED", "3. STRUCTURE\nLOCKED"][i]
 		badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		if i == 0:
+			badge.anchor_bottom = 0.0
+			badge.offset_bottom = 24
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -557,22 +604,49 @@ func _build() -> void:
 		badge.add_theme_color_override("font_color", Color("ffffff"))
 		tray.get_child(i).add_child(badge)
 		_progress_labels.append(badge)
-	var board = BOARD.instantiate()
-	_board = board
-	board.custom_minimum_size.y = 150
-	stack.add_child(board)
-	_sentence = board.get_node("Margin/Scroll/Sentence")
+	tray.get_child(0).set_highlight(true)
 	_socket = SOCKET.instantiate()
 	_socket.socket_id = "clause"
-	_socket.custom_minimum_size = Vector2(88, 88)
-	_socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	stack.add_child(_socket)
+	_socket.custom_minimum_size = Vector2.ZERO
+	_socket.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_socket.offset_left = 4
+	_socket.offset_top = 24
+	_socket.offset_right = -4
+	_socket.offset_bottom = -4
+	tray.get_child(0).add_child(_socket)
+	_slot_hint = Label.new()
+	_slot_hint.text = "Drop Tile"
+	_slot_hint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_slot_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_slot_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_slot_hint.add_theme_font_size_override("font_size", 11)
+	_slot_hint.add_theme_color_override("font_color", Color("f59e0b"))
+	_slot_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_socket.add_child(_slot_hint)
 	_slot_tile = TILE.instantiate()
 	_slot_tile.interaction_enabled = false
 	_slot_tile.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_slot_tile.visible = false
 	_socket.add_child(_slot_tile)
+	_upper_space = Control.new()
+	_upper_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_upper_space.size_flags_stretch_ratio = 0.25
+	stack.add_child(_upper_space)
+	var board = BOARD.instantiate()
+	_board = board
+	board.custom_minimum_size.y = 140 if compact_view else 150
+	if compact_view:
+		var sentence_margin: Control = board.get_node("Margin")
+		sentence_margin.offset_top = 50
+		sentence_margin.offset_bottom = -20
+	stack.add_child(board)
+	_sentence = board.get_node("Margin/Scroll/Sentence")
+	_lower_space = Control.new()
+	_lower_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_lower_space.size_flags_stretch_ratio = 1.75
+	stack.add_child(_lower_space)
 	_notice = Label.new()
+	_notice.add_theme_font_size_override("font_size", 13 if compact_view else 16)
 	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_notice.add_theme_color_override("font_color", Color("ffffff"))
@@ -580,17 +654,32 @@ func _build() -> void:
 	_notice.add_theme_constant_override("shadow_offset_x", 2)
 	_notice.add_theme_constant_override("shadow_offset_y", 2)
 	stack.add_child(_notice)
-	var bank := HBoxContainer.new()
+	var bank: Container
+	var compact := compact_view
+	if compact: bank = HBoxContainer.new()
+	else: bank = VBoxContainer.new()
 	_clause_bank = bank
-	bank.alignment = BoxContainer.ALIGNMENT_CENTER
 	bank.add_theme_constant_override("separation", 8)
+	bank.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	stack.add_child(bank)
+	var first_row: HBoxContainer
+	var second_row: HBoxContainer
+	if not compact:
+		first_row = HBoxContainer.new()
+		first_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		first_row.add_theme_constant_override("separation", 16)
+		bank.add_child(first_row)
+		second_row = HBoxContainer.new()
+		second_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		bank.add_child(second_row)
 	for id in ["independent", "dependent", "both"]:
 		var tile = TILE.instantiate()
 		tile.tile_id = id
 		tile.artwork = ART[id]
-		tile.custom_minimum_size = Vector2(72, 72)
-		bank.add_child(tile)
+		tile.custom_minimum_size = Vector2(58, 58) if compact else Vector2(96, 96)
+		if compact: bank.add_child(tile)
+		elif id == "both": second_row.add_child(tile)
+		else: first_row.add_child(tile)
 		_tiles.append(tile)
 	_structure_bank = GridContainer.new()
 	_structure_bank.columns = 2

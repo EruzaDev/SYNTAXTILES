@@ -19,4 +19,6 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $GodotPath --headless --path $projectPath --script res://tests/Phase05Test.gd
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $GodotPath --headless --path $projectPath --script res://tests/Phase06Test.gd
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $GodotPath --headless --path $projectPath --script res://tests/VisualLayoutTest.gd
 exit $LASTEXITCODE

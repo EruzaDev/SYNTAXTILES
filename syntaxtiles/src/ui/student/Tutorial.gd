@@ -3,6 +3,7 @@ extends VBoxContainer
 const TILE = preload("res://src/ui/components/PhysicalTile.tscn")
 const SOCKET = preload("res://src/ui/components/TileSocket.tscn")
 const DRAG = preload("res://src/ui/interaction/DragController.tscn")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 var _socket: Control
 var _feedback: Label
 var _drag: CanvasLayer
@@ -45,8 +46,17 @@ func _add_text(value: String) -> Label:
 	label.text = value
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size", 16)
-	label.add_theme_color_override("font_color", Color.WHITE)
-	label.add_theme_color_override("font_outline_color", Color("231910"))
-	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_color", Color("231910"))
+	var padding := StyleBoxEmpty.new()
+	padding.content_margin_left = 16
+	padding.content_margin_right = 16
+	padding.content_margin_top = 8
+	padding.content_margin_bottom = 8
+	label.add_theme_stylebox_override("normal", padding)
 	add_child(label)
 	return label
+
+
+func _draw() -> void:
+	draw_style_box(STYLE.wood(5), Rect2(Vector2.ZERO, size))
+	draw_style_box(STYLE.parchment(8), Rect2(Vector2(6, 6), size - Vector2(12, 12)))

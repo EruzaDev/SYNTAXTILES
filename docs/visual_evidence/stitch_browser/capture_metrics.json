@@ -1,0 +1,1607 @@
+[
+  {
+    "name": "final_review",
+    "html": "Design\\stitch\\html\\final_review\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Final Review — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      }
+    ],
+    "elements": [
+      {
+        "text": "STAGE SUMMARY",
+        "x": 116.375,
+        "y": 278.5,
+        "width": 157.25,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "gameplay_interaction_overlays",
+    "html": "Design\\stitch\\html\\gameplay_interaction_overlays\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Gameplay Interaction Overlays — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      }
+    ],
+    "elements": [
+      {
+        "text": "Pause",
+        "x": 45.09375,
+        "y": 21,
+        "width": 49.96875,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "Resume",
+        "x": 99.0625,
+        "y": 21,
+        "width": 62.078125,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Exit",
+        "x": 165.140625,
+        "y": 21,
+        "width": 37.859375,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Time Up",
+        "x": 207,
+        "y": 21,
+        "width": 63.171875,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Unlocked",
+        "x": 274.171875,
+        "y": 21,
+        "width": 70.734375,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Badge",
+        "x": 143.046875,
+        "y": 57,
+        "width": 51.75,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Reset",
+        "x": 198.796875,
+        "y": 57,
+        "width": 48.15625,
+        "height": 32,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Game Paused",
+        "x": 135.171875,
+        "y": 307,
+        "width": 119.640625,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Resume Game",
+        "x": 42,
+        "y": 491,
+        "width": 306,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      }
+    ]
+  },
+  {
+    "name": "how_to_play",
+    "html": "Design\\stitch\\html\\how_to_play\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "How to Play — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "Independent Clause tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCWnQ8hkp2kKHC5j3-Kyw0zfWYR7ILl4-CzR8qgP2Zuc8Pxr5g-qxIhbk2YgK5NbZW4dot5nyVjOcyU7Le_i1mpCw9AXbXVzhA5Ath8LYYY_cR9993FE4sW0rk3cFRSAWv_5lpPN"
+      },
+      {
+        "alt": "Verb tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrChtRge1_e_Hxke0KtTaI5f3gzjx7BBRFxHHm7JG2YYPHbPuL0lsC0VRmwey9wUbrbruWEPsQTW6Ree52rcez1DKnEqY3N7z-xb0GpoRcLXmBssP-KVzcUO8VcRi6AM8pKMQ6bCs"
+      },
+      {
+        "alt": "Simple structure tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrC0g0O9NjF4R18myktuFotUZITa4O8mazTQs-WLbuQwMic-gfqeq9R1ACh-5Hae3BO7xm41HbxvEJxAsbbpYyap9JunX2w3J-4mXADh1wQpK68XZXxaCJH7zI01921IAL2NA3O-W"
+      },
+      {
+        "alt": "Subject tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrA8tGCQNvQzAKIBYz13sKVSRV1yHKeR1h-0Ex8w-CF1CJowRw73eBzYIcfAnWIBdIdK0IQHldcC8bUnIjnRvUJE3ZG9xfVuOsn6zUelemHNqHIUXVEAMpY0VJJzHE98Xt7fqeu1c"
+      },
+      {
+        "alt": "Object tile lifted",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBCC214tXolBy62Ps32LrQ5eqG1S6ZA1W-qbHzy5dcSZqGw13DnXr1SrsyNG28RmmMga6Q6iIm68Q_5pOmboFLBdtLOlsqsVFf9CqaYLRY94BSV2bQoq5Sv2VKROmyW4Zubkxx3E"
+      }
+    ],
+    "elements": [
+      {
+        "text": "How to Play",
+        "x": 153.875,
+        "y": 28,
+        "width": 82.234375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "1. 3 Stages",
+        "x": 20,
+        "y": 222.5,
+        "width": 114,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "2. Lift & Drag",
+        "x": 138,
+        "y": 222.5,
+        "width": 114,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "3. Justify",
+        "x": 256,
+        "y": 222.5,
+        "width": 114,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "Three Puzzle Stages per Sentence",
+        "x": 38,
+        "y": 340.5,
+        "width": 314,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "Pick Up, Lift & Snap Tiles",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "Justify & Earn Bonus Stars",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      }
+    ]
+  },
+  {
+    "name": "justification_1_after_correct_answer",
+    "html": "Design\\stitch\\html\\justification_1_after_correct_answer\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Justification Challenge — After Correct Answer — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "IC + DC Both tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmH"
+      }
+    ],
+    "elements": [
+      {
+        "text": "JUSTIFY YOUR ANSWER",
+        "x": 103.75,
+        "y": 138,
+        "width": 182.484375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "A\n“Mia reads books” stands alone, while “because she enjoys stories” depends on it.",
+        "x": 38,
+        "y": 431,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "B\nIt has two verbs (“reads” and “enjoys”) in a single independent clause.",
+        "x": 38,
+        "y": 522,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "C\nBoth parts are dependent clauses connected by a comma.",
+        "x": 38,
+        "y": 613,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "SUBMIT JUSTIFICATION",
+        "x": 38,
+        "y": 688,
+        "width": 314,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(63, 73, 64)"
+      }
+    ]
+  },
+  {
+    "name": "justification_2_after_incorrect_answer",
+    "html": "Design\\stitch\\html\\justification_2_after_incorrect_answer\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Justification Challenge — After Incorrect Answer — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "Original choice: Independent Clause",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCWnQ8hkp2kKHC5j3-Kyw0zfWYR7ILl4-CzR8qgP2Zuc8Pxr5g-qxIhbk2YgK5NbZW4dot5nyVjOcyU7Le_i1mpCw9AXbXVzhA5Ath8LYYY_cR9993FE4sW0rk3cFRSAWv_5lpPN"
+      },
+      {
+        "alt": "Corrected answer: IC + DC Both",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmH"
+      }
+    ],
+    "elements": [
+      {
+        "text": "JUSTIFY YOUR ANSWER",
+        "x": 103.75,
+        "y": 138,
+        "width": 182.484375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "A\n“Mia reads books” stands alone, while “because she enjoys stories” depends on it.",
+        "x": 38,
+        "y": 431,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "B\nIt has two verbs (“reads” and “enjoys”) in a single independent clause.",
+        "x": 38,
+        "y": 522,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "C\nBoth parts are dependent clauses connected by a comma.",
+        "x": 38,
+        "y": 613,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "SUBMIT JUSTIFICATION",
+        "x": 38,
+        "y": 688,
+        "width": 314,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(63, 73, 64)"
+      }
+    ]
+  },
+  {
+    "name": "justification_3_default_unselected",
+    "html": "Design\\stitch\\html\\justification_3_default_unselected\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Justification Challenge — Default Unselected (Stage 2) — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "O Object tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBCC214tXolBy62Ps32LrQ5eqG1S6ZA1W-qbHzy5dcSZqGw13DnXr1SrsyNG28RmmMga6Q6iIm68Q_5pOmboFLBdtLOlsqsVFf9CqaYLRY94BSV2bQoq5Sv2VKROmyW4Zubkxx3E"
+      }
+    ],
+    "elements": [
+      {
+        "text": "JUSTIFY YOUR ANSWER",
+        "x": 103.75,
+        "y": 158,
+        "width": 182.484375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "A\nIt receives the action of the verb “reads” and answers “what?”",
+        "x": 38,
+        "y": 451,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "B\nIt describes when or where Mia is reading.",
+        "x": 38,
+        "y": 522,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "C\nIt performs the action of reading in the sentence.",
+        "x": 38,
+        "y": 593,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "SUBMIT JUSTIFICATION",
+        "x": 38,
+        "y": 668,
+        "width": 314,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(63, 73, 64)"
+      }
+    ]
+  },
+  {
+    "name": "justification_4_selected_choice",
+    "html": "Design\\stitch\\html\\justification_4_selected_choice\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Justification Challenge — Selected Choice — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "IC + DC Both tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmH"
+      }
+    ],
+    "elements": [
+      {
+        "text": "JUSTIFY YOUR ANSWER",
+        "x": 103.75,
+        "y": 137.5,
+        "width": 182.484375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "A\n“Mia reads books” stands alone, while “because she enjoys stories” depends on it.\nradio_button_che",
+        "x": 38,
+        "y": 428.5,
+        "width": 314,
+        "height": 84,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "B\nIt has two verbs (“reads” and “enjoys”) in a single independent clause.",
+        "x": 38,
+        "y": 522.5,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "C\nBoth parts are dependent clauses connected by a comma.",
+        "x": 38,
+        "y": 613.5,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "SUBMIT JUSTIFICATION",
+        "x": 38,
+        "y": 688.5,
+        "width": 314,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "justification_5_incorrect_retry",
+    "html": "Design\\stitch\\html\\justification_5_incorrect_retry\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Justification Challenge — Incorrect & Retry — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "IC + DC Both tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmH"
+      }
+    ],
+    "elements": [
+      {
+        "text": "JUSTIFY YOUR ANSWER",
+        "x": 103.75,
+        "y": 108,
+        "width": 182.484375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "A\n“Mia reads books” stands alone, while “because she enjoys stories” depends on it.",
+        "x": 38,
+        "y": 461,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "B\nIt has two verbs (“reads” and “enjoys”) in a single independent clause.\ncancel",
+        "x": 42,
+        "y": 552,
+        "width": 314,
+        "height": 83,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "C\nBoth parts are dependent clauses connected by a comma.",
+        "x": 38,
+        "y": 643,
+        "width": 314,
+        "height": 63,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "SUBMIT JUSTIFICATION",
+        "x": 38,
+        "y": 718,
+        "width": 314,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(63, 73, 64)"
+      }
+    ]
+  },
+  {
+    "name": "justification_6_success_transition",
+    "html": "Design\\stitch\\html\\justification_6_success_transition\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Justification Challenge — Success & Transition — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows gameplay backdrop",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "IC + DC Both tile",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmH"
+      }
+    ],
+    "elements": [
+      {
+        "text": "JUSTIFY YOUR ANSWER",
+        "x": 103.75,
+        "y": 121.5,
+        "width": 182.484375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "lesson_level_selection",
+    "html": "Design\\stitch\\html\\lesson_level_selection\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Lesson & Level Selection — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Upper Emerald Meadows winding stone path with wooden bridges and wildflowers",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCWCTnGbxUZxp_GpNjYWn2gdH9OcUj1tS9gzTmmjTnWe3OSFDcpHhCk1tPRHW8TSH8BT92TJJUZ1FB8VtyvFHputLVGfuguLPGflyUgr2jWwtKU7vpj1SlqUFh7f0S3FUXq7VoBM"
+      },
+      {
+        "alt": "Level 12 Locked",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrC5PNiRVluoGeq1oskPhm-RcM83hUQw5Intaox6gNO22-LbWCsmjyiUREl1mDPG0G6p0J7jAeOwJL5hhTjHuvdPRbhneMbpQdj8oJG6AS_u6LvluEWmKCWRUQsXQmm9X5wKfR5N0"
+      },
+      {
+        "alt": "Level 11 Locked",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrC5PNiRVluoGeq1oskPhm-RcM83hUQw5Intaox6gNO22-LbWCsmjyiUREl1mDPG0G6p0J7jAeOwJL5hhTjHuvdPRbhneMbpQdj8oJG6AS_u6LvluEWmKCWRUQsXQmm9X5wKfR5N0"
+      },
+      {
+        "alt": "",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCBwreXiWWrwDdx7tTcDlqOmydswTiuKnkD1Hf1GX6TTWoNYbLugmdlWyomrvLF8ZxUZnsQbjBVq80g8qFhPZMqUUXvOK0YJe4YPlmMoJM2PYN1uczJsT-0tjXX0zaNG68FBTHUQ"
+      },
+      {
+        "alt": "Level 10 Milestone",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrAwwqIb8EbZkAkwaZlQjX4EovnwHF0hVUBGL8GgchovvuOeNDW8S1HY_bJPV970m1RmqlWZdxm6b8h8Pg0UHo43gQiIx7wFK1XTo6LpCW4koI6zzkGFrfqRUN3zzjEgI8jbdLh7r"
+      },
+      {
+        "alt": "Level 9 Locked",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrC5PNiRVluoGeq1oskPhm-RcM83hUQw5Intaox6gNO22-LbWCsmjyiUREl1mDPG0G6p0J7jAeOwJL5hhTjHuvdPRbhneMbpQdj8oJG6AS_u6LvluEWmKCWRUQsXQmm9X5wKfR5N0"
+      },
+      {
+        "alt": "Level 8 Available",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCRqh0N34LVyA52GA8oSsikBmVo5sLVdWr9Cef5vMBhlhbt8RUX3B3hTklD1Ss8BD0e5G3ov3KnaMkvpfbHrIkkbWH60UOMY6F5sp0_ey_67LvUaZBkS4j4pm83LnJmwC2nahWQu"
+      },
+      {
+        "alt": "Lower Emerald Meadows winding cobblestone path with cottages and knowledge tower",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrASTX_weABVSR3z_02hd30jtW36m1_gpYjl8NzAo6VpC8KqsgzFJucTlM5NKN8d5iqIljKV1kkLt9unaYqAsSQs75Fm5c34FpNUnsjCXieZsoeXfJ8BiXIctlyUrK9WQcXB_v2Sz"
+      },
+      {
+        "alt": "",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDnFUyvup7plmWU0A9A6A6NDIezc7fc5EK02b2yIn2Rx7_ztz9GbmP0Ud5y2R-8LWVMPErslpx815uhgPU0pQ-YJaEPjwJMND7JsMkUWToKlROp9y28BazTjWxjDKT8FEjSHaWqh"
+      },
+      {
+        "alt": "Level 6 Completed",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCYa_jyDFw2mhHpoXkMIsWVyYeYtl0kE0IaBKSYj1CdwDjRkfJxtRjvemayADFgrTvBenLbU-2gYiCsRcZ33sZwkhEASRnonJpYS2FtpHxH3-0EF89LwhVncmwdli_7jBFqPGFG8"
+      },
+      {
+        "alt": "",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDnFUyvup7plmWU0A9A6A6NDIezc7fc5EK02b2yIn2Rx7_ztz9GbmP0Ud5y2R-8LWVMPErslpx815uhgPU0pQ-YJaEPjwJMND7JsMkUWToKlROp9y28BazTjWxjDKT8FEjSHaWqh"
+      },
+      {
+        "alt": "Level 5 Completed",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCYa_jyDFw2mhHpoXkMIsWVyYeYtl0kE0IaBKSYj1CdwDjRkfJxtRjvemayADFgrTvBenLbU-2gYiCsRcZ33sZwkhEASRnonJpYS2FtpHxH3-0EF89LwhVncmwdli_7jBFqPGFG8"
+      },
+      {
+        "alt": "Level 4 Mastered",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDT0cR_AU7IeTvLKRvbrDuQZThJh22zNpnsgMDyBz0GbKLrDRL19xR5yJxQenhFMGwO5-F7dWK0xIxY_NElvGIVgXgL5z3Z6fY_0hm0EdkvA6nBCGvcLcXJ4Tv99dAzExdLKqh_C"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDnFUyvup7plmWU0A9A6A6NDIezc7fc5EK02b2yIn2Rx7_ztz9GbmP0Ud5y2R-8LWVMPErslpx815uhgPU0pQ-YJaEPjwJMND7JsMkUWToKlROp9y28BazTjWxjDKT8FEjSHaWqh"
+      },
+      {
+        "alt": "Level 3 Completed",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCYa_jyDFw2mhHpoXkMIsWVyYeYtl0kE0IaBKSYj1CdwDjRkfJxtRjvemayADFgrTvBenLbU-2gYiCsRcZ33sZwkhEASRnonJpYS2FtpHxH3-0EF89LwhVncmwdli_7jBFqPGFG8"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Level 2 Mastered",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDT0cR_AU7IeTvLKRvbrDuQZThJh22zNpnsgMDyBz0GbKLrDRL19xR5yJxQenhFMGwO5-F7dWK0xIxY_NElvGIVgXgL5z3Z6fY_0hm0EdkvA6nBCGvcLcXJ4Tv99dAzExdLKqh_C"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Star",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCslPbo9HRzSYaBXsFo4yXbojJERp32vebpnMThQhp1R6ha9-SMNxy7pFqqTpPkFp8ZmHw7eAQnIoE0hnGf_sl7iCZ7XquA0dLR3pu26PBbgIjQa_fa3kqYE9GkXFgMoaswgJVJo"
+      },
+      {
+        "alt": "Level 1 Mastered",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDT0cR_AU7IeTvLKRvbrDuQZThJh22zNpnsgMDyBz0GbKLrDRL19xR5yJxQenhFMGwO5-F7dWK0xIxY_NElvGIVgXgL5z3Z6fY_0hm0EdkvA6nBCGvcLcXJ4Tv99dAzExdLKqh_C"
+      }
+    ],
+    "elements": [
+      {
+        "text": "Emerald Meadows",
+        "x": 80,
+        "y": 35,
+        "width": 185.390625,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "progress_achievements",
+    "html": "Design\\stitch\\html\\progress_achievements\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Progress & Achievements — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDyDh2JICD3f-FEb9YHuAScHYkXx9eCOlbgsOGii8ibn-ocKchtsupkxGBHKTFROcO5mgNaySoAVoRvDRWj45-WpRvX1vBMZ8P6mwmQ67Cu1FEc1qh4p3IIbrqACaBxK-an2ITE6"
+      },
+      {
+        "alt": "Justifier",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBModPuzmmlFU45VCZ7jTcyRzE7z4783UkcNC4UKfJmmsbqwA-Fw4Ipag-mZLSMqzhW1XvjYtQq5tDO2e6xoxCzv41r79Vk_eX9gUjnfCc-hPlR8lHEN9dfoWni-E8hOUoOxCekz"
+      }
+    ],
+    "elements": [
+      {
+        "text": "Progress & Badges",
+        "x": 119.953125,
+        "y": 28,
+        "width": 129.84375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "EARNED BADGES",
+        "x": 117.90625,
+        "y": 392,
+        "width": 154.1875,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "results_rewards",
+    "html": "Design\\stitch\\html\\results_rewards\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Results & Rewards — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      }
+    ],
+    "elements": [
+      {
+        "text": "LEVEL COMPLETE!",
+        "x": 101.0625,
+        "y": 321,
+        "width": 187.859375,
+        "height": 28,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "html": "Design\\stitch\\html\\settings\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Settings — SYNTAXTILES",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      }
+    ],
+    "elements": [
+      {
+        "text": "Game Settings",
+        "x": 144.3125,
+        "y": 28,
+        "width": 101.375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "AUDIO & OPTIONS",
+        "x": 113.328125,
+        "y": 237,
+        "width": 163.34375,
+        "height": 24,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "ON",
+        "x": 299.28125,
+        "y": 303,
+        "width": 42.71875,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "ON",
+        "x": 299.28125,
+        "y": 367,
+        "width": 42.71875,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "OFF",
+        "x": 295.4375,
+        "y": 431,
+        "width": 46.5625,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "OFF",
+        "x": 295.4375,
+        "y": 495,
+        "width": 46.5625,
+        "height": 34,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "stage_1_identify_the_clauses",
+    "html": "Design\\stitch\\html\\stage_1_identify_the_clauses\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Stage 1 — Identify the Clauses",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "IC Independent Clause",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCWnQ8hkp2kKHC5j3-Kyw0zfWYR7ILl4-CzR8qgP2Zuc8Pxr5g-qxIhbk2YgK5NbZW4dot5nyVjOcyU7Le_i1mpCw9AXbXVzhA5Ath8LYYY_cR9993FE4sW0rk3cFRSAWv_5lpPN"
+      },
+      {
+        "alt": "DC Dependent Clause",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrCKHtJV0Cf57FB3D4_wmU6TMgSI26Be49C-_qKHynaQ3Ixgf9mZn_RoipLbeol_2kEU6s76Vum1WTQo5P1PMXUK5bpi_gztX-p2GJVZ4BxYO6oFgZJjNqzvfLMPN2_7RZ5w67KPK"
+      },
+      {
+        "alt": "IC + DC Both",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrDwKbKVho4ys2Sz4nQUapzoGTLqmWfE1ZRGU9RMtK8GwtkK_FBPfQFnHfdVE2xPKBGTo0-SPNRDWvFHwDMmE2zCe9x6AYVGNexwlBO0J4S5zQ7e53c4_-kOHisYFUee7cQSWhtmH"
+      }
+    ],
+    "elements": [
+      {
+        "text": "",
+        "x": 61,
+        "y": 532,
+        "width": 128,
+        "height": 128,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 201,
+        "y": 532,
+        "width": 128,
+        "height": 128,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 131,
+        "y": 668,
+        "width": 128,
+        "height": 128,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "undo",
+        "x": 16,
+        "y": 812,
+        "width": 48,
+        "height": 48,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "fact_check\nCheck & Justify",
+        "x": 72,
+        "y": 808,
+        "width": 246,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "restart_alt",
+        "x": 326,
+        "y": 812,
+        "width": 48,
+        "height": 48,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "Justify Stage 1: Clauses",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "\n            close\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n            \"Mia reads books\" stands alone, while \"because she enjoys stories\" depends on it.\n     ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n            It has two verbs (\"reads\" and \"enjoys\") in a single independent clause.\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n            Both parts are dependent clauses connected by a comma.\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n          Submit Justification\n        ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "stage_2_identify_the_components",
+    "html": "Design\\stitch\\html\\stage_2_identify_the_components\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Stage 2 — Identify the Components",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "Subject",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrA8tGCQNvQzAKIBYz13sKVSRV1yHKeR1h-0Ex8w-CF1CJowRw73eBzYIcfAnWIBdIdK0IQHldcC8bUnIjnRvUJE3ZG9xfVuOsn6zUelemHNqHIUXVEAMpY0VJJzHE98Xt7fqeu1c"
+      },
+      {
+        "alt": "Verb",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrChtRge1_e_Hxke0KtTaI5f3gzjx7BBRFxHHm7JG2YYPHbPuL0lsC0VRmwey9wUbrbruWEPsQTW6Ree52rcez1DKnEqY3N7z-xb0GpoRcLXmBssP-KVzcUO8VcRi6AM8pKMQ6bCs"
+      },
+      {
+        "alt": "S Subject",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrA8tGCQNvQzAKIBYz13sKVSRV1yHKeR1h-0Ex8w-CF1CJowRw73eBzYIcfAnWIBdIdK0IQHldcC8bUnIjnRvUJE3ZG9xfVuOsn6zUelemHNqHIUXVEAMpY0VJJzHE98Xt7fqeu1c"
+      },
+      {
+        "alt": "V Verb",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrChtRge1_e_Hxke0KtTaI5f3gzjx7BBRFxHHm7JG2YYPHbPuL0lsC0VRmwey9wUbrbruWEPsQTW6Ree52rcez1DKnEqY3N7z-xb0GpoRcLXmBssP-KVzcUO8VcRi6AM8pKMQ6bCs"
+      },
+      {
+        "alt": "O Object",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBCC214tXolBy62Ps32LrQ5eqG1S6ZA1W-qbHzy5dcSZqGw13DnXr1SrsyNG28RmmMga6Q6iIm68Q_5pOmboFLBdtLOlsqsVFf9CqaYLRY94BSV2bQoq5Sv2VKROmyW4Zubkxx3E"
+      },
+      {
+        "alt": "C Complement",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBk_VHhWiJCwIIbCx4cEj9hOAMl4qrgifqoHF-2Xf0rTnwn_FIUELtNcmfiUGDz60mhAg0_yr8aLshxM8wtEpakOmJFBagkBUdJgkr0YYJauT_iXzm0TsUqIijMG1rYYu7rX5KuP"
+      },
+      {
+        "alt": "A Adverbial",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrAzlx6yw10RvPqvDSLeMh7IW6tDBKqgo4PL3_54Qlpp4YZtaJ_SNnkaM77f_CTAbaxEeaDv1ImUL39Dg1LtVyVuJ21edHePyIlYU_cO4S6rKG_b5m22GdDYO7RH5nDrUlzJTMrcz"
+      }
+    ],
+    "elements": [
+      {
+        "text": "",
+        "x": 19,
+        "y": 564,
+        "width": 112,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 139,
+        "y": 564,
+        "width": 112,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 77,
+        "y": 684,
+        "width": 112,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 201,
+        "y": 684,
+        "width": 112,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "undo",
+        "x": 16,
+        "y": 812,
+        "width": 48,
+        "height": 48,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "restart_alt",
+        "x": 326,
+        "y": 812,
+        "width": 48,
+        "height": 48,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      }
+    ]
+  },
+  {
+    "name": "stage_3_identify_the_sentence_structure",
+    "html": "Design\\stitch\\html\\stage_3_identify_the_sentence_structure\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "Stage 3 — Identify the Sentence Structure",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "Simple",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrC0g0O9NjF4R18myktuFotUZITa4O8mazTQs-WLbuQwMic-gfqeq9R1ACh-5Hae3BO7xm41HbxvEJxAsbbpYyap9JunX2w3J-4mXADh1wQpK68XZXxaCJH7zI01921IAL2NA3O-W"
+      },
+      {
+        "alt": "Compound",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBQAOgHgekwQNKMPmjV2HmAHS8OcFurGHW3NUzYfso1NXV95q3UmH4N2_1hy2uEQIhHfPfFGvQHhxnXOT3gVEhg4aqYkG4SsINeWI9mSOhMW4tC-f6dvlbyX_jujp5M5oP7wqKiV"
+      },
+      {
+        "alt": "Complex",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBslCEPZV781J9C78Eso68AQ7WlbmGgF9OG1KEb_rCByLHz8DXg4TuTh-xcQg26vZKu_cPWWIqKo2KEeoMeeBu8ClU6yd78WEjjxJ_rOw-oas0MGoJR95pPRALgq0GyTutyr9M4v"
+      },
+      {
+        "alt": "Compound-Complex",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrA16iXNbLbUHVugGwd9cv7TS5GlpsDYUfGANgg9eiW1KhbW3SrQWa6U7JvCI8ov8dZ0qytZ8-OpVgQg-nx2Lqfm4fYzXw5cXfu2gEN8dJvIRztg5TX0GJ8Z4u1zGI6ZLpvVk_Qzu"
+      }
+    ],
+    "elements": [
+      {
+        "text": "",
+        "x": 16,
+        "y": 564,
+        "width": 175,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 199,
+        "y": 564,
+        "width": 175,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 16,
+        "y": 684,
+        "width": 175,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "",
+        "x": 199,
+        "y": 684,
+        "width": 175,
+        "height": 112,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "undo",
+        "x": 16,
+        "y": 812,
+        "width": 48,
+        "height": 48,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "verified\nCheck & Justify",
+        "x": 72,
+        "y": 808,
+        "width": 246,
+        "height": 56,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "restart_alt",
+        "x": 326,
+        "y": 812,
+        "width": 48,
+        "height": 48,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "Justify Stage 3: Structure",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "\n            close\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n            One independent clause joined with one dependent clause (\"because she enjoys stories\").",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n            Two independent clauses joined by a coordinating conjunction.\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n            A single independent clause with no subordinate clauses.\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n          Submit Justification\n        ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  {
+    "name": "syntaxtiles_splash",
+    "html": "Design\\stitch\\html\\syntaxtiles_splash\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "SYNTAXTILES — Splash",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "SYNTAXTILES Puzzle Logo",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrD6TtDipsQ_zbld1PZlM0eybwDv6KOynQMt3Q5oUysJOgWirV6jf1vKCInHvhoA-D1j_IMqjtXpcqD2AjNu_skqtAiGCf_Z4HjSwmTKCVmIsqzm1nCrF8r5TH-uDiAtzhtcHR6qC"
+      }
+    ],
+    "elements": []
+  },
+  {
+    "name": "syntaxtiles_welcome",
+    "html": "Design\\stitch\\html\\syntaxtiles_welcome\\code.html",
+    "viewport": [
+      390,
+      884
+    ],
+    "body": [
+      390,
+      884
+    ],
+    "title": "SYNTAXTILES — Welcome",
+    "fonts": "loaded",
+    "brokenImages": [
+      {
+        "alt": "Emerald Meadows at morning light",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBpd8maS1jBRCjFSPvBlEZ_YKmeJ2Cxfmm7o_e383CO8jD3LvBf_KARTfK3tbwlpj6fsqGvxLe3fxh3-PyIEPsjt2mD48cNdUzPfY9b1-BSpeFv_hmTbKlIMBBA9_ba3fd_Abgg1"
+      },
+      {
+        "alt": "",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrBF5ofr11OrkmvMiwHGhuARkVGQEgLRnARnPCY1wjzjxMMgETfTXCgYI9oH4FFXLgCGOAP49knIw3evoUfalGKw7RmLNEN1dTpLj2-TOVTk-tI9ih7_5kM6LjWbQQarBTG-74w21"
+      },
+      {
+        "alt": "SYNTAXTILES Puzzle Logo",
+        "src": "https://lh3.googleusercontent.com/aida/ALJJyrD6TtDipsQ_zbld1PZlM0eybwDv6KOynQMt3Q5oUysJOgWirV6jf1vKCInHvhoA-D1j_IMqjtXpcqD2AjNu_skqtAiGCf_Z4HjSwmTKCVmIsqzm1nCrF8r5TH-uDiAtzhtcHR6qC"
+      }
+    ],
+    "elements": [
+      {
+        "text": "school\nTeacher Mode",
+        "x": 16,
+        "y": 28.5,
+        "width": 123.171875,
+        "height": 27,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "settings",
+        "x": 330,
+        "y": 20,
+        "width": 44,
+        "height": 44,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(24, 29, 24)"
+      },
+      {
+        "text": "How to Play",
+        "x": 117.359375,
+        "y": 814,
+        "width": 155.28125,
+        "height": 46,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "How to Play",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Boogaloo, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "24px",
+        "color": "rgb(35, 25, 16)"
+      },
+      {
+        "text": "\n            close\n          ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(30, 41, 59)"
+      },
+      {
+        "text": "\n          Got It\n        ",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "font": "Capriola, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "color": "rgb(255, 255, 255)"
+      }
+    ]
+  }
+]

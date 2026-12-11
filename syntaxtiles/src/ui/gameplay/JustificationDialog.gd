@@ -6,6 +6,7 @@ const CHOICE = preload("res://src/ui/components/ReasoningChoiceTile.tscn")
 const BUTTON = preload("res://src/ui/components/GameButton.tscn")
 const BOARD_TEXTURE = preload("res://assets/boards/board.png")
 const RIBBON = preload("res://assets/boards/ribbon.png")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 
 var _question: Dictionary = {}
 var _selected := ""
@@ -13,6 +14,7 @@ var _busy := false
 var _choices: VBoxContainer
 var _hint: Label
 var _heading: Label
+var _summary: Label
 var _submit: TextureButton
 var _choice_nodes := {}
 
@@ -23,14 +25,23 @@ func _ready() -> void:
 	_build()
 
 
-func present(question: Dictionary, initially_correct: bool) -> void:
+func present(question: Dictionary, initially_correct: bool, context: Dictionary = {}) -> void:
 	_question = question.duplicate(true)
 	_selected = ""
 	_busy = false
 	visible = true
 	_heading.text = "Correct! Now explain why." if initially_correct else "Let's understand the correct answer."
+	var stage := int(context.get("stage", 0))
+	var original: Variant = context.get("original", "")
+	var correction: Variant = context.get("correction", "")
+	var answer := "Components submitted" if original is Array else str(original).replace("_", " ").capitalize()
+	var fixed := "Corrected labels are shown" if correction is Array else str(correction).replace("_", " ").capitalize()
+	_summary.text = ("Stage %d • " % stage if stage > 0 else "") + ("Your answer: " + answer if initially_correct else "Your answer: " + answer + "  •  Correction: " + fixed)
+	_summary.visible = not context.is_empty()
 	_hint.text = ""
-	for child in _choices.get_children(): child.queue_free()
+	for child in _choices.get_children():
+		_choices.remove_child(child)
+		child.queue_free()
 	_choice_nodes.clear()
 	var prompt := Label.new()
 	prompt.text = question.get("question", "")
@@ -39,20 +50,42 @@ func present(question: Dictionary, initially_correct: bool) -> void:
 	prompt.add_theme_color_override("font_color", Color("231910"))
 	prompt.add_theme_font_size_override("font_size", 17)
 	_choices.add_child(prompt)
+	if not str(context.get("sentence", "")).is_empty():
+		var sentence := Label.new()
+		sentence.text = "“" + str(context.sentence) + "”"
+		sentence.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sentence.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sentence.add_theme_color_override("font_color", Color("231910"))
+		sentence.add_theme_font_size_override("font_size", 14)
+		_choices.add_child(sentence)
 	var group := ButtonGroup.new()
 	for entry in question.get("choices", []):
 		var tile = CHOICE.instantiate()
-		var chars_per_line := maxi(12, int((get_viewport().get_visible_rect().size.x - 150.0) / 8.0))
-		var estimated_lines := ceili(float(str(entry.text).length()) / chars_per_line)
-		tile.custom_minimum_size = Vector2(0, maxi(86, estimated_lines * 20 + 22))
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.choice_text = entry.text
-		tile.get_node("Label").add_theme_font_size_override("font_size", 14)
+		var choice_label: Label = tile.get_node("Label")
+		choice_label.add_theme_font_size_override("font_size", 14)
 		tile.button_group = group
 		tile.toggled.connect(_on_selected.bind(entry.id))
 		_choices.add_child(tile)
+		# Measure wrapping with the actual font. Character counts underestimate
+		# wide glyphs and cause long teacher-authored choices to overlap.
+		var text_width := maxf(64.0, get_viewport().get_visible_rect().size.x - 140.0)
+		var font: Font = choice_label.get_theme_font("font")
+		var text_size: Vector2 = font.get_multiline_string_size(str(entry.text), HORIZONTAL_ALIGNMENT_CENTER, text_width, 14, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_GRAPHEME_BOUND)
+		tile.custom_minimum_size = Vector2(0, maxi(72, ceili(text_size.y) + 36))
+		choice_label.resized.connect(_fit_choice.bind(tile))
+		_fit_choice.call_deferred(tile)
 		_choice_nodes[entry.id] = tile
 	_submit.disabled = true
+
+
+func _fit_choice(tile: Control) -> void:
+	if not is_instance_valid(tile): return
+	var label: Label = tile.get_node("Label")
+	if tile.size.x < 150 or label.size.x < 100: return
+	var needed := maxi(72, ceili(label.get_combined_minimum_size().y) + 20)
+	if not is_equal_approx(float(needed), tile.custom_minimum_size.y): tile.custom_minimum_size.y = needed
 
 
 func _on_selected(pressed: bool, choice_id: String) -> void:
@@ -91,24 +124,16 @@ func _build() -> void:
 	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scrim.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.add_child(scrim)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for key in ["margin_left", "margin_right"]: margin.add_theme_constant_override(key, 20)
-	for key in ["margin_top", "margin_bottom"]: margin.add_theme_constant_override(key, 30)
-	overlay.add_child(margin)
-	var panel := NinePatchRect.new()
-	panel.texture = BOARD_TEXTURE
-	panel.patch_margin_left = 35
-	panel.patch_margin_right = 35
-	panel.patch_margin_top = 35
-	panel.patch_margin_bottom = 35
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_child(panel)
-	var inset := MarginContainer.new()
-	inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for key in ["margin_left", "margin_right"]: inset.add_theme_constant_override(key, 32)
-	for key in ["margin_top", "margin_bottom"]: inset.add_theme_constant_override(key, 35)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLE.wood(5))
+	var viewport := get_viewport().get_visible_rect().size
+	panel.custom_minimum_size = Vector2(maxf(260, viewport.x - 40), minf(640, viewport.y - 60))
+	center.add_child(panel)
+	var inset := PanelContainer.new()
+	inset.add_theme_stylebox_override("panel", STYLE.parchment(12))
 	panel.add_child(inset)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 6)
@@ -117,14 +142,22 @@ func _build() -> void:
 	banner.texture = RIBBON
 	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	banner.custom_minimum_size.y = 32
+	banner.custom_minimum_size.y = 42
 	stack.add_child(banner)
 	var title := Label.new()
 	title.text = "JUSTIFY YOUR ANSWER"
+	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_color_override("font_color", Color("006030"))
-	title.add_theme_font_size_override("font_size", 18)
-	stack.add_child(title)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.add_theme_color_override("font_color", Color.WHITE)
+	title.add_theme_font_size_override("font_size", 16)
+	banner.add_child(title)
+	_summary = Label.new()
+	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_summary.add_theme_color_override("font_color", Color("6e4423"))
+	_summary.add_theme_font_size_override("font_size", 13)
+	stack.add_child(_summary)
 	_heading = Label.new()
 	_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

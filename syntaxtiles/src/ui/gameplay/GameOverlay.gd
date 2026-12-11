@@ -3,6 +3,7 @@ extends CanvasLayer
 signal action_selected(action: String)
 const PANEL = preload("res://assets/boards/board.png")
 const BUTTON = preload("res://src/ui/components/GameButton.tscn")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 var kind := ""
 
 func present(type: String, title: String, message: String, actions: Array) -> void:
@@ -20,15 +21,12 @@ func present(type: String, title: String, message: String, actions: Array) -> vo
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.add_child(center)
-	var panel := NinePatchRect.new()
-	panel.texture = PANEL
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLE.wood(5))
 	panel.custom_minimum_size = Vector2(300, 320)
-	for side in ["patch_margin_left", "patch_margin_right", "patch_margin_top", "patch_margin_bottom"]: panel.set(side, 35)
 	center.add_child(panel)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["margin_left", "margin_right"]: margin.add_theme_constant_override(side, 48)
-	for side in ["margin_top", "margin_bottom"]: margin.add_theme_constant_override(side, 58)
+	var margin := PanelContainer.new()
+	margin.add_theme_stylebox_override("panel", STYLE.parchment(18))
 	panel.add_child(margin)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
