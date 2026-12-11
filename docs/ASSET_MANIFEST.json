@@ -43,6 +43,43 @@
     {"path": "Assets/tiles/structures/Glossy Compound-Complex Puzzle Tile.png", "category": "structure_tile", "dimensions": [1536, 1024], "sha256_prefix": "ced364d7f6d6", "intended_use": "Stage 3 compound-complex option source"},
     {"path": "Assets/tiles/structures/Glossy Sapphire \u201cSimple\u201d Syntax Tile.png", "category": "structure_tile", "dimensions": [1536, 1024], "sha256_prefix": "c7a93d7329a3", "intended_use": "Stage 3 simple option source"}
   ],
+  "phase_06_5_adapted_assets": [
+    {
+      "name": "Welcome S, V and O decorative tile blanks",
+      "source": "Data URI PNG resources embedded in Design/stitch/html/syntaxtiles_splash/code.html",
+      "reference_screen": "syntaxtiles_splash and syntaxtiles_welcome",
+      "purpose": "Show the supplied ivory ceramic accents with dynamic S/V/O labels",
+      "dimensions": [[486, 482], [487, 485], [463, 512]],
+      "format": "PNG RGBA",
+      "processing": "Exact byte extraction verified by SHA-256 prefix; no generation or resampling",
+      "license_status": "client-supplied Stitch export; embedded art provenance and usage rights unverified",
+      "implementation": "syntaxtiles/assets/branding/welcome_{subject,verb,object}_blank.png",
+      "generator": "syntaxtiles/tools/visual/recover_embedded.py"
+    },
+    {
+      "name": "Compound structure tile, alpha-trimmed",
+      "source": "syntaxtiles/assets/structures/glossy_compound_puzzle_tile.png (derived from Assets/tiles/structures/Glossy Compound Puzzle Tile.png)",
+      "reference_screen": "Design/stitch/html/stage_3_identify_the_sentence_structure/code.html",
+      "purpose": "Preserve tile aspect and make its visible size consistent with the other structure tiles",
+      "dimensions": [1013, 652],
+      "format": "PNG RGBA",
+      "processing": "Alpha threshold 8 used only to locate visible bounds; crop with up to 8 pixels padding; optimize new file; source unchanged",
+      "license_status": "client-provided; provenance and usage rights unverified",
+      "implementation": "syntaxtiles/assets/structures/compound_trimmed.png",
+      "generator": "syntaxtiles/tools/visual/reconstruct_assets.py"
+    },
+    {
+      "name": "Walnut, parchment, recessed controls and choice states",
+      "source": "Design/stitch/syntaxtiles_design_system.md and CSS styles in supplied Stitch HTML",
+      "reference_screen": "welcome, stage 2, justification, settings, progress, review and overlays",
+      "purpose": "Resizable interactive controls without stretching raster artwork",
+      "dimensions": "responsive Godot StyleBoxFlat resources",
+      "format": "Godot native style",
+      "processing": "Reconstructed colors, bevel borders, corner radii, padding and shadow from supplied design tokens",
+      "license_status": "project-specific reconstruction; design and source-asset rights unverified",
+      "implementation": "syntaxtiles/src/ui/components/GameStyle.gd"
+    }
+  ],
   "missing_or_unresolved": [
     "audio files",
     "local Boogaloo, Capriola, and Sometype Mono font files plus licenses",

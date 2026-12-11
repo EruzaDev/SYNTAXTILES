@@ -4,6 +4,7 @@ signal action_requested(action: String)
 const BUTTON = preload("res://src/ui/components/GameButton.tscn")
 const PANEL = preload("res://assets/boards/board.png")
 const STAR = preload("res://assets/rewards/star_yellow1.png")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 
 func show_review(exercise: Dictionary, attempt: Dictionary, remaining: float, incomplete: bool = false) -> void:
 	_clear()
@@ -31,6 +32,7 @@ func show_review(exercise: Dictionary, attempt: Dictionary, remaining: float, in
 func show_results(outcome: Dictionary, can_next: bool, message: String = "") -> void:
 	_clear()
 	var content := _panel("ROUND COMPLETE")
+	_add_text(content, "LEVEL COMPLETE!")
 	var stars := HBoxContainer.new()
 	stars.alignment = BoxContainer.ALIGNMENT_CENTER
 	content.add_child(stars)
@@ -52,7 +54,7 @@ func show_results(outcome: Dictionary, can_next: bool, message: String = "") -> 
 		var particles := CPUParticles2D.new()
 		particles.texture = STAR
 		particles.position = Vector2(90, 15)
-		particles.amount = 12
+		particles.amount = 8
 		particles.one_shot = true
 		particles.lifetime = 0.8
 		particles.direction = Vector2.UP
@@ -60,31 +62,33 @@ func show_results(outcome: Dictionary, can_next: bool, message: String = "") -> 
 		particles.gravity = Vector2(0, 60)
 		particles.initial_velocity_min = 20
 		particles.initial_velocity_max = 45
-		particles.scale_amount_min = 0.05
-		particles.scale_amount_max = 0.12
+		particles.scale_amount_min = 0.01
+		particles.scale_amount_max = 0.025
 		stars.add_child(particles)
 		particles.emitting = true
 	_add_text(content, "%d points   •   %d stars" % [outcome.points, outcome.stars])
 	_add_text(content, "Accuracy: %d%%  •  %.1f sec" % [roundi(outcome.accuracy * 100), outcome.elapsed_seconds])
 	_add_text(content, "Rewards: %d earned star%s" % [outcome.stars, "" if outcome.stars == 1 else "s"])
 	if not message.is_empty(): _add_text(content, message)
+	var bottom_space := Control.new()
+	bottom_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(bottom_space)
 	_add_action("Retry", "retry")
 	if can_next: _add_action("Next Level", "next")
 
 
 func _panel(title: String) -> VBoxContainer:
-	var board := NinePatchRect.new()
-	board.texture = PANEL
-	for side in ["patch_margin_left", "patch_margin_right", "patch_margin_top", "patch_margin_bottom"]: board.set(side, 35)
-	board.custom_minimum_size.y = 230
-	board.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if title == "ROUND COMPLETE":
+		var top_space := Control.new()
+		top_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		add_child(top_space)
+	var board := PanelContainer.new()
+	board.add_theme_stylebox_override("panel", STYLE.wood(5))
+	board.custom_minimum_size.y = 230 if title != "ROUND COMPLETE" else (190 if get_viewport_rect().size.y < 700 else 250)
+	board.size_flags_vertical = Control.SIZE_EXPAND_FILL if title != "ROUND COMPLETE" else Control.SIZE_SHRINK_CENTER
 	add_child(board)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["margin_left", "margin_right"]: margin.add_theme_constant_override(side, 45)
-	var tall := get_viewport_rect().size.y >= 700
-	margin.add_theme_constant_override("margin_top", (85 if tall else 65) if title == "ROUND COMPLETE" else (105 if tall else 80))
-	margin.add_theme_constant_override("margin_bottom", 40 if title == "ROUND COMPLETE" else 55)
+	var margin := PanelContainer.new()
+	margin.add_theme_stylebox_override("panel", STYLE.parchment(14))
 	board.add_child(margin)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

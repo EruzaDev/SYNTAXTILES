@@ -1,0 +1,18 @@
+# Student UI component specification — Phase 06.5
+
+Reference: `Design/stitch/syntaxtiles_design_system.md` and the 18 `Design/stitch/html/*/code.html` files. Exact viewport browser measurements and broken-image lists are in `visual_evidence/stitch_browser/capture_metrics.json`. The screenshots are visual references, not usable application screens.
+
+| Material or component | Stitch source values | Godot implementation and limitation |
+| --- | --- | --- |
+| Wood frame | Walnut `#6E4423`, dark bevel `#4A2B13`, highlight `#9A663B`; 2 px top and 6 px lower edge | `src/ui/components/GameStyle.gd` `wood()` uses 2/7 px top/bottom border, 18 px radius and a 4 px downward shadow. Color is shared rather than redefined per scene. |
+| Parchment | `#FAF3E0`, bevel `#D6CCB4`, ink `#231910`, 12–24 px rounded corners | `GameStyle.parchment()` creates a 2 px rim, 13 px radius and adjustable padding. Used for welcome, choices, settings, review and dialogs. |
+| Ceramic reason choice | Ivory `#FFFBF0`, lower bevel 5 px; gold `#F59E0B` when selected, green/red feedback after submission | `ReasoningChoiceTile.tscn` + `GameStyle.reasoning()`: dynamic text, 2 px rim, 5 px lower bevel, shadow and selected fill. Choice height grows from measured/wrapped label height. Feedback tint remains owned by the dialog. |
+| Clause/component/structure tile | Original client-supplied glossy PNGs; raised preview ≈1.08×, 120 ms lift, 180 ms snap | `PhysicalTile.tscn` and `DragController.tscn`: preserve aspect ratio; shadow layer is outside scroll containers; supports mouse, touch, tap placement, cancellation and reduced motion. Stage 3 Compound uses the alpha-trimmed derivative described in the manifest. |
+| Recess and progress tray | Slate `#1F2D3D`, dark slot `#141F2B`, rim `#7B8FA6`, gold active border | `TileSocket.gd` draws slate rounded recess with a gold highlight; the three socket views sit inside the shared walnut frame. The exact HTML hierarchy and locking icons are not yet reproduced. |
+| HUD | Stitch measured 390×884; back button ≈44 px, timer/score in dark wood pills | `GameplayBoard.gd` groups back, pause, level, timer and score in a walnut panel; it is not yet the exact separate-pill composition. |
+| Modal | Reference example has a blue/gold title ribbon ≈270×46 px and a centered parchment/wood panel | `JustificationDialog` overlays dynamic stage/answer context, scrollable questions/choices and an always-visible submit action. `GameOverlay.gd` and `ScreenRouter.show_message()` use the same material styles. |
+| Map nodes | Circular dimensional nodes and separate level numbers/stars, aligned over painted path | `AdventureMap.tscn` uses supplied artwork and per-section anchors. The repeated backgrounds can show seams for long lessons and need visual review. |
+| Button | Green oval with dimensional wooden frame; reference press translates 2–3 px | `GameButton.tscn` uses the supplied texture and a small pressed scale. The green texture can still appear vertically compressed in unusually narrow button slots. |
+| Typography | Boogaloo 20/24/30 px; Capriola 11/14/16/18 px; Sometype Mono 14 px bold; 20–26 px line heights | Font files and licenses were not supplied. Godot's current fallback is not a visual match. Text remains live and wraps/scrolls; no attempt is made to claim font approval. |
+
+The viewport contract is 390×884 for the design reference and 320×568, 360×800, 390×844 and 412×915 for responsive checks. `VisualLayoutTest.gd` checks key action and tile rectangles and long-choice layout at those sizes. The checks do not establish optical alignment, readability of every teacher-created string, accessibility, or Android device behavior.

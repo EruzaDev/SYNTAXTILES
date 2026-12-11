@@ -10,6 +10,7 @@
 | 05 - Complete round | Stage 3, timer, review, configurable scoring, results, retry and local progress | Development preview and automated tests implemented; policy approval, visual and physical-device acceptance remain |
 | Later - Teacher Mode | Lesson CRUD, annotation editor, validation, preview, publishing | Authoring/validation tests |
 | 06 - Student Mode | Welcome, tutorial, lesson/map selection, progression, settings, dialogs and achievement views | Development implementation and automated checks; approved content/audio, visual and Android acceptance remain |
+| 06.5 - Stitch fidelity | Audit/render each reference and Student Mode screen; reconstruct shared materials and correct responsive layouts | In progress: review `VISUAL_FIDELITY_AUDIT.md`; major differences, missing font/asset rights and physical-device checks remain |
 | Later - Visual and accessibility polish | Licensed assets, audio, accessibility and responsive screens | Stitch comparison and device review |
 | 07 - Android release | Shared toolchain, signing process, Android export, device matrix, handover | Reproducible signed release candidate |
 

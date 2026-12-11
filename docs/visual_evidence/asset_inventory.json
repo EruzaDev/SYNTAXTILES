@@ -1,0 +1,1728 @@
+{
+  "images": [
+    {
+      "path": "Assets\\backgrounds\\Emerald Meadows at Morning Light.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "6015be6490e6f8238aef5cd0cffa4b36112d941ad0102205f298c275c330593e"
+    },
+    {
+      "path": "Assets\\boards, button\\Glossy Puzzle Game UI Asset Sheet.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23"
+    },
+    {
+      "path": "Assets\\boards, button\\level-button1.png",
+      "size": [
+        768,
+        448
+      ],
+      "mode": "RGBA",
+      "sha256": "799744c5c4e8231696f6fab6b2c8b49d492c81e3069b5cb88993e2ea6a1cdc8a"
+    },
+    {
+      "path": "Assets\\boards, button\\level-button2.png",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "5e7de16753b6a3ef92f877f61533553d3052a44419849dd5dd4cea0a51ce1ba8"
+    },
+    {
+      "path": "Assets\\boards, button\\Polished Wooden Puzzle UI Sprite Sheet.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "bc6427e202e38b63f2eb851592cb6996afd306a999eb572164e869dfcfa5f39a"
+    },
+    {
+      "path": "Assets\\icons\\book.png",
+      "size": [
+        424,
+        340
+      ],
+      "mode": "RGBA",
+      "sha256": "c7aa394dd3a4242f7a16f48c97e600a099a3caa45cff7d6265ef2acdedafccf2"
+    },
+    {
+      "path": "Assets\\icons\\bronze_medal.png",
+      "size": [
+        374,
+        354
+      ],
+      "mode": "RGBA",
+      "sha256": "7a39175234826f4653c4e9d02450a4fd1d771ee702e8387fd076d91ef4c88a6e"
+    },
+    {
+      "path": "Assets\\icons\\crown.png",
+      "size": [
+        409,
+        395
+      ],
+      "mode": "RGBA",
+      "sha256": "738184ebb74b06e2dbe98d1b3f135519f872ea8133619d5e49e15d9b4c720433"
+    },
+    {
+      "path": "Assets\\icons\\Glossy Achievement Icon Collection.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "4852e96c802044f80003296ed57f47ab502f4662ddcd10df9d169fe861f6505d"
+    },
+    {
+      "path": "Assets\\icons\\gold_medal.png",
+      "size": [
+        342,
+        363
+      ],
+      "mode": "RGBA",
+      "sha256": "22198fa8b802319ee329fab582977b82fd1f673c5354fbdefbbcd4376bb3b58f"
+    },
+    {
+      "path": "Assets\\icons\\lightning_badge2.png",
+      "size": [
+        367,
+        351
+      ],
+      "mode": "RGBA",
+      "sha256": "600cd910fd7604df218357c3ba43e6a43d21917aa53a7af06a6b739ba6dd3c9f"
+    },
+    {
+      "path": "Assets\\icons\\puzzle_badge3.png",
+      "size": [
+        284,
+        379
+      ],
+      "mode": "RGBA",
+      "sha256": "0701236e87eb12157ea00c4ede007e38f13ff0d6ca3edb2145bd4c1e92f9c76b"
+    },
+    {
+      "path": "Assets\\icons\\shield_badge1.png",
+      "size": [
+        356,
+        377
+      ],
+      "mode": "RGBA",
+      "sha256": "d460ea73abd5442631e6347325b1b5938ca548ad6ea37e042d2b1c5a86078241"
+    },
+    {
+      "path": "Assets\\icons\\silver_medal.png",
+      "size": [
+        338,
+        372
+      ],
+      "mode": "RGBA",
+      "sha256": "b2c2830b45ae34cd73d440eeb9dc204e07bf0c1d6f040d22a52e2dd645fdb3ed"
+    },
+    {
+      "path": "Assets\\icons\\star_silver2.png",
+      "size": [
+        337,
+        365
+      ],
+      "mode": "RGBA",
+      "sha256": "558aa7a95dac1f5881efdb326c01a4242986709e69aff673d2db46a1b3d539f8"
+    },
+    {
+      "path": "Assets\\icons\\star_wooden_blank3.png",
+      "size": [
+        325,
+        351
+      ],
+      "mode": "RGBA",
+      "sha256": "fc98df3e8386eac992e3a446e858bcb609ad6246f1aa5a02688a019cf89dc939"
+    },
+    {
+      "path": "Assets\\icons\\star_yellow1.png",
+      "size": [
+        395,
+        359
+      ],
+      "mode": "RGBA",
+      "sha256": "9e1c73886fa4228790b2116e218212ce20af5245d766fcb62e990c3cd1182b7e"
+    },
+    {
+      "path": "Assets\\icons\\trophy.png",
+      "size": [
+        405,
+        379
+      ],
+      "mode": "RGBA",
+      "sha256": "0b2d6757720f3df67031f26d40c38ea30a3780321bb1cc4237acda6129dbe23b"
+    },
+    {
+      "path": "Assets\\level_map\\level-bg1.png",
+      "size": [
+        992,
+        2384
+      ],
+      "mode": "RGBA",
+      "sha256": "2a21f7857f30537544cc53ac2d4957fe3543f1ab8a5b6d3c4db9b23d40eb0772"
+    },
+    {
+      "path": "Assets\\level_map\\level-bg2.png",
+      "size": [
+        992,
+        2384
+      ],
+      "mode": "RGBA",
+      "sha256": "fc3d57325b9f2ec1caaf88edb6f60f172a6cfc77f2665ba3051175a3bcd08a34"
+    },
+    {
+      "path": "Assets\\logo\\Glossy SyntaxTiles Puzzle Logo.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "19d4b4b36c450551c4294c9ae72e0983b064f8675c9df125a1a5e84550da6740"
+    },
+    {
+      "path": "Assets\\tiles\\clauses\\Glossy Independent Clause Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "8ed9d339ef68f639db2f2ba54ae5b31b20308d6b95cc24827e72bd5fb8557aeb"
+    },
+    {
+      "path": "Assets\\tiles\\clauses\\Glossy Purple Dependent Clause Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "6d8403eeb57c57554de3538177f2191a0147b7e91b9b949877bf8f2a94a60404"
+    },
+    {
+      "path": "Assets\\tiles\\clauses\\IC + DC Both Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "9272010010aea08555db65e65a7da6dca2aed5dcc35d45eb48f6e17a621026fb"
+    },
+    {
+      "path": "Assets\\tiles\\components\\Glossy Blue Subject Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "5e3bff528715c529b4c8e9f275ee18b1314ce56be1afaa14c9118caeebd713e8"
+    },
+    {
+      "path": "Assets\\tiles\\components\\Glossy Golden Verb Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "5df6c4528123dcb4812a23c747bc220104dde20396415f826a3aea5d0a505c12"
+    },
+    {
+      "path": "Assets\\tiles\\components\\Glossy Pink Complement Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "6601dd08ce91457e1fea0d9f72efd17a3b8aa00a0af4e3c73f4743d10365b620"
+    },
+    {
+      "path": "Assets\\tiles\\components\\Glossy Purple Object Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "26bf291d4b492eed6dbfb7a7f39be76d78e2116e5feadeb76ae7c474b66b6cf7"
+    },
+    {
+      "path": "Assets\\tiles\\components\\Glossy Teal Adverbial Grammar Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "09225bfa6f31192a6c4664a74559feb2933f1972448d993af395f9611ca92684"
+    },
+    {
+      "path": "Assets\\tiles\\Glossy Colorful Game Tile Set.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "08986c5815eba324ef7135e8a0ac53abb81f50c88027e8e9891e6fea4d4950be"
+    },
+    {
+      "path": "Assets\\tiles\\structures\\Complex Sentence Structure Badge.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "bcdcbc6390527cc816f890be20e79d4a7af7d54f88b49a283a38763699b98a81"
+    },
+    {
+      "path": "Assets\\tiles\\structures\\Glossy Compound Puzzle Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "1276f32889d3c47da6cf69290722e17396bce42330edec98703cce01ef8fbd88"
+    },
+    {
+      "path": "Assets\\tiles\\structures\\Glossy Compound-Complex Puzzle Tile.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "ced364d7f6d6bcc3a4c8db33014a107deffc54187be7084845275c96d117d5fb"
+    },
+    {
+      "path": "Assets\\tiles\\structures\\Glossy Sapphire \u201cSimple\u201d Syntax Tile.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "c7a93d7329a3a6ba8b6c1c047ada7e002238fb1ca2126de872b3efddb099b118"
+    },
+    {
+      "path": "assets_raw\\backgrounds\\Emerald Meadows at Morning Light.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "6015be6490e6f8238aef5cd0cffa4b36112d941ad0102205f298c275c330593e"
+    },
+    {
+      "path": "assets_raw\\boards, button\\Glossy Puzzle Game UI Asset Sheet.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "2532d0c2632bc8ba5a78121bc6912ea1ad41a405a6030c4415ebb1e5dcb47a23"
+    },
+    {
+      "path": "assets_raw\\boards, button\\level-button1.png",
+      "size": [
+        768,
+        448
+      ],
+      "mode": "RGBA",
+      "sha256": "799744c5c4e8231696f6fab6b2c8b49d492c81e3069b5cb88993e2ea6a1cdc8a"
+    },
+    {
+      "path": "assets_raw\\boards, button\\level-button2.png",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "5e7de16753b6a3ef92f877f61533553d3052a44419849dd5dd4cea0a51ce1ba8"
+    },
+    {
+      "path": "assets_raw\\boards, button\\Polished Wooden Puzzle UI Sprite Sheet.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "bc6427e202e38b63f2eb851592cb6996afd306a999eb572164e869dfcfa5f39a"
+    },
+    {
+      "path": "assets_raw\\icons\\book.png",
+      "size": [
+        424,
+        340
+      ],
+      "mode": "RGBA",
+      "sha256": "c7aa394dd3a4242f7a16f48c97e600a099a3caa45cff7d6265ef2acdedafccf2"
+    },
+    {
+      "path": "assets_raw\\icons\\bronze_medal.png",
+      "size": [
+        374,
+        354
+      ],
+      "mode": "RGBA",
+      "sha256": "7a39175234826f4653c4e9d02450a4fd1d771ee702e8387fd076d91ef4c88a6e"
+    },
+    {
+      "path": "assets_raw\\icons\\crown.png",
+      "size": [
+        409,
+        395
+      ],
+      "mode": "RGBA",
+      "sha256": "738184ebb74b06e2dbe98d1b3f135519f872ea8133619d5e49e15d9b4c720433"
+    },
+    {
+      "path": "assets_raw\\icons\\Glossy Achievement Icon Collection.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "4852e96c802044f80003296ed57f47ab502f4662ddcd10df9d169fe861f6505d"
+    },
+    {
+      "path": "assets_raw\\icons\\gold_medal.png",
+      "size": [
+        342,
+        363
+      ],
+      "mode": "RGBA",
+      "sha256": "22198fa8b802319ee329fab582977b82fd1f673c5354fbdefbbcd4376bb3b58f"
+    },
+    {
+      "path": "assets_raw\\icons\\lightning_badge2.png",
+      "size": [
+        367,
+        351
+      ],
+      "mode": "RGBA",
+      "sha256": "600cd910fd7604df218357c3ba43e6a43d21917aa53a7af06a6b739ba6dd3c9f"
+    },
+    {
+      "path": "assets_raw\\icons\\puzzle_badge3.png",
+      "size": [
+        284,
+        379
+      ],
+      "mode": "RGBA",
+      "sha256": "0701236e87eb12157ea00c4ede007e38f13ff0d6ca3edb2145bd4c1e92f9c76b"
+    },
+    {
+      "path": "assets_raw\\icons\\shield_badge1.png",
+      "size": [
+        356,
+        377
+      ],
+      "mode": "RGBA",
+      "sha256": "d460ea73abd5442631e6347325b1b5938ca548ad6ea37e042d2b1c5a86078241"
+    },
+    {
+      "path": "assets_raw\\icons\\silver_medal.png",
+      "size": [
+        338,
+        372
+      ],
+      "mode": "RGBA",
+      "sha256": "b2c2830b45ae34cd73d440eeb9dc204e07bf0c1d6f040d22a52e2dd645fdb3ed"
+    },
+    {
+      "path": "assets_raw\\icons\\star_silver2.png",
+      "size": [
+        337,
+        365
+      ],
+      "mode": "RGBA",
+      "sha256": "558aa7a95dac1f5881efdb326c01a4242986709e69aff673d2db46a1b3d539f8"
+    },
+    {
+      "path": "assets_raw\\icons\\star_wooden_blank3.png",
+      "size": [
+        325,
+        351
+      ],
+      "mode": "RGBA",
+      "sha256": "fc98df3e8386eac992e3a446e858bcb609ad6246f1aa5a02688a019cf89dc939"
+    },
+    {
+      "path": "assets_raw\\icons\\star_yellow1.png",
+      "size": [
+        395,
+        359
+      ],
+      "mode": "RGBA",
+      "sha256": "9e1c73886fa4228790b2116e218212ce20af5245d766fcb62e990c3cd1182b7e"
+    },
+    {
+      "path": "assets_raw\\icons\\trophy.png",
+      "size": [
+        405,
+        379
+      ],
+      "mode": "RGBA",
+      "sha256": "0b2d6757720f3df67031f26d40c38ea30a3780321bb1cc4237acda6129dbe23b"
+    },
+    {
+      "path": "assets_raw\\level_map\\level-bg1.png",
+      "size": [
+        992,
+        2384
+      ],
+      "mode": "RGBA",
+      "sha256": "2a21f7857f30537544cc53ac2d4957fe3543f1ab8a5b6d3c4db9b23d40eb0772"
+    },
+    {
+      "path": "assets_raw\\level_map\\level-bg2.png",
+      "size": [
+        992,
+        2384
+      ],
+      "mode": "RGBA",
+      "sha256": "fc3d57325b9f2ec1caaf88edb6f60f172a6cfc77f2665ba3051175a3bcd08a34"
+    },
+    {
+      "path": "assets_raw\\logo\\Glossy SyntaxTiles Puzzle Logo.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "19d4b4b36c450551c4294c9ae72e0983b064f8675c9df125a1a5e84550da6740"
+    },
+    {
+      "path": "assets_raw\\tiles\\clauses\\Glossy Independent Clause Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "8ed9d339ef68f639db2f2ba54ae5b31b20308d6b95cc24827e72bd5fb8557aeb"
+    },
+    {
+      "path": "assets_raw\\tiles\\clauses\\Glossy Purple Dependent Clause Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "6d8403eeb57c57554de3538177f2191a0147b7e91b9b949877bf8f2a94a60404"
+    },
+    {
+      "path": "assets_raw\\tiles\\clauses\\IC + DC Both Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "9272010010aea08555db65e65a7da6dca2aed5dcc35d45eb48f6e17a621026fb"
+    },
+    {
+      "path": "assets_raw\\tiles\\components\\Glossy Blue Subject Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "5e3bff528715c529b4c8e9f275ee18b1314ce56be1afaa14c9118caeebd713e8"
+    },
+    {
+      "path": "assets_raw\\tiles\\components\\Glossy Golden Verb Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "5df6c4528123dcb4812a23c747bc220104dde20396415f826a3aea5d0a505c12"
+    },
+    {
+      "path": "assets_raw\\tiles\\components\\Glossy Pink Complement Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "6601dd08ce91457e1fea0d9f72efd17a3b8aa00a0af4e3c73f4743d10365b620"
+    },
+    {
+      "path": "assets_raw\\tiles\\components\\Glossy Purple Object Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "26bf291d4b492eed6dbfb7a7f39be76d78e2116e5feadeb76ae7c474b66b6cf7"
+    },
+    {
+      "path": "assets_raw\\tiles\\components\\Glossy Teal Adverbial Grammar Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "09225bfa6f31192a6c4664a74559feb2933f1972448d993af395f9611ca92684"
+    },
+    {
+      "path": "assets_raw\\tiles\\Glossy Colorful Game Tile Set.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "08986c5815eba324ef7135e8a0ac53abb81f50c88027e8e9891e6fea4d4950be"
+    },
+    {
+      "path": "assets_raw\\tiles\\structures\\Complex Sentence Structure Badge.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "bcdcbc6390527cc816f890be20e79d4a7af7d54f88b49a283a38763699b98a81"
+    },
+    {
+      "path": "assets_raw\\tiles\\structures\\Glossy Compound Puzzle Tile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "1276f32889d3c47da6cf69290722e17396bce42330edec98703cce01ef8fbd88"
+    },
+    {
+      "path": "assets_raw\\tiles\\structures\\Glossy Compound-Complex Puzzle Tile.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "ced364d7f6d6bcc3a4c8db33014a107deffc54187be7084845275c96d117d5fb"
+    },
+    {
+      "path": "assets_raw\\tiles\\structures\\Glossy Sapphire \u201cSimple\u201d Syntax Tile.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "c7a93d7329a3a6ba8b6c1c047ada7e002238fb1ca2126de872b3efddb099b118"
+    },
+    {
+      "path": "syntaxtiles\\assets\\backgrounds\\emerald_meadows_at_morning_light.png",
+      "size": [
+        576,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "eedc4e6b356a7816d782137501f5e6bf999bc8ab1ab3bc5ff46291657bb48292"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\board.png",
+      "size": [
+        1024,
+        291
+      ],
+      "mode": "RGBA",
+      "sha256": "193fe480fb5a5e9ab1f877f853dc336cd7c06225a1a36bc1dbbc0b845ecffaa5"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\glossy_puzzle_game_ui_asset_sheet.png",
+      "size": [
+        1024,
+        770
+      ],
+      "mode": "RGBA",
+      "sha256": "bcc445399a82d0fd2250e050b6bae1b62cd591401e4ac54de6d88c9f02678766"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\green_button.png",
+      "size": [
+        516,
+        197
+      ],
+      "mode": "RGBA",
+      "sha256": "48e9695a1fd181f16f84c8739a7385e5800d997b67b546974a9032cf21586a00"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\icon_button.png",
+      "size": [
+        229,
+        226
+      ],
+      "mode": "RGBA",
+      "sha256": "38734c90f701d07fdd1c467f7c2a8dc6ab825f1dac38995ff1578fc69d500164"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\level_button1.png",
+      "size": [
+        709,
+        380
+      ],
+      "mode": "RGBA",
+      "sha256": "6c71689466e8044284c163cd8329fc7a9137d135db52fc3a749f10d09383c3e7"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\level_button2.png",
+      "size": [
+        710,
+        369
+      ],
+      "mode": "RGBA",
+      "sha256": "3febd966b3a08540f41df14d7ce8533d27f011fca076101250a0b344ba21fe2c"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\polished_wooden_puzzle_ui_sprite_sheet.png",
+      "size": [
+        1024,
+        728
+      ],
+      "mode": "RGBA",
+      "sha256": "82a6fe2987d351cb3582f7ad9739cbd2c955b92c16f226160d439691325b93af"
+    },
+    {
+      "path": "syntaxtiles\\assets\\boards\\ribbon.png",
+      "size": [
+        1024,
+        146
+      ],
+      "mode": "RGBA",
+      "sha256": "a7d93908bde1b3dcc6786f59fbe863434c1dc570c5f18595d832a55429895564"
+    },
+    {
+      "path": "syntaxtiles\\assets\\branding\\glossy_syntaxtiles_puzzle_logo.png",
+      "size": [
+        1024,
+        346
+      ],
+      "mode": "RGBA",
+      "sha256": "2ffae17f2b4163741a2bf9463df9709d4b3135434cfdf4e72815694cc5ab96b3"
+    },
+    {
+      "path": "syntaxtiles\\assets\\branding\\welcome_object_blank.png",
+      "size": [
+        463,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "13a00d37fe5ee60722575d99e5de84d879527d9913cc54a6187a10bb49c24783"
+    },
+    {
+      "path": "syntaxtiles\\assets\\branding\\welcome_subject_blank.png",
+      "size": [
+        486,
+        482
+      ],
+      "mode": "RGBA",
+      "sha256": "c3a53f5ac7a066a37cd4a1fe77017a7e0819ef51ff8c8ec1317aeb82734eef13"
+    },
+    {
+      "path": "syntaxtiles\\assets\\branding\\welcome_verb_blank.png",
+      "size": [
+        487,
+        485
+      ],
+      "mode": "RGBA",
+      "sha256": "e07c505037985c83f36c5902bbdc25b2356887992ab9439dc46c7661f6549fe4"
+    },
+    {
+      "path": "syntaxtiles\\assets\\clauses\\glossy_independent_clause_tile.png",
+      "size": [
+        921,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "007d955b1f1bf98334b199485301dcb35a96f8b6722fb6a483b8745a8b7c67b0"
+    },
+    {
+      "path": "syntaxtiles\\assets\\clauses\\glossy_purple_dependent_clause_tile.png",
+      "size": [
+        932,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "84e8c6b4dc599a2f8a2cfb160de0003293a876d6eea04d382b5e5e51af661a65"
+    },
+    {
+      "path": "syntaxtiles\\assets\\clauses\\ic_dc_both_tile.png",
+      "size": [
+        1016,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "39737b63adce2bab56c790f5422b2836155800531e1fe81fa22e2e51e1418cb5"
+    },
+    {
+      "path": "syntaxtiles\\assets\\components\\glossy_blue_subject_tile.png",
+      "size": [
+        1024,
+        981
+      ],
+      "mode": "RGBA",
+      "sha256": "b29364edb2b1f3f5d181ee8716f044339bebdfb2cab36580c64df25ff565ebec"
+    },
+    {
+      "path": "syntaxtiles\\assets\\components\\glossy_golden_verb_tile.png",
+      "size": [
+        1008,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "8e4cb31ce6d06e0238e99ae6d507a29ae53b0a71904bf7bd726bcc97b58d94ef"
+    },
+    {
+      "path": "syntaxtiles\\assets\\components\\glossy_pink_complement_tile.png",
+      "size": [
+        869,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "beb7e1637ab9e0cb86e1d33c3c7198917db0fbcf24f394c078ec261d2a814ab2"
+    },
+    {
+      "path": "syntaxtiles\\assets\\components\\glossy_purple_object_tile.png",
+      "size": [
+        1024,
+        1015
+      ],
+      "mode": "RGBA",
+      "sha256": "4a2b313972dab10384269d00a4d2b7cb80dbc6a9b58518637a276153bf04986c"
+    },
+    {
+      "path": "syntaxtiles\\assets\\components\\glossy_teal_adverbial_grammar_tile.png",
+      "size": [
+        1005,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "18e0c7342775ccf5226f8595099a9bb21f2638262b0ebd539ea7c434988f2617"
+    },
+    {
+      "path": "syntaxtiles\\assets\\icons\\glossy_colorful_game_tile_set.png",
+      "size": [
+        1024,
+        714
+      ],
+      "mode": "RGBA",
+      "sha256": "c3c57c5e0255125c1e52c15916311f4c58b52dda3866ac2617f098b697b4a8ae"
+    },
+    {
+      "path": "syntaxtiles\\assets\\justification\\reason_neutral.png",
+      "size": [
+        684,
+        163
+      ],
+      "mode": "RGBA",
+      "sha256": "f9b25a82bfa3e2605e4b1e0f5db273f4d786febc4978d366741ea486cb984606"
+    },
+    {
+      "path": "syntaxtiles\\assets\\justification\\reason_selected.png",
+      "size": [
+        688,
+        163
+      ],
+      "mode": "RGBA",
+      "sha256": "8c96b0c95bce5c9c223bccb67de69dd39c2cda80cc368647bb3f42a959bf5653"
+    },
+    {
+      "path": "syntaxtiles\\assets\\level_map\\level_bg1.png",
+      "size": [
+        426,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "c84da9002d3b58b1b1bfaaf99892bd282bac6a92fe1a5631dc76d18915552909"
+    },
+    {
+      "path": "syntaxtiles\\assets\\level_map\\level_bg2.png",
+      "size": [
+        426,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "6681c9972088bf36489cda1760073dc36f2631ae391fa83a1a741c01660fe590"
+    },
+    {
+      "path": "syntaxtiles\\assets\\level_map\\node_current.png",
+      "size": [
+        230,
+        185
+      ],
+      "mode": "RGBA",
+      "sha256": "20c1dcc42919f015b674f641b62f1057979dd31600a76a9f5ea7d50249aa538d"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\book.png",
+      "size": [
+        416,
+        355
+      ],
+      "mode": "RGBA",
+      "sha256": "ef01a10b2a80b74d2901254845e5f54d378230b800264c9df069c54060d04880"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\bronze_medal.png",
+      "size": [
+        390,
+        369
+      ],
+      "mode": "RGBA",
+      "sha256": "fc06f51ea8ee801cab50b4ecbf55b0bd3dec4ccd12adb8d1f500dae46530f48f"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\crown.png",
+      "size": [
+        413,
+        372
+      ],
+      "mode": "RGBA",
+      "sha256": "2a62997d6647470c0c5442ef4ec7328d9d419eae59b4c2d860a4aab0c34f925f"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\glossy_achievement_icon_collection.png",
+      "size": [
+        1024,
+        770
+      ],
+      "mode": "RGBA",
+      "sha256": "9d1d0c0dce5283b03ff2d0e47beeec3339548c99e16128d053e1327c9be46f34"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\gold_medal.png",
+      "size": [
+        349,
+        351
+      ],
+      "mode": "RGBA",
+      "sha256": "1b3123eea5267499aed2159e93a55fbbdc20e8954943ff29389518dddb1dbac2"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\lightning_badge2.png",
+      "size": [
+        383,
+        341
+      ],
+      "mode": "RGBA",
+      "sha256": "4a58b04e2456c2a406a2d8c696f73876f58aee8d1b6779590a608bd5ca773d20"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\puzzle_badge3.png",
+      "size": [
+        299,
+        375
+      ],
+      "mode": "RGBA",
+      "sha256": "b54175d6254603e0fa489c9042ad884a74758143c41b515c4b84300319385104"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\shield_badge1.png",
+      "size": [
+        361,
+        346
+      ],
+      "mode": "RGBA",
+      "sha256": "14cedf379c4ca46de152a166d015dc702731296b431b9ab9d1e77782058d7f33"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\silver_medal.png",
+      "size": [
+        347,
+        362
+      ],
+      "mode": "RGBA",
+      "sha256": "fd57ccf49e339741f3799d407ef3d99b31b9a8ebfe58d036784269b489e6345d"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\star_silver2.png",
+      "size": [
+        351,
+        361
+      ],
+      "mode": "RGBA",
+      "sha256": "862ec82182963bade826d76a3f0d92f9c83a169f99f7243663e8fee464131124"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\star_wooden_blank3.png",
+      "size": [
+        336,
+        354
+      ],
+      "mode": "RGBA",
+      "sha256": "0f51b8e2f5fc0b77c9fca4059491aeec5a27d99d2ac35c07a53fcb66732d8061"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\star_yellow1.png",
+      "size": [
+        411,
+        375
+      ],
+      "mode": "RGBA",
+      "sha256": "9bdd9a43906bbbeebe6c793eeffaee3a755983f0e29de5f5d584ee09466bc1ef"
+    },
+    {
+      "path": "syntaxtiles\\assets\\rewards\\trophy.png",
+      "size": [
+        393,
+        387
+      ],
+      "mode": "RGBA",
+      "sha256": "aaabd2562614a85cc63af8e44710d5c831b1e12c52ac7ad21cbae24c1211c353"
+    },
+    {
+      "path": "syntaxtiles\\assets\\structures\\complex_sentence_structure_badge.png",
+      "size": [
+        1024,
+        656
+      ],
+      "mode": "RGBA",
+      "sha256": "c5ee3188608956adee004f189e80b4642bec8d0d7e73e0ee7711d9e57ca17117"
+    },
+    {
+      "path": "syntaxtiles\\assets\\structures\\compound_trimmed.png",
+      "size": [
+        1013,
+        652
+      ],
+      "mode": "RGBA",
+      "sha256": "8951d5867dd17b2e1281b2268f88b95460a787dcec6730d37bdf53c595e35094"
+    },
+    {
+      "path": "syntaxtiles\\assets\\structures\\glossy_compound_complex_puzzle_tile.png",
+      "size": [
+        1024,
+        683
+      ],
+      "mode": "RGBA",
+      "sha256": "018ced730eedeed8a1bc0234f69b7c9ab3bea0ba3e17e111c8bddce18af421df"
+    },
+    {
+      "path": "syntaxtiles\\assets\\structures\\glossy_compound_puzzle_tile.png",
+      "size": [
+        1024,
+        1020
+      ],
+      "mode": "RGBA",
+      "sha256": "2ed262812ac381e3b073b8f261452dd436f29520bbbbde04bacded2191147f35"
+    },
+    {
+      "path": "syntaxtiles\\assets\\structures\\glossy_sapphire_simple_syntax_tile.png",
+      "size": [
+        1024,
+        679
+      ],
+      "mode": "RGBA",
+      "sha256": "ef9590fadd8b0c008510a26d85fd0accdae1f23fa0901daf3bb7af3ca7dba7b2"
+    }
+  ],
+  "embedded": {
+    "final_review": [
+      {
+        "alt": "",
+        "size": [
+          210,
+          207
+        ],
+        "format": "PNG",
+        "sha256": "4bf19bf7c17ccf13c19d7cc72fcbf79ffb9e16da53895e25c387407d9bd14a0b"
+      },
+      {
+        "alt": "",
+        "size": [
+          1328,
+          363
+        ],
+        "format": "PNG",
+        "sha256": "52ccf3d2598e01f95000ae903442e55832cc4de4a0f7e8b1be5036ec24ab90dc"
+      },
+      {
+        "alt": "",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          1231,
+          162
+        ],
+        "format": "PNG",
+        "sha256": "4d4d3735fce2779bdf484dde9a33df08c1f7a0406800f6bf8f3851bcf042d32b"
+      },
+      {
+        "alt": "",
+        "size": [
+          505,
+          181
+        ],
+        "format": "PNG",
+        "sha256": "fb1a2a36a7aef6ed8aeb08bc79c7e258214edda7c9793580416ca55548aa72bf"
+      }
+    ],
+    "gameplay_interaction_overlays": [
+      {
+        "alt": "",
+        "size": [
+          1231,
+          162
+        ],
+        "format": "PNG",
+        "sha256": "4d4d3735fce2779bdf484dde9a33df08c1f7a0406800f6bf8f3851bcf042d32b"
+      },
+      {
+        "alt": "Overlay Icon",
+        "size": [
+          378,
+          361
+        ],
+        "format": "PNG",
+        "sha256": "81b4d149e4a3e6e929567f0f6122840052d3421c76ed2d61144baed12e7acb9a"
+      },
+      {
+        "alt": "",
+        "size": [
+          505,
+          181
+        ],
+        "format": "PNG",
+        "sha256": "fb1a2a36a7aef6ed8aeb08bc79c7e258214edda7c9793580416ca55548aa72bf"
+      },
+      {
+        "alt": "",
+        "size": [
+          683,
+          161
+        ],
+        "format": "PNG",
+        "sha256": "b9b715168bb5278299f50a33dae284ada098bedef1b41c357e33e95287b633a6"
+      }
+    ],
+    "how_to_play": [
+      {
+        "alt": "",
+        "size": [
+          210,
+          207
+        ],
+        "format": "PNG",
+        "sha256": "4bf19bf7c17ccf13c19d7cc72fcbf79ffb9e16da53895e25c387407d9bd14a0b"
+      },
+      {
+        "alt": "",
+        "size": [
+          1328,
+          363
+        ],
+        "format": "PNG",
+        "sha256": "52ccf3d2598e01f95000ae903442e55832cc4de4a0f7e8b1be5036ec24ab90dc"
+      },
+      {
+        "alt": "",
+        "size": [
+          210,
+          207
+        ],
+        "format": "PNG",
+        "sha256": "4bf19bf7c17ccf13c19d7cc72fcbf79ffb9e16da53895e25c387407d9bd14a0b"
+      },
+      {
+        "alt": "",
+        "size": [
+          411,
+          357
+        ],
+        "format": "PNG",
+        "sha256": "7ce0849a0c23be29fa0d3ec218a899cc8733a82a402da5717d61710adc809b60"
+      },
+      {
+        "alt": "",
+        "size": [
+          1231,
+          162
+        ],
+        "format": "PNG",
+        "sha256": "4d4d3735fce2779bdf484dde9a33df08c1f7a0406800f6bf8f3851bcf042d32b"
+      },
+      {
+        "alt": "",
+        "size": [
+          505,
+          181
+        ],
+        "format": "PNG",
+        "sha256": "fb1a2a36a7aef6ed8aeb08bc79c7e258214edda7c9793580416ca55548aa72bf"
+      }
+    ],
+    "justification_1_after_correct_answer": [],
+    "justification_2_after_incorrect_answer": [],
+    "justification_3_default_unselected": [],
+    "justification_4_selected_choice": [],
+    "justification_5_incorrect_retry": [],
+    "justification_6_success_transition": [],
+    "lesson_level_selection": [
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Level 7 Current",
+        "size": [
+          202,
+          158
+        ],
+        "format": "PNG",
+        "sha256": "142a85b0a51e2a15933495762abc2ae68bd2b16ef98bb3d97a21a537d501dc65"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Star",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          530,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "f838ac900bc2006acc81a6ec634c3c9528e065ea1737600c0a7a6e2c537cd775"
+      }
+    ],
+    "progress_achievements": [
+      {
+        "alt": "",
+        "size": [
+          210,
+          207
+        ],
+        "format": "PNG",
+        "sha256": "4bf19bf7c17ccf13c19d7cc72fcbf79ffb9e16da53895e25c387407d9bd14a0b"
+      },
+      {
+        "alt": "",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          1231,
+          162
+        ],
+        "format": "PNG",
+        "sha256": "4d4d3735fce2779bdf484dde9a33df08c1f7a0406800f6bf8f3851bcf042d32b"
+      },
+      {
+        "alt": "Clause Master",
+        "size": [
+          333,
+          336
+        ],
+        "format": "PNG",
+        "sha256": "4e0209c5d23cbb862519f2afe1b45dec5d5284e3d6fd93270f768e9d9bc5a9bd"
+      },
+      {
+        "alt": "Speed Streak",
+        "size": [
+          362,
+          333
+        ],
+        "format": "PNG",
+        "sha256": "3bb22ab573b2caa80d9916879e8331009bf5143dcf0ed7aeac25b839772a41cf"
+      },
+      {
+        "alt": "Tile Builder",
+        "size": [
+          347,
+          338
+        ],
+        "format": "PNG",
+        "sha256": "70c6b33fa9b3f3fe49b80f2ed2b20fae604bf7f0ae65e3f91ebf3b9d24cea9ab"
+      },
+      {
+        "alt": "Meadow King",
+        "size": [
+          363,
+          324
+        ],
+        "format": "PNG",
+        "sha256": "178747d4da49506bad5bb523e56450a213e6df0421c534018623f5da89affd24"
+      },
+      {
+        "alt": "",
+        "size": [
+          505,
+          181
+        ],
+        "format": "PNG",
+        "sha256": "fb1a2a36a7aef6ed8aeb08bc79c7e258214edda7c9793580416ca55548aa72bf"
+      }
+    ],
+    "results_rewards": [
+      {
+        "alt": "",
+        "size": [
+          172,
+          178
+        ],
+        "format": "PNG",
+        "sha256": "92dd9e7637d0199cb8c09bbcc6ee0aeeb2d43912d9d194fa9cf0700acdc7d474"
+      },
+      {
+        "alt": "Star 1",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "Trophy",
+        "size": [
+          378,
+          361
+        ],
+        "format": "PNG",
+        "sha256": "81b4d149e4a3e6e929567f0f6122840052d3421c76ed2d61144baed12e7acb9a"
+      },
+      {
+        "alt": "Star 3",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          172,
+          178
+        ],
+        "format": "PNG",
+        "sha256": "92dd9e7637d0199cb8c09bbcc6ee0aeeb2d43912d9d194fa9cf0700acdc7d474"
+      },
+      {
+        "alt": "",
+        "size": [
+          1231,
+          162
+        ],
+        "format": "PNG",
+        "sha256": "4d4d3735fce2779bdf484dde9a33df08c1f7a0406800f6bf8f3851bcf042d32b"
+      },
+      {
+        "alt": "",
+        "size": [
+          684,
+          161
+        ],
+        "format": "PNG",
+        "sha256": "9208c889a1d252da0c6a5c2fbdf3b27fbfac3d45118c94ef3d128e741b097492"
+      },
+      {
+        "alt": "",
+        "size": [
+          683,
+          161
+        ],
+        "format": "PNG",
+        "sha256": "b9b715168bb5278299f50a33dae284ada098bedef1b41c357e33e95287b633a6"
+      },
+      {
+        "alt": "",
+        "size": [
+          505,
+          181
+        ],
+        "format": "PNG",
+        "sha256": "fb1a2a36a7aef6ed8aeb08bc79c7e258214edda7c9793580416ca55548aa72bf"
+      }
+    ],
+    "settings": [
+      {
+        "alt": "",
+        "size": [
+          210,
+          207
+        ],
+        "format": "PNG",
+        "sha256": "4bf19bf7c17ccf13c19d7cc72fcbf79ffb9e16da53895e25c387407d9bd14a0b"
+      },
+      {
+        "alt": "",
+        "size": [
+          1328,
+          363
+        ],
+        "format": "PNG",
+        "sha256": "52ccf3d2598e01f95000ae903442e55832cc4de4a0f7e8b1be5036ec24ab90dc"
+      },
+      {
+        "alt": "",
+        "size": [
+          1231,
+          162
+        ],
+        "format": "PNG",
+        "sha256": "4d4d3735fce2779bdf484dde9a33df08c1f7a0406800f6bf8f3851bcf042d32b"
+      },
+      {
+        "alt": "",
+        "size": [
+          411,
+          357
+        ],
+        "format": "PNG",
+        "sha256": "7ce0849a0c23be29fa0d3ec218a899cc8733a82a402da5717d61710adc809b60"
+      },
+      {
+        "alt": "",
+        "size": [
+          505,
+          181
+        ],
+        "format": "PNG",
+        "sha256": "fb1a2a36a7aef6ed8aeb08bc79c7e258214edda7c9793580416ca55548aa72bf"
+      }
+    ],
+    "stage_1_identify_the_clauses": [
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          1364,
+          362
+        ],
+        "format": "PNG",
+        "sha256": "094a6d6eadd74bea261320a3ec567d4b010d7647be83457dd7e1a33ef8a12436"
+      },
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          530,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "f838ac900bc2006acc81a6ec634c3c9528e065ea1737600c0a7a6e2c537cd775"
+      },
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      }
+    ],
+    "stage_2_identify_the_components": [
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          530,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "f838ac900bc2006acc81a6ec634c3c9528e065ea1737600c0a7a6e2c537cd775"
+      },
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      }
+    ],
+    "stage_3_identify_the_sentence_structure": [
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          370,
+          367
+        ],
+        "format": "PNG",
+        "sha256": "8055d461a57c29f170e987276c5f07288a556873ddd78ceec11485194b1e80d7"
+      },
+      {
+        "alt": "",
+        "size": [
+          1364,
+          362
+        ],
+        "format": "PNG",
+        "sha256": "094a6d6eadd74bea261320a3ec567d4b010d7647be83457dd7e1a33ef8a12436"
+      },
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          530,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "f838ac900bc2006acc81a6ec634c3c9528e065ea1737600c0a7a6e2c537cd775"
+      },
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      }
+    ],
+    "syntaxtiles_splash": [
+      {
+        "alt": "",
+        "size": [
+          486,
+          482
+        ],
+        "format": "PNG",
+        "sha256": "c3a53f5ac7a066a37cd4a1fe77017a7e0819ef51ff8c8ec1317aeb82734eef13"
+      },
+      {
+        "alt": "",
+        "size": [
+          487,
+          485
+        ],
+        "format": "PNG",
+        "sha256": "e07c505037985c83f36c5902bbdc25b2356887992ab9439dc46c7661f6549fe4"
+      },
+      {
+        "alt": "",
+        "size": [
+          463,
+          512
+        ],
+        "format": "PNG",
+        "sha256": "13a00d37fe5ee60722575d99e5de84d879527d9913cc54a6187a10bb49c24783"
+      },
+      {
+        "alt": "",
+        "size": [
+          718,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "3c536754e18a2178ffe55a52449e0734028c52ee919189f77df30530f240d4fc"
+      }
+    ],
+    "syntaxtiles_welcome": [
+      {
+        "alt": "",
+        "size": [
+          253,
+          236
+        ],
+        "format": "PNG",
+        "sha256": "7b97cd1895ec62fe14ff30105affb28158fa55c59674d728c783deff70141815"
+      },
+      {
+        "alt": "",
+        "size": [
+          486,
+          482
+        ],
+        "format": "PNG",
+        "sha256": "c3a53f5ac7a066a37cd4a1fe77017a7e0819ef51ff8c8ec1317aeb82734eef13"
+      },
+      {
+        "alt": "",
+        "size": [
+          487,
+          485
+        ],
+        "format": "PNG",
+        "sha256": "e07c505037985c83f36c5902bbdc25b2356887992ab9439dc46c7661f6549fe4"
+      },
+      {
+        "alt": "",
+        "size": [
+          718,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "3c536754e18a2178ffe55a52449e0734028c52ee919189f77df30530f240d4fc"
+      },
+      {
+        "alt": "",
+        "size": [
+          530,
+          175
+        ],
+        "format": "PNG",
+        "sha256": "f838ac900bc2006acc81a6ec634c3c9528e065ea1737600c0a7a6e2c537cd775"
+      },
+      {
+        "alt": "",
+        "size": [
+          411,
+          357
+        ],
+        "format": "PNG",
+        "sha256": "7ce0849a0c23be29fa0d3ec218a899cc8733a82a402da5717d61710adc809b60"
+      }
+    ]
+  }
+}

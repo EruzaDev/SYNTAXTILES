@@ -1,7 +1,6 @@
 extends TextureButton
 
-const NEUTRAL = preload("res://assets/justification/reason_neutral.png")
-const SELECTED = preload("res://assets/justification/reason_selected.png")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 @export_multiline var choice_text := "Reasoning choice":
 	set(value):
 		choice_text = value
@@ -16,4 +15,4 @@ func _ready() -> void:
 
 
 func _on_toggled(selected: bool) -> void:
-	texture_normal = SELECTED if selected else NEUTRAL
+	$Frame.add_theme_stylebox_override("panel", STYLE.reasoning(selected))

@@ -47,6 +47,9 @@ func set_visual_state(state: String) -> void:
 	_motion = create_tween().set_parallel(true)
 	_motion.tween_property(self, "scale", target, 0.12)
 	_motion.tween_property(self, "modulate", tint, 0.12)
+	if state == "snapped":
+		_motion.chain().tween_property(self, "scale", Vector2(1.04, 1.04), 0.06)
+		_motion.chain().tween_property(self, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if state == "incorrect":
 		_motion.chain().tween_property(texture, "position:x", 6.0, 0.05)
 		_motion.chain().tween_property(texture, "position:x", -6.0, 0.05)

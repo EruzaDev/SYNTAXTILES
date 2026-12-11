@@ -7,6 +7,7 @@ const TILE = preload("res://src/ui/components/PhysicalTile.tscn")
 const BOARD = preload("res://src/ui/components/SentenceBoard.tscn")
 const BUTTON = preload("res://src/ui/components/GameButton.tscn")
 const TARGET = preload("res://src/ui/gameplay/TokenTarget.gd")
+const STYLE = preload("res://src/ui/components/GameStyle.gd")
 const ART := {"S": "res://assets/components/glossy_blue_subject_tile.png", "V": "res://assets/components/glossy_golden_verb_tile.png", "O": "res://assets/components/glossy_purple_object_tile.png", "C": "res://assets/components/glossy_pink_complement_tile.png", "A": "res://assets/components/glossy_teal_adverbial_grammar_tile.png"}
 
 var workspace
@@ -16,7 +17,7 @@ var _add_segment_button: TextureButton
 var _scope_ids: Array[String] = []
 var _flow: HFlowContainer
 var _scroll: ScrollContainer
-var _bank: HBoxContainer
+var _bank: Container
 var _controls: HBoxContainer
 var _targets: Array[Control] = []
 var _word_buttons: Array[Button] = []
@@ -121,8 +122,9 @@ func _build() -> void:
 	scope_row.add_theme_constant_override("separation", 4)
 	add_child(scope_row)
 	_scope_picker = OptionButton.new()
-	_scope_picker.custom_minimum_size.y = 38
+	_scope_picker.custom_minimum_size.y = 48
 	_scope_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]: _scope_picker.add_theme_stylebox_override(state, STYLE.wood_pill())
 	for i in range(_exercise.scopes.size()):
 		var scope: Dictionary = _exercise.scopes[i]
 		_scope_ids.append(scope.id)
@@ -131,35 +133,44 @@ func _build() -> void:
 	scope_row.add_child(_scope_picker)
 	_add_segment_button = BUTTON.instantiate()
 	_add_segment_button.label = "Add part"
-	_add_segment_button.custom_minimum_size = Vector2(88, 38)
+	_add_segment_button.custom_minimum_size = Vector2(88, 48)
 	_add_segment_button.get_node("Label").add_theme_font_size_override("font_size", 12)
 	_add_segment_button.pressed.connect(_add_segment)
 	scope_row.add_child(_add_segment_button)
-	var board = BOARD.instantiate()
-	board.custom_minimum_size.y = 170
-	var margin: Control = board.get_node("Margin")
-	margin.offset_top = 40
-	margin.offset_bottom = -40
-	margin.offset_left = 42
-	margin.offset_right = -42
-	var scroll: ScrollContainer = board.get_node("Margin/Scroll")
+	var board := PanelContainer.new()
+	var viewport_height := get_viewport_rect().size.y
+	board.custom_minimum_size.y = 135 if viewport_height < 700 else (200 if viewport_height < 820 else 225)
+	board.add_theme_stylebox_override("panel", STYLE.wood(5))
+	var inner := PanelContainer.new()
+	inner.add_theme_stylebox_override("panel", STYLE.parchment(10))
+	board.add_child(inner)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	inner.add_child(scroll)
 	_scroll = scroll
-	board.get_node("Margin/Scroll/Sentence").visible = false
 	_flow = HFlowContainer.new()
 	_flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_flow.add_theme_constant_override("h_separation", 2)
 	_flow.add_theme_constant_override("v_separation", 4)
 	scroll.add_child(_flow)
 	add_child(board)
-	_bank = HBoxContainer.new()
-	_bank.alignment = BoxContainer.ALIGNMENT_CENTER
+	var space := Control.new()
+	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(space)
+	var compact := get_viewport_rect().size.y < 700
+	_bank = HBoxContainer.new() if compact else HFlowContainer.new()
+	_bank.set("alignment", 1)
 	_bank.add_theme_constant_override("separation", 3)
+	_bank.add_theme_constant_override("h_separation", 6)
+	_bank.add_theme_constant_override("v_separation", 4)
+	_bank.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(_bank)
 	for role in ART:
 		var tile = TILE.instantiate()
 		tile.tile_id = role
 		tile.artwork = ART[role]
-		tile.custom_minimum_size = Vector2(52, 52)
+		var tile_size := clampf((get_viewport_rect().size.x - 52.0) / 5.0, 48.0, 58.0) if compact else clampf((get_viewport_rect().size.x - 64.0) / 3.0, 80.0, 100.0)
+		tile.custom_minimum_size = Vector2(tile_size, tile_size)
 		_bank.add_child(tile)
 	_controls = HBoxContainer.new()
 	_controls.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -168,7 +179,7 @@ func _build() -> void:
 	for data in [["Undo", _undo], ["Reset", _reset], ["Remove", _remove], ["Submit", _submit]]:
 		var button = BUTTON.instantiate()
 		button.label = data[0]
-		button.custom_minimum_size = Vector2(0, 46)
+		button.custom_minimum_size = Vector2(0, 48)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.get_node("Label").add_theme_font_size_override("font_size", 13)
 		button.pressed.connect(data[1])
@@ -191,18 +202,21 @@ func _render() -> void:
 		var target = TARGET.new()
 		target.token_id = token.id
 		target.accepts_tiles = not _locked and workspace.token_in_scope(index)
-		target.custom_minimum_size = Vector2(44, 32)
+		target.custom_minimum_size = Vector2(44, 36)
 		cell.add_child(target)
 		_targets.append(target)
 		var word := Button.new()
 		word.text = token.text
 		word.flat = false
-		word.custom_minimum_size = Vector2(44, 28)
-		word.add_theme_font_size_override("font_size", 18 if Engine.get_meta("syntaxtiles_large_text", false) else 14)
+		word.custom_minimum_size = Vector2(44, 32)
+		word.add_theme_font_size_override("font_size", 18 if Engine.get_meta("syntaxtiles_large_text", false) else 16)
 		word.add_theme_color_override("font_color", Color("231910"))
 		word.add_theme_color_override("font_disabled_color", Color("6d5b4b"))
 		var word_style := StyleBoxFlat.new()
-		word_style.bg_color = Color(0, 0, 0, 0)
+		word_style.bg_color = Color("fffbf0")
+		word_style.border_color = Color("d6ccb4")
+		word_style.set_border_width_all(1)
+		word_style.set_corner_radius_all(5)
 		if _is_covered(index):
 			word_style.border_color = Color("d49b2e")
 			word_style.border_width_bottom = 2

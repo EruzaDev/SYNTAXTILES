@@ -10,6 +10,7 @@ signal tile_selected(tile: Control)
 var _tile: Control
 var _socket: Control
 var _preview: TextureRect
+var _shadow: TextureRect
 var _touch_id := -1
 var _touches := {}
 var _touch_interrupted := false
@@ -32,6 +33,13 @@ func set_interaction_enabled(enabled: bool) -> void:
 
 func _ready() -> void:
 	layer = 100
+	_shadow = TextureRect.new()
+	_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_shadow.modulate = Color(0.05, 0.03, 0.02, 0.35)
+	_shadow.visible = false
+	add_child(_shadow)
 	_preview = TextureRect.new()
 	_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -83,6 +91,7 @@ func _begin(position: Vector2) -> void:
 		_return_tween.kill()
 		_preview.remove_meta("returning")
 		_preview.visible = false
+		_shadow.visible = false
 	if is_instance_valid(_selected):
 		var target := _find_socket(position)
 		if target:
@@ -108,11 +117,15 @@ func _move(position: Vector2, touch: bool) -> void:
 		_preview.texture = _tile.get_node("Texture").texture
 		_preview.size = _tile.size * 1.08
 		_preview.visible = true
+		_shadow.texture = _preview.texture
+		_shadow.size = _preview.size
+		_shadow.visible = true
 		_tile.set_visual_state("dragging")
 		_tile.visible = false
 	if _dragging:
 		var preview_position := position + (finger_offset if touch else Vector2.ZERO)
 		_preview.position = preview_position - _preview.size / 2
+		_shadow.position = _preview.position + Vector2(0, 10)
 		var target := _find_socket(preview_position)
 		_set_socket(target)
 
@@ -152,19 +165,24 @@ func _clear_drag() -> void:
 	if is_instance_valid(_tile): _tile.visible = true
 	_tile = null
 	_dragging = false
-	if not _preview.has_meta("returning"): _preview.visible = false
+	if not _preview.has_meta("returning"):
+		_preview.visible = false
+		_shadow.visible = false
 
 
 func _return_preview(tile: Control) -> void:
 	if Engine.get_meta("syntaxtiles_reduced_motion", false):
 		_preview.visible = false
+		_shadow.visible = false
 		return
 	_preview.set_meta("returning", true)
 	var origin := tile.get_global_transform_with_canvas() * Vector2.ZERO
 	_return_tween = create_tween()
 	_return_tween.tween_property(_preview, "position", origin, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_return_tween.parallel().tween_property(_shadow, "position", origin + Vector2(0, 4), 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_return_tween.tween_callback(func() -> void:
 		_preview.visible = false
+		_shadow.visible = false
 		_preview.remove_meta("returning")
 	)
 

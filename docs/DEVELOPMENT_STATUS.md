@@ -1,5 +1,15 @@
 # Development Status
 
+## Phase 06.5 - Stitch fidelity correction, in progress
+
+On `feat/phase-06-5-design-fidelity`, based on Phase 06 commit `d2ffafa`. Chrome rendered all 18 supplied HTML exports at a verified 390×884 CSS viewport and seven overlay states. All 18 pages have missing hosted images; the twelve additional user-supplied screenshots were copied for local reference and the original uncommitted files were left unchanged. The screen-by-screen mapping, browser dependency failures, screenshot filename mismatch, remaining major discrepancies and approval limits are in `VISUAL_FIDELITY_AUDIT.md`.
+
+Implemented a reusable Godot wood/parchment/bevel style, welcome composition with exact embedded decorative blank tiles, framed gameplay HUD and progress tray, responsive Stage 1/2/3 placement, larger Stage 2 tile bank, scrollable token board, true-size Compound tile derivative, dynamic justification context and choices, reusable framed settings/progress/review/dialog panels, and a drag-preview shadow. Long choice controls now grow using measured label layout and remain inside a scrollable dialog. Original sentence and answer validation, state flow, scoring, persistence and publication gate remain in place. No Teacher Mode work was started.
+
+Verification: `scripts/run-tests.ps1` passed smoke and Phase 01 (38), Phase 02 (44), Phase 03 (20), Phase 04 (54), Phase 05 (40), Phase 06 (46), and visual-layout (180) checks. Four Python tests passed with `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Desktop OpenGL captures cover 390×884, 320×568, 360×800, 390×844 and 412×915; `docs/visual_evidence/` contains reference, before/after and comparison evidence. The tests check key bounds, label containment and scroll behavior, not complete visual fidelity.
+
+**Not ready for visual acceptance:** remaining major differences include the Stage 1 and Stage 3 check docks, full tutorial, progress badge presentation, review/results styling, modal variants and map section seams. Boogaloo, Capriola and Sometype Mono files/licenses, approved audio, asset rights, approved corpus/justifications and client review are unresolved. No physical Android or hands-on desktop interaction testing was performed. See the audit for specific screen status; do not infer that the supplied academic content has been approved.
+
 ## Phase 06 - Student Mode development implementation
 
 Implemented on `feat/phase-06-student-mode` in a separate worktree. The supplied landscape, logo, boards, tile artwork, winding-path map and dimensional level buttons are used for the splash/welcome, physical-interaction tutorial, lesson selection, adventure map, level preview, progress, settings, and pause/exit/timeout overlays. Start Game opens the current playable exercise from a publication-validated active lesson. Progress is derived independently of the map from stable lesson, level and exercise IDs; replays retain best results and unlocks. Five-level map sections repeat for larger lessons and optional authored anchors are validated. Results include star animation, particles and an unlock message, respecting reduced motion.
