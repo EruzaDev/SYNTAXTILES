@@ -1,87 +1,548 @@
 extends Control
 
 signal level_selected(level_id: String)
-const NODE = preload("res://src/ui/components/LevelNode.tscn")
-const MAPS := [preload("res://assets/level_map/level_bg1.png"), preload("res://assets/level_map/level_bg2.png")]
-const ANCHORS := [Vector2(0.47, 0.90), Vector2(0.52, 0.73), Vector2(0.40, 0.56), Vector2(0.60, 0.39), Vector2(0.43, 0.20)]
+
+const NODE := preload("res://src/ui/components/LevelNode.tscn")
+const MAP_TEXTURE := preload("res://assets/level_map/background_levels.jpeg")
+const MAP_SHADER := preload("res://src/ui/student/map_idle.gdshader")
+const STYLE := preload("res://src/ui/components/GameStyle.gd")
+const IDLE_MOTION := preload("res://src/ui/components/IdleMotion.gd")
+
+const TOTAL_MAP_LEVELS := 30
+
+# 30 hand-traced waypoints centered on the cobblestone road in background_levels.jpeg
+# from the village entrance at the bottom (Level 1) to the summit castle courtyard (Level 30).
+const PATH_ANCHORS: Array[Vector2] = [
+	Vector2(0.53, 0.968), # 1  Village entrance
+	Vector2(0.54, 0.946), # 2  First wooden footbridge
+	Vector2(0.42, 0.924), # 3  Past footbridge toward well
+	Vector2(0.44, 0.905), # 4  Red-roof cottage & wishing well
+	Vector2(0.61, 0.888), # 5  Garden patch curve
+	Vector2(0.39, 0.862), # 6  Smoking thatch cottage bend
+	Vector2(0.56, 0.842), # 7  Village square house
+	Vector2(0.65, 0.818), # 8  Stream bend
+	Vector2(0.52, 0.798), # 9  Second wooden bridge
+	Vector2(0.40, 0.768), # 10 Wooden cart & watchtower
+	Vector2(0.60, 0.742), # 11 Watchtower overlook
+	Vector2(0.62, 0.714), # 12 Golden wheat field curve
+	Vector2(0.42, 0.688), # 13 Meadow cottage
+	Vector2(0.43, 0.658), # 14 Apple orchard path
+	Vector2(0.66, 0.638), # 15 Carrot garden curve
+	Vector2(0.79, 0.614), # 16 Grazing sheep bend
+	Vector2(0.44, 0.594), # 17 Wooden archway gate
+	Vector2(0.27, 0.572), # 18 Lower waterfall bend
+	Vector2(0.45, 0.548), # 19 Third wooden bridge exit
+	Vector2(0.61, 0.520), # 20 Upper wishing well
+	Vector2(0.32, 0.484), # 21 Twin cottages bend
+	Vector2(0.52, 0.456), # 22 Windmill hillside
+	Vector2(0.65, 0.428), # 23 Orchard cliff bend
+	Vector2(0.32, 0.402), # 24 Stone bridge approach
+	Vector2(0.40, 0.376), # 25 Stone arch bridge
+	Vector2(0.68, 0.348), # 26 Mountain waterfall overlook
+	Vector2(0.60, 0.305), # 27 Fourth wooden bridge
+	Vector2(0.29, 0.264), # 28 Pine ridge
+	Vector2(0.70, 0.214), # 29 Ruin archway & waterfall cliff
+	Vector2(0.34, 0.132), # 30 Castle courtyard fountain
+]
+
+# Intermediate road centerpoints between anchor[i] and anchor[i + 1] so the dotted
+# trail hugs every cobblestone curve, bridge, and cliff switchback without cutting corners.
+const SEGMENT_WAYPOINTS := {
+	0: [Vector2(0.55, 0.958)],
+	1: [Vector2(0.46, 0.936)],
+	2: [Vector2(0.39, 0.914)],
+	3: [Vector2(0.55, 0.900), Vector2(0.62, 0.894)],
+	4: [Vector2(0.49, 0.882), Vector2(0.37, 0.872)],
+	5: [Vector2(0.48, 0.854)],
+	6: [Vector2(0.64, 0.832)],
+	7: [Vector2(0.60, 0.808)],
+	8: [Vector2(0.43, 0.788), Vector2(0.38, 0.778)],
+	9: [Vector2(0.49, 0.758)],
+	10: [Vector2(0.65, 0.728)],
+	11: [Vector2(0.51, 0.703)],
+	12: [Vector2(0.39, 0.674)],
+	13: [Vector2(0.55, 0.649)],
+	14: [Vector2(0.76, 0.630), Vector2(0.81, 0.622)],
+	15: [Vector2(0.68, 0.602), Vector2(0.56, 0.597)],
+	16: [Vector2(0.33, 0.591), Vector2(0.26, 0.582)],
+	17: [Vector2(0.36, 0.558)],
+	18: [Vector2(0.56, 0.538), Vector2(0.62, 0.529)],
+	19: [Vector2(0.51, 0.506), Vector2(0.39, 0.496)],
+	20: [Vector2(0.36, 0.468), Vector2(0.44, 0.461)],
+	21: [Vector2(0.61, 0.446), Vector2(0.67, 0.436)],
+	22: [Vector2(0.52, 0.418), Vector2(0.40, 0.411)],
+	23: [Vector2(0.26, 0.391), Vector2(0.31, 0.382)],
+	24: [Vector2(0.56, 0.367), Vector2(0.67, 0.358)],
+	25: [Vector2(0.67, 0.334), Vector2(0.62, 0.322), Vector2(0.63, 0.314)],
+	26: [Vector2(0.49, 0.292), Vector2(0.35, 0.282)],
+	27: [Vector2(0.30, 0.248), Vector2(0.44, 0.237), Vector2(0.62, 0.227)],
+	28: [
+		Vector2(0.74, 0.203),
+		Vector2(0.67, 0.194),
+		Vector2(0.60, 0.186),
+		Vector2(0.44, 0.178),
+		Vector2(0.24, 0.172),
+		Vector2(0.15, 0.163),
+		Vector2(0.27, 0.154),
+		Vector2(0.39, 0.145),
+	],
+}
+
+# Ambient landmark coordinates on background_levels.jpeg
+const CHIMNEYS: Array[Vector2] = [
+	Vector2(0.26, 0.895),
+	Vector2(0.24, 0.862),
+	Vector2(0.68, 0.462),
+	Vector2(0.80, 0.476),
+]
+
+const WATERFALLS: Array[Vector2] = [
+	Vector2(0.23, 0.634),
+	Vector2(0.76, 0.542),
+	Vector2(0.25, 0.356),
+	Vector2(0.52, 0.208),
+	Vector2(0.87, 0.136),
+]
+
+const LANTERN_POS := Vector2(0.555, 0.172)
+
 var _scroll: ScrollContainer
 var _canvas: Control
+var _backdrop: TextureRect
+var _shader_mat: ShaderMaterial
+var _atmosphere: Control
+var _current_ring_pos: Vector2 = Vector2(-1000.0, -1000.0)
+var _node_centers: Array[Vector2] = []
+var _node_items: Array[Dictionary] = []
+var _unlocked_count: int = 1
+var _current_index: int = 0
+var _elapsed: float = 0.0
+var _focus_y: float = 0.0
+var _focus_ratio: float = 0.94
+var _map_width: float = 358.0
+var _map_height: float = 2864.0
+var _has_focused: bool = false
+var _dragging: bool = false
+var _drag_last_y: float = 0.0
 var nodes := {}
-var _focus_y := 0.0
+
+
+func _ready() -> void:
+	resized.connect(_relayout)
 
 
 func setup(lesson: Dictionary, states: Array) -> void:
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	nodes.clear()
+	_node_centers.clear()
+	_node_items.clear()
+	_unlocked_count = 1
+	_current_index = 0
+	_current_ring_pos = Vector2(-1000.0, -1000.0)
+	_has_focused = false
+
 	_scroll = ScrollContainer.new()
 	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(_scroll)
+
 	_canvas = Control.new()
-	var width := maxf(280, get_viewport_rect().size.x - 32)
-	var section_height := width * 1024.0 / 426.0
-	var sections := maxi(1, ceili(float(states.size()) / 5.0))
-	_canvas.custom_minimum_size = Vector2(width, sections * section_height)
+	var view_w := size.x if size.x > 1.0 else maxf(280.0, get_viewport_rect().size.x - 32.0)
+	_map_width = maxf(280.0, view_w)
+	var tex_size := MAP_TEXTURE.get_size()
+	var aspect := tex_size.y / maxf(tex_size.x, 1.0)
+	_map_height = _map_width * aspect
+	_canvas.custom_minimum_size = Vector2(_map_width, _map_height)
 	_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_canvas)
-	var authored: Variant = lesson.settings.get("map_anchor_points", [])
-	for section in range(sections):
-		var background := TextureRect.new()
-		background.texture = MAPS[section % MAPS.size()]
-		background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		background.size = Vector2(width, section_height)
-		background.position = Vector2(0, (sections - section - 1) * section_height)
-		background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_canvas.add_child(background)
-	for i in range(states.size()):
-		var state: Dictionary = states[i]
-		var section := i / 5
-		var anchor: Vector2 = ANCHORS[i % ANCHORS.size()]
-		if authored is Array and i < authored.size() and authored[i] is Array and authored[i].size() == 2:
-			anchor = Vector2(clampf(float(authored[i][0]), 0.1, 0.9), clampf(float(authored[i][1]), 0.08, 0.92))
-		var position := Vector2(anchor.x * width - 37, (sections - section - 1) * section_height + anchor.y * section_height - 32)
+
+	_backdrop = TextureRect.new()
+	_backdrop.name = "MapBackdrop"
+	_backdrop.texture = MAP_TEXTURE
+	_backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+	_backdrop.size = Vector2(_map_width, _map_height)
+	_backdrop.mouse_filter = Control.MOUSE_FILTER_PASS
+	_backdrop.gui_input.connect(_on_map_gui_input)
+	_shader_mat = ShaderMaterial.new()
+	_shader_mat.shader = MAP_SHADER
+	_backdrop.material = _shader_mat
+	_canvas.add_child(_backdrop)
+
+	_atmosphere = Control.new()
+	_atmosphere.name = "MapAtmosphere"
+	_atmosphere.size = Vector2(_map_width, _map_height)
+	_atmosphere.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_atmosphere.draw.connect(_draw_atmosphere)
+	_canvas.add_child(_atmosphere)
+
+	var authored: Variant = lesson.get("settings", {}).get("map_anchor_points", []) if lesson is Dictionary else []
+	var total_nodes := maxi(TOTAL_MAP_LEVELS, states.size())
+	var node_w := 44.0
+	var node_h := 40.0
+	_focus_y = _map_height * 0.94
+
+	for i in range(total_nodes):
+		var anchor := _anchor_for_index(i, authored)
+		var center := Vector2(anchor.x * _map_width, anchor.y * _map_height)
+		_node_centers.append(center)
+		var pos := center - Vector2(node_w * 0.5, node_h * 0.5)
+
+		var is_real := i < states.size()
+		var state: Dictionary = states[i] if is_real else {
+			"level_id": "upcoming-%d" % (i + 1),
+			"unlocked": false,
+			"completed": false,
+			"mastered": false,
+			"current": (states.is_empty() and i == 0),
+			"stars": 0,
+		}
+		if bool(state.unlocked):
+			_unlocked_count = maxi(_unlocked_count, i + 1)
+
 		var button = NODE.instantiate()
 		button.name = "Level%d" % (i + 1)
-		button.label = str(i + 1) if state.unlocked else "LOCK"
-		button.position = position
-		button.size = Vector2(74, 64)
-		button.modulate = Color.WHITE if state.unlocked else Color(0.45, 0.45, 0.45)
-		button.pressed.connect(func() -> void: level_selected.emit(state.level_id))
+		button.label = str(i + 1)
+		button.position = pos
+		button.size = Vector2(node_w, node_h)
+		button.custom_minimum_size = Vector2(node_w, node_h)
+
+		var lbl: Label = button.get_node("Label")
+		lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
+		lbl.add_theme_font_size_override("font_size", 15)
+
+		if bool(state.unlocked) or bool(state.current):
+			button.modulate = Color.WHITE
+			lbl.add_theme_color_override("font_color", Color("261005"))
+			lbl.add_theme_constant_override("outline_size", 0)
+		else:
+			button.modulate = Color(0.58, 0.56, 0.54, 0.92)
+			lbl.add_theme_color_override("font_color", Color("fff6dc"))
+			lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
+			lbl.add_theme_constant_override("outline_size", 3)
+
+		var level_id := str(state.level_id)
+		button.pressed.connect(func() -> void: level_selected.emit(level_id))
 		_canvas.add_child(button)
-		if not state.unlocked: button.get_node("Label").add_theme_font_size_override("font_size", 14)
-		nodes[state.level_id] = button
-		var stars := Label.new()
-		stars.text = "★".repeat(int(state.stars)) + "☆".repeat(3 - int(state.stars))
-		stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		stars.add_theme_font_size_override("font_size", 15)
-		stars.add_theme_color_override("font_color", Color("ffe66d"))
-		stars.add_theme_constant_override("outline_size", 3)
-		stars.add_theme_color_override("font_outline_color", Color("583715"))
-		stars.position = position + Vector2(-5, 55)
-		stars.size = Vector2(84, 24)
-		stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_canvas.add_child(stars)
-		if state.completed and not state.current:
+		if is_real:
+			nodes[level_id] = button
+
+		var stars_lbl: Label = null
+		# Stars beneath real or unlocked levels
+		if is_real or bool(state.unlocked):
+			var stars := Label.new()
+			stars.text = "★".repeat(int(state.stars)) + "☆".repeat(3 - int(state.stars))
+			stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			stars.add_theme_font_size_override("font_size", 13)
+			stars.add_theme_color_override("font_color", Color("ffe66d"))
+			stars.add_theme_constant_override("outline_size", 3)
+			stars.add_theme_color_override("font_outline_color", Color("3b1a08"))
+			stars.position = pos + Vector2(-12, node_h - 4)
+			stars.size = Vector2(node_w + 24, 20)
+			stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_canvas.add_child(stars)
+			stars_lbl = stars
+
+		var badge_lbl: Label = null
+		if bool(state.completed) and not bool(state.current):
 			var completion := Label.new()
-			completion.text = "MASTERED" if state.mastered else "COMPLETE"
-			completion.position = position + Vector2(-10, -22)
-			completion.size = Vector2(94, 20)
+			completion.text = "MASTERED" if bool(state.mastered) else "CLEAR"
+			completion.position = pos + Vector2(-14, -18)
+			completion.size = Vector2(node_w + 28, 18)
 			completion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			completion.add_theme_font_size_override("font_size", 11)
+			completion.add_theme_font_override("font", STYLE.TITLE_FONT)
+			completion.add_theme_font_size_override("font_size", 10)
+			completion.add_theme_color_override("font_color", Color("c8ffda"))
+			completion.add_theme_color_override("font_outline_color", Color("0b3b1e"))
 			completion.add_theme_constant_override("outline_size", 3)
 			completion.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_canvas.add_child(completion)
-		if state.current:
-			_focus_y = position.y
+			badge_lbl = completion
+
+		var flag_lbl: Label = null
+		if bool(state.current):
+			_current_index = i
+			_focus_y = center.y
+			_focus_ratio = anchor.y
+			_current_ring_pos = center
+			IDLE_MOTION.attach(button, 0.0, 0.045, 0.0, 2.2, 0.0, false)
 			var flag := Label.new()
-			flag.text = "CURRENT"
-			flag.position = position + Vector2(-6, -24)
-			flag.size = Vector2(86, 22)
+			flag.text = "CURRENT" if is_real else "START"
+			flag.position = pos + Vector2(-14, -22)
+			flag.size = Vector2(node_w + 28, 20)
 			flag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			flag.add_theme_font_size_override("font_size", 12)
-			flag.add_theme_constant_override("outline_size", 3)
+			flag.add_theme_font_override("font", STYLE.TITLE_FONT)
+			flag.add_theme_font_size_override("font_size", 11)
+			flag.add_theme_color_override("font_color", Color("ffe7a0"))
+			flag.add_theme_color_override("font_outline_color", Color("2b1207"))
+			flag.add_theme_constant_override("outline_size", 4)
 			flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_canvas.add_child(flag)
-	call_deferred("_focus_current")
+			IDLE_MOTION.attach(flag, 3.0, 0.0, 0.0, 2.2, 0.0, true)
+			flag_lbl = flag
+
+		_node_items.append({
+			"anchor": anchor,
+			"button": button,
+			"stars": stars_lbl,
+			"badge": badge_lbl,
+			"flag": flag_lbl,
+			"is_current": bool(state.current),
+		})
+
+	call_deferred("_relayout")
+
+
+func _relayout() -> void:
+	if not is_instance_valid(_scroll) or not is_instance_valid(_canvas):
+		return
+	var target_w := size.x
+	if target_w <= 1.0:
+		target_w = _scroll.size.x
+	if target_w <= 1.0:
+		return
+	var tex_size := MAP_TEXTURE.get_size()
+	var aspect := tex_size.y / maxf(tex_size.x, 1.0)
+	_map_width = target_w
+	_map_height = _map_width * aspect
+	_canvas.custom_minimum_size = Vector2(_map_width, _map_height)
+	_canvas.size = Vector2(_map_width, _map_height)
+	if is_instance_valid(_backdrop):
+		_backdrop.size = Vector2(_map_width, _map_height)
+	if is_instance_valid(_atmosphere):
+		_atmosphere.size = Vector2(_map_width, _map_height)
+		_atmosphere.queue_redraw()
+	var node_scale := clampf(_map_width / 360.0, 0.80, 1.55)
+	var node_w := 44.0 * node_scale
+	var node_h := 40.0 * node_scale
+	var font_sz := int(round(15.0 * node_scale))
+	_node_centers.clear()
+	for entry in _node_items:
+		var anchor: Vector2 = entry.anchor
+		var center := Vector2(anchor.x * _map_width, anchor.y * _map_height)
+		_node_centers.append(center)
+		var pos := center - Vector2(node_w * 0.5, node_h * 0.5)
+		var btn: Control = entry.button
+		if is_instance_valid(btn):
+			btn.position = pos
+			btn.size = Vector2(node_w, node_h)
+			var btn_lbl: Label = btn.get_node_or_null("Label")
+			if is_instance_valid(btn_lbl):
+				btn_lbl.add_theme_font_size_override("font_size", font_sz)
+		if entry.stars != null and is_instance_valid(entry.stars):
+			entry.stars.position = pos + Vector2(-12.0 * node_scale, node_h - 4.0)
+			entry.stars.size = Vector2(node_w + 24.0 * node_scale, 20.0 * node_scale)
+		if entry.badge != null and is_instance_valid(entry.badge):
+			entry.badge.position = pos + Vector2(-14.0 * node_scale, -18.0 * node_scale)
+			entry.badge.size = Vector2(node_w + 28.0 * node_scale, 18.0 * node_scale)
+		if entry.flag != null and is_instance_valid(entry.flag):
+			entry.flag.position = pos + Vector2(-14.0 * node_scale, -22.0 * node_scale)
+			entry.flag.size = Vector2(node_w + 28.0 * node_scale, 20.0 * node_scale)
+		if bool(entry.is_current):
+			_current_ring_pos = center
+			_focus_y = center.y
+	if not _has_focused:
+		_has_focused = true
+		_focus_current()
+		call_deferred("_focus_current")
+
+
+func _anchor_for_index(i: int, authored: Variant) -> Vector2:
+	if authored is Array and i < authored.size() and authored[i] is Array and authored[i].size() == 2:
+		return Vector2(clampf(float(authored[i][0]), 0.1, 0.9), clampf(float(authored[i][1]), 0.08, 0.96))
+	if i < PATH_ANCHORS.size():
+		return PATH_ANCHORS[i]
+	return PATH_ANCHORS[PATH_ANCHORS.size() - 1]
+
+
+func _process(delta: float) -> void:
+	var reduced := bool(Engine.get_meta("syntaxtiles_reduced_motion", false))
+	if _shader_mat != null:
+		_shader_mat.set_shader_parameter("motion_scale", 0.0 if reduced else 1.0)
+	if reduced:
+		return
+	_elapsed += delta
+	if _elapsed > 6283.185:
+		_elapsed = fmod(_elapsed, 6283.185)
+	if _shader_mat != null:
+		_shader_mat.set_shader_parameter("time_sec", _elapsed)
+	if is_instance_valid(_atmosphere):
+		_atmosphere.queue_redraw()
+
+
+func _sample_polyline_at(pts: Array[Vector2], target_dist: float) -> Dictionary:
+	var run := 0.0
+	for k in range(pts.size() - 1):
+		var a := pts[k]
+		var b := pts[k + 1]
+		var seg := a.distance_to(b)
+		if run + seg >= target_dist and seg > 0.001:
+			var u := (target_dist - run) / seg
+			return {"pos": a.lerp(b, u), "dir": (b - a).normalized()}
+		run += seg
+	var last_a := pts[maxi(0, pts.size() - 2)]
+	var last_b := pts[pts.size() - 1]
+	return {"pos": last_b, "dir": (last_b - last_a).normalized()}
+
+
+func _polyline_length(pts: Array[Vector2]) -> float:
+	var total := 0.0
+	for k in range(pts.size() - 1):
+		total += pts[k].distance_to(pts[k + 1])
+	return total
+
+
+func _draw_chevron(pos: Vector2, dir: Vector2, radius: float, fill: Color, outline: Color) -> void:
+	var fwd := dir.normalized()
+	var right := Vector2(-fwd.y, fwd.x)
+	var tip := pos + fwd * radius * 1.15
+	var left_wing := pos - fwd * radius * 0.75 - right * radius * 0.95
+	var right_wing := pos - fwd * radius * 0.75 + right * radius * 0.95
+	var notch := pos - fwd * radius * 0.25
+	var poly := PackedVector2Array([tip, right_wing, notch, left_wing])
+	_atmosphere.draw_colored_polygon(poly, fill)
+	var closed := PackedVector2Array([tip, right_wing, notch, left_wing, tip])
+	_atmosphere.draw_polyline(closed, outline, maxf(1.2, radius * 0.22), true)
+
+
+func _draw_atmosphere() -> void:
+	if _atmosphere == null:
+		return
+	var w := _map_width
+	var h := _map_height
+	var t := _elapsed
+	var s := clampf(w / 360.0, 0.78, 1.85)
+
+	# 1. Exact road-hugging dotted trail along the cobblestone path
+	var count := _node_centers.size()
+	var outline_col := Color(0.18, 0.08, 0.02, 0.78)
+	var node_clearance := 21.0 * s
+	var dot_spacing := 12.0 * s
+	for i in range(count - 1):
+		var pts: Array[Vector2] = [_node_centers[i]]
+		if SEGMENT_WAYPOINTS.has(i):
+			for wp in SEGMENT_WAYPOINTS[i]:
+				pts.append(Vector2(wp.x * w, wp.y * h))
+		pts.append(_node_centers[i + 1])
+		var total_len := _polyline_length(pts)
+		if total_len <= node_clearance * 2.0:
+			continue
+		var is_unlocked := (i + 1) < _unlocked_count
+		var is_next := (i == _current_index)
+		var usable_len := total_len - node_clearance * 2.0
+		var dot_count := maxi(2, int(floor(usable_len / maxf(dot_spacing, 1.0))))
+		var phase := fmod(t * 22.0 * s, dot_spacing) if is_next else 0.0
+		for d in range(dot_count + 1):
+			var dist := node_clearance + float(d) * (usable_len / float(dot_count)) + phase
+			if dist < node_clearance or dist > total_len - node_clearance:
+				continue
+			var sample := _sample_polyline_at(pts, dist)
+			var pt: Vector2 = sample.pos
+			var dot_r := (4.1 if is_next else (3.5 if is_unlocked else 3.1)) * s
+			var fill_col: Color
+			if is_next:
+				var glow := 0.74 + 0.26 * sin(t * 5.0 - dist * 0.04)
+				fill_col = Color(1.0, 0.92, 0.45, glow)
+			elif is_unlocked:
+				fill_col = Color(1.0, 0.94, 0.62, 0.95)
+			else:
+				fill_col = Color(1.0, 0.97, 0.88, 0.80)
+			_atmosphere.draw_circle(pt + Vector2(0.0, 1.4 * s), dot_r + 1.2 * s, outline_col)
+			_atmosphere.draw_circle(pt, dot_r, fill_col)
+
+		# Directional arrow chevron along the road showing where to go next
+		var arrow_dist := total_len * 0.52
+		if is_next:
+			arrow_dist = node_clearance + fmod(t * 36.0 * s, usable_len)
+		var arrow_sample := _sample_polyline_at(pts, clampf(arrow_dist, node_clearance, total_len - node_clearance))
+		if is_next:
+			_draw_chevron(arrow_sample.pos, arrow_sample.dir, 7.2 * s, Color(1.0, 0.90, 0.32, 0.98), outline_col)
+		elif is_unlocked or (i % 2 == 0):
+			_draw_chevron(arrow_sample.pos, arrow_sample.dir, 5.2 * s, Color(1.0, 0.96, 0.80, 0.86), outline_col)
+
+	# 2. Pulsing golden aura ring under the current level
+	if _current_ring_pos.x > 0.0:
+		var pulse := 0.5 + 0.5 * sin(t * 2.6)
+		_atmosphere.draw_circle(_current_ring_pos, (27.0 + pulse * 6.0) * s, Color(1.0, 0.88, 0.36, 0.20 + pulse * 0.16))
+		_atmosphere.draw_arc(_current_ring_pos, (24.0 + pulse * 5.0) * s, 0.0, TAU, 32, Color(1.0, 0.94, 0.60, 0.75 - pulse * 0.35), 2.2 * s)
+
+	# 3. Gentle rising chimney smoke puffs from village cottages
+	for idx in range(CHIMNEYS.size()):
+		var origin := Vector2(CHIMNEYS[idx].x * w, CHIMNEYS[idx].y * h)
+		for puff in range(3):
+			var p := fmod(t * 0.28 + float(puff) * 0.33 + float(idx) * 0.19, 1.0)
+			var drift_x := sin(t * 1.1 + float(puff) * 2.0 + float(idx)) * (6.0 + p * 10.0) * s
+			var pos := origin + Vector2(drift_x, -p * 42.0 * s)
+			var alpha := smoothstep(0.0, 0.15, p) * (1.0 - smoothstep(0.55, 1.0, p)) * 0.38
+			_atmosphere.draw_circle(pos, (4.0 + p * 9.0) * s, Color(0.96, 0.97, 0.98, alpha))
+
+	# 4. Waterfall mist & sparkling spray
+	for idx in range(WATERFALLS.size()):
+		var wf := Vector2(WATERFALLS[idx].x * w, WATERFALLS[idx].y * h)
+		for drop in range(4):
+			var p := fmod(t * 0.65 + float(drop) * 0.25 + float(idx) * 0.31, 1.0)
+			var ox := (float(drop) - 1.5) * 6.0 * s + sin(t * 2.0 + float(drop)) * 3.0 * s
+			var oy := -p * 14.0 * s
+			var alpha := smoothstep(0.0, 0.2, p) * (1.0 - smoothstep(0.6, 1.0, p)) * 0.55
+			_atmosphere.draw_circle(wf + Vector2(ox, oy), (2.2 + p * 3.5) * s, Color(0.88, 0.98, 1.0, alpha))
+
+	# 5. Warm glowing bridge lantern near the castle cliff
+	var lpos := Vector2(LANTERN_POS.x * w, LANTERN_POS.y * h)
+	var lpulse := 0.78 + 0.22 * sin(t * 3.1)
+	_atmosphere.draw_circle(lpos, 18.0 * s * lpulse, Color(1.0, 0.85, 0.38, 0.20))
+	_atmosphere.draw_circle(lpos, 7.0 * s * lpulse, Color(1.0, 0.94, 0.65, 0.45))
+
+	# 6. Drifting clouds around the castle summit
+	for ci in range(3):
+		var cx := fmod(0.15 + float(ci) * 0.34 + t * (0.008 + float(ci) * 0.002), 1.3) - 0.15
+		var cy := (0.025 + float(ci) * 0.022) * h
+		var cp := Vector2(cx * w, cy)
+		var cc := Color(1.0, 0.99, 0.96, 0.22)
+		_atmosphere.draw_circle(cp, 16.0 * s, cc)
+		_atmosphere.draw_circle(cp + Vector2(-14.0 * s, 3.0 * s), 11.0 * s, cc)
+		_atmosphere.draw_circle(cp + Vector2(14.0 * s, 2.0 * s), 12.0 * s, cc)
+
+	# 7. Fluttering butterflies & sunlit pollen motes along the journey
+	for bi in range(6):
+		var fbi := float(bi)
+		var bt := t * (0.35 + fmod(fbi * 0.07, 0.18)) + fbi * 1.4
+		var bx := (0.22 + fmod(fbi * 0.23, 0.56) + sin(bt) * 0.11) * w
+		var by := (0.20 + fbi * 0.13 + sin(bt * 2.0) * 0.012) * h
+		var spread := 0.30 + 0.70 * absf(sin(t * (9.0 + fbi) + fbi))
+		var bs := 4.8 * s
+		var bcol := Color(1.0, 0.90, 0.42, 0.86) if (bi % 2 == 0) else Color(0.98, 0.72, 0.86, 0.84)
+		var bp := Vector2(bx, by)
+		for side in [-1.0, 1.0]:
+			var wing := PackedVector2Array([
+				bp,
+				bp + Vector2(side * bs * 1.2 * spread, -bs * 0.8),
+				bp + Vector2(side * bs * 0.9 * spread, bs * 0.6),
+			])
+			_atmosphere.draw_colored_polygon(wing, bcol)
+		_atmosphere.draw_circle(bp, 1.2 * s, Color(0.24, 0.14, 0.06, 0.9))
+
+
+func _on_map_gui_input(event: InputEvent) -> void:
+	if not is_instance_valid(_scroll):
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_dragging = event.pressed
+		_drag_last_y = event.global_position.y
+	elif event is InputEventMouseMotion and _dragging:
+		var dy: float = event.global_position.y - _drag_last_y
+		_drag_last_y = event.global_position.y
+		_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical - int(round(dy)))
 
 
 func _focus_current() -> void:
-	_scroll.scroll_vertical = maxi(0, int(_focus_y - _scroll.size.y * 0.5))
+	if is_instance_valid(_scroll):
+		var target := maxi(0, int(_focus_y - _scroll.size.y * 0.55))
+		_scroll.scroll_vertical = target
+		if is_inside_tree():
+			await get_tree().process_frame
+			if is_instance_valid(_scroll):
+				_scroll.scroll_vertical = maxi(0, int(_focus_y - _scroll.size.y * 0.55))
