@@ -14,6 +14,12 @@ const DEFAULT_MESSAGES := [
 ]
 
 var _root: Control
+var _margin: MarginContainer
+var _column: VBoxContainer
+var _tiles_row: HBoxContainer
+var _tile_holders: Array[Control] = []
+var _logo_holder: Control
+var _loading_card: PanelContainer
 var _progress_bar: ProgressBar
 var _status_label: Label
 var _percent_label: Label
@@ -31,6 +37,41 @@ var _closing: bool = false
 func _ready() -> void:
 	layer = 140
 	_build()
+	_root.resized.connect(_apply_responsive_layout)
+	_apply_responsive_layout()
+
+
+func _apply_responsive_layout() -> void:
+	if not is_instance_valid(_root) or not is_instance_valid(_margin):
+		return
+	var view_size := _root.size
+	if view_size.x <= 1.0 or view_size.y <= 1.0:
+		view_size = _root.get_viewport_rect().size
+	var compact_h := view_size.y < 640.0
+	var compact_w := view_size.x < 350.0
+	# Keep content centered and capped at 420px on wide/tablet/desktop screens
+	var max_content_w := 420.0
+	var h_margin := 16 if compact_w else 22
+	if view_size.x > max_content_w + 44.0:
+		h_margin = int(round((view_size.x - max_content_w) * 0.5))
+	var v_margin := 16 if compact_h else 34
+	_margin.add_theme_constant_override("margin_left", h_margin)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	if is_instance_valid(_column):
+		_column.add_theme_constant_override("separation", 8 if compact_h else 14)
+	var tile_dim := 40.0 if (compact_h or compact_w) else 48.0
+	if is_instance_valid(_tiles_row):
+		_tiles_row.custom_minimum_size.y = tile_dim + 10.0
+		_tiles_row.add_theme_constant_override("separation", 16 if compact_w else 24)
+	for i in range(_tile_holders.size()):
+		if is_instance_valid(_tile_holders[i]):
+			_tile_holders[i].custom_minimum_size = Vector2(tile_dim, tile_dim)
+		if i < _tile_nodes.size() and is_instance_valid(_tile_nodes[i]):
+			_tile_nodes[i].size = Vector2(tile_dim, tile_dim)
+	if is_instance_valid(_logo_holder):
+		_logo_holder.custom_minimum_size.y = 84.0 if compact_h else 118.0
 
 
 func start(duration: float = 1.8, custom_messages: Array[String] = []) -> void:
@@ -132,6 +173,7 @@ func _build() -> void:
 	_root.add_child(bg)
 
 	var margin := MarginContainer.new()
+	_margin = margin
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["margin_left", "margin_right"]:
 		margin.add_theme_constant_override(side, 22)
@@ -140,6 +182,7 @@ func _build() -> void:
 	_root.add_child(margin)
 
 	var column := VBoxContainer.new()
+	_column = column
 	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	column.add_theme_constant_override("separation", 14)
 	margin.add_child(column)
@@ -162,12 +205,14 @@ func _build() -> void:
 
 	# Decorative bobbing S / V / O tiles
 	var tiles_row := HBoxContainer.new()
+	_tiles_row = tiles_row
 	tiles_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	tiles_row.add_theme_constant_override("separation", 24)
 	tiles_row.custom_minimum_size.y = 58
 	column.add_child(tiles_row)
 
 	_tile_nodes.clear()
+	_tile_holders.clear()
 	for item in [
 		["welcome_subject_blank.png", "S", "1e40af"],
 		["welcome_verb_blank.png", "V", "a16207"],
@@ -176,6 +221,7 @@ func _build() -> void:
 		var holder := Control.new()
 		holder.custom_minimum_size = Vector2(48, 48)
 		tiles_row.add_child(holder)
+		_tile_holders.append(holder)
 
 		var tile := TextureRect.new()
 		tile.texture = load("res://assets/branding/" + item[0])
@@ -197,6 +243,7 @@ func _build() -> void:
 
 	# Official glossy logo
 	var logo_holder := Control.new()
+	_logo_holder = logo_holder
 	logo_holder.custom_minimum_size = Vector2(0, 118)
 	column.add_child(logo_holder)
 	var logo := TextureRect.new()
@@ -222,6 +269,7 @@ func _build() -> void:
 
 	# Bottom walnut + parchment loading panel
 	var wood_frame := PanelContainer.new()
+	_loading_card = wood_frame
 	wood_frame.add_theme_stylebox_override("panel", STYLE.wood(4))
 	column.add_child(wood_frame)
 

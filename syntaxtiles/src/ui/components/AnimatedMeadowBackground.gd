@@ -21,7 +21,14 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_layers()
 	_seed_ambient_elements()
+	resized.connect(_on_resized)
 	_sync_shader()
+
+
+func _on_resized() -> void:
+	_sync_shader()
+	if is_instance_valid(_atmosphere):
+		_atmosphere.queue_redraw()
 
 
 func _process(delta: float) -> void:
@@ -65,8 +72,21 @@ func _sync_shader() -> void:
 	if _shader_mat == null:
 		return
 	var reduced := bool(Engine.get_meta("syntaxtiles_reduced_motion", false))
+	var tex_size := BACKGROUND_TEXTURE.get_size()
+	var tex_aspect := tex_size.y / maxf(tex_size.x, 1.0)
 	_shader_mat.set_shader_parameter("time_sec", _elapsed)
 	_shader_mat.set_shader_parameter("motion_scale", 0.0 if reduced else motion_intensity)
+	_shader_mat.set_shader_parameter("texture_aspect", tex_aspect)
+
+
+func _cover_rect(view_size: Vector2) -> Rect2:
+	var tex_size := BACKGROUND_TEXTURE.get_size()
+	if tex_size.x <= 0.0 or tex_size.y <= 0.0:
+		return Rect2(Vector2.ZERO, view_size)
+	var scale := maxf(view_size.x / tex_size.x, view_size.y / tex_size.y)
+	var drawn := tex_size * scale
+	var origin := (view_size - drawn) * 0.5
+	return Rect2(origin, drawn)
 
 
 func _seed_ambient_elements() -> void:
@@ -113,24 +133,29 @@ func _draw_atmosphere() -> void:
 	if sz.x <= 1.0 or sz.y <= 1.0:
 		return
 	var t := _elapsed
+	var cover := _cover_rect(sz)
+	var px_scale := clampf(minf(sz.x, sz.y) / 390.0, 0.72, 2.2)
 
-	# 1. Soft drifting clouds in the upper sky
+	# 1. Soft drifting clouds in the upper sky (aligned with visible viewport sky)
 	for c in _clouds:
 		var cx := fmod(float(c.x) + t * float(c.speed), 1.35) - 0.175
-		var pos := Vector2(cx * sz.x, float(c.y) * sz.y + sin(t * 0.4 + float(c.x) * 6.0) * 3.0)
+		var pos := Vector2(
+			cx * sz.x,
+			clampf(cover.position.y + float(c.y) * cover.size.y, sz.y * 0.04, sz.y * 0.24) + sin(t * 0.4 + float(c.x) * 6.0) * 3.0 * px_scale
+		)
 		var col := Color(1.0, 0.99, 0.95, float(c.alpha))
-		var w := float(c.w)
-		var h := float(c.h)
+		var w := float(c.w) * px_scale
+		var h := float(c.h) * px_scale
 		_atmosphere.draw_circle(pos, h * 0.75, col)
 		_atmosphere.draw_circle(pos + Vector2(-w * 0.28, h * 0.14), h * 0.56, col)
 		_atmosphere.draw_circle(pos + Vector2(w * 0.30, h * 0.12), h * 0.60, col)
 
 	# 2. Sunlit pollen / firefly motes
 	for m in _motes:
-		var mx := float(m.x) * sz.x + sin(t * float(m.sx) + float(m.phase)) * float(m.ax)
-		var my := float(m.y) * sz.y + cos(t * float(m.sy) + float(m.phase) * 0.7) * float(m.ay)
+		var mx := float(m.x) * sz.x + sin(t * float(m.sx) + float(m.phase)) * float(m.ax) * px_scale
+		var my := float(m.y) * sz.y + cos(t * float(m.sy) + float(m.phase) * 0.7) * float(m.ay) * px_scale
 		var glow := 0.25 + 0.55 * (0.5 + 0.5 * sin(t * float(m.pulse) + float(m.phase)))
-		var r := float(m.r)
+		var r := float(m.r) * px_scale
 		_atmosphere.draw_circle(Vector2(mx, my), r * 2.4, Color(1.0, 0.95, 0.70, glow * 0.22))
 		_atmosphere.draw_circle(Vector2(mx, my), r, Color(1.0, 0.98, 0.84, glow * 0.78))
 
@@ -144,7 +169,7 @@ func _draw_atmosphere() -> void:
 		var base_col: Color = leaf.color
 		var col := Color(base_col.r, base_col.g, base_col.b, base_col.a * edge_alpha)
 		var angle := t * float(leaf.spin) + float(leaf.phase) * 6.28
-		var s := float(leaf.size)
+		var s := float(leaf.size) * px_scale
 		var dir := Vector2(cos(angle), sin(angle))
 		var perp := Vector2(-dir.y, dir.x)
 		var center := Vector2(lx, ly)
@@ -155,15 +180,15 @@ func _draw_atmosphere() -> void:
 			center - perp * (s * 0.48),
 		])
 		_atmosphere.draw_colored_polygon(pts, col)
-		_atmosphere.draw_line(center - dir * (s * 0.75), center + dir * (s * 0.75), Color(0.95, 0.98, 0.78, col.a * 0.55), 1.0)
+		_atmosphere.draw_line(center - dir * (s * 0.75), center + dir * (s * 0.75), Color(0.95, 0.98, 0.78, col.a * 0.55), maxf(1.0, px_scale))
 
-	# 4. Gentle meadow butterflies
+	# 4. Gentle meadow butterflies (mapped onto visible meadow/flower band)
 	for b in _butterflies:
 		var bt := t * float(b.speed) + float(b.phase)
 		var bx := (float(b.cx) + sin(bt) * float(b.rx)) * sz.x
-		var by := (float(b.cy) + sin(bt * 2.0) * float(b.ry)) * sz.y
+		var by := clampf(cover.position.y + (float(b.cy) + sin(bt * 2.0) * float(b.ry)) * cover.size.y, sz.y * 0.42, sz.y * 0.90)
 		var wing_spread := 0.35 + 0.65 * absf(sin(t * float(b.flap) + float(b.phase)))
-		var bs := float(b.size)
+		var bs := float(b.size) * px_scale
 		var bcol: Color = b.color
 		var pos := Vector2(bx, by)
 		# Left and right flapping wings
@@ -179,7 +204,7 @@ func _draw_atmosphere() -> void:
 		])
 		_atmosphere.draw_colored_polygon(left_wing, bcol)
 		_atmosphere.draw_colored_polygon(right_wing, bcol)
-		_atmosphere.draw_circle(pos, 1.3, Color(0.25, 0.16, 0.08, bcol.a))
+		_atmosphere.draw_circle(pos, 1.3 * px_scale, Color(0.25, 0.16, 0.08, bcol.a))
 
 
 func get_elapsed() -> float:

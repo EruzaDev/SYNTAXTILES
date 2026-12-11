@@ -19,6 +19,10 @@ func run() -> void:
 		var bounds := Rect2(Vector2.ZERO, Vector2(dimensions))
 		var app = MAIN.instantiate()
 		root.add_child(app)
+		await _settle()
+		if is_instance_valid(app.screen_router._loading):
+			check(_inside(app.screen_router._loading._loading_card, bounds), "%s loading card visible" % dimensions)
+			check(_inside(app.screen_router._loading._progress_bar, bounds), "%s loading bar visible" % dimensions)
 		app.screen_router.close_splash()
 		app._on_route_requested(NAV.Route.WELCOME)
 		await _settle()

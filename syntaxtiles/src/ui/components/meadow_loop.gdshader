@@ -2,6 +2,7 @@ shader_type canvas_item;
 
 uniform float time_sec : hint_range(0.0, 10000.0) = 0.0;
 uniform float motion_scale : hint_range(0.0, 2.0) = 1.0;
+uniform float texture_aspect : hint_range(0.25, 4.0) = 1.7778;
 
 float radial_mask(vec2 uv, vec2 center, float inner_r, float outer_r) {
 	float d = length(uv - center);
@@ -112,8 +113,8 @@ void fragment() {
 	// 6. Warm Sun Glare, Starburst Diffraction Rays & Lens Flare from top-left sun
 	vec2 sun_pos = vec2(0.025, 0.030);
 	vec2 to_sun = uv - sun_pos;
-	// Aspect-corrected vector for round glare halo & crisp starburst spikes (portrait ~390x844)
-	vec2 aspect_vec = vec2(to_sun.x, to_sun.y * 2.05);
+	// Aspect-corrected vector using actual texture aspect so glare stays circular at any viewport size
+	vec2 aspect_vec = vec2(to_sun.x, to_sun.y * texture_aspect);
 	float aspect_dist = length(aspect_vec);
 	float dist = length(to_sun);
 	float angle = atan(aspect_vec.y, aspect_vec.x);
@@ -141,8 +142,8 @@ void fragment() {
 	vec2 flare_dir = normalize(vec2(0.55, 0.83));
 	vec2 flare1_pos = sun_pos + flare_dir * 0.26;
 	vec2 flare2_pos = sun_pos + flare_dir * 0.44;
-	float f1_d = length(vec2(uv.x - flare1_pos.x, (uv.y - flare1_pos.y) * 2.05));
-	float f2_d = length(vec2(uv.x - flare2_pos.x, (uv.y - flare2_pos.y) * 2.05));
+	float f1_d = length(vec2(uv.x - flare1_pos.x, (uv.y - flare1_pos.y) * texture_aspect));
+	float f2_d = length(vec2(uv.x - flare2_pos.x, (uv.y - flare2_pos.y) * texture_aspect));
 	float flare1 = exp(-pow((f1_d - 0.055) / 0.018, 2.0)) * 0.085 * sun_pulse;
 	float flare2 = exp(-f2_d * 18.0) * 0.075 * sun_pulse;
 
