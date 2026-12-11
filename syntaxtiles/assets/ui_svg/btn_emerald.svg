@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72">
+  <defs>
+    <linearGradient id="wood_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#42C26F"/>
+      <stop offset="48%" stop-color="#22914B"/>
+      <stop offset="100%" stop-color="#146332"/>
+    </linearGradient>
+    <linearGradient id="rim_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0FFCB"/>
+      <stop offset="100%" stop-color="#166332"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="10" width="264" height="58" rx="16" fill="#0A361B"/>
+  <rect x="8" y="4" width="264" height="56" rx="16" fill="url(#wood_g)" stroke="url(#rim_g)" stroke-width="2.8"/>
+  <!-- Glossy cartoon top highlight band -->
+  <rect x="16" y="7" width="248" height="12" rx="6" fill="#C4FFD8" fill-opacity="0.36"/>
+  <!-- Layered cartoon wood grain & subtle knot -->
+  <path d="M22,25 Q86,19 152,26 T258,23" fill="none" stroke="#156332" stroke-width="2.4" stroke-linecap="round" opacity="0.52"/>
+  <path d="M28,36 Q102,31 174,37 T254,34" fill="none" stroke="#5EE08D" stroke-width="1.8" stroke-linecap="round" opacity="0.30"/>
+  <path d="M24,47 Q98,42 172,49 T256,45" fill="none" stroke="#0F4D26" stroke-width="2.4" stroke-linecap="round" opacity="0.52"/>
+  <!-- Carved chisel notches -->
+  <path d="M88,4 L92,13 L96,4" fill="#0E4A25"/>
+  <path d="M194,60 L198,51 L202,60" fill="#0A361B"/>
+  <!-- Cartoon sparkle sheen -->
+  <ellipse cx="222" cy="14" rx="20" ry="4.5" fill="#E0FFEB" opacity="0.48"/>
+  <ellipse cx="192" cy="15" rx="6" ry="3" fill="#E0FFEB" opacity="0.40"/>
+</svg>

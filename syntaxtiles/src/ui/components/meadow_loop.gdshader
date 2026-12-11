@@ -3,6 +3,7 @@ shader_type canvas_item;
 uniform float time_sec : hint_range(0.0, 10000.0) = 0.0;
 uniform float motion_scale : hint_range(0.0, 2.0) = 1.0;
 uniform float texture_aspect : hint_range(0.25, 4.0) = 1.7778;
+uniform float sharpen_amount : hint_range(0.0, 0.6) = 0.0;
 
 float radial_mask(vec2 uv, vec2 center, float inner_r, float outer_r) {
 	float d = length(uv - center);
@@ -98,12 +99,23 @@ void fragment() {
 	// Crisp micro-ruffle on grass blades as wind gusts pass over the meadow
 	offset.x += meadow_zone * blade_ruffle * (0.00045 + 0.00075 * gust_band) * m;
 
-	vec4 col = base_col;
-	if (length(offset) > 0.00004) {
-		vec2 sampled_uv = clamp(uv + offset, vec2(0.001), vec2(0.999));
-		vec4 shifted = texture(TEXTURE, sampled_uv);
-		float shifted_ok = max(foliage_color_mask(shifted.rgb), flora_color_mask(shifted.rgb));
-		col = mix(base_col, shifted, shifted_ok);
+	// Always sample unconditionally (no divergent branch around texture()) so mipmap derivatives stay artifact-free
+	vec2 sampled_uv = clamp(uv + offset, vec2(0.001), vec2(0.999));
+	vec4 shifted = texture(TEXTURE, sampled_uv);
+	float has_offset = smoothstep(0.00002, 0.00012, length(offset));
+	float shifted_ok = max(foliage_color_mask(shifted.rgb), flora_color_mask(shifted.rgb)) * has_offset;
+	vec4 col = mix(base_col, shifted, shifted_ok);
+	vec2 final_uv = mix(uv, sampled_uv, shifted_ok);
+
+	// Subtle contrast-adaptive 5-tap sharpening when magnified (uniform branch on uniform sharpen_amount is mip-safe)
+	if (sharpen_amount > 0.001) {
+		vec2 px = TEXTURE_PIXEL_SIZE;
+		vec3 n = textureLod(TEXTURE, final_uv + vec2(0.0, -px.y), 0.0).rgb;
+		vec3 s = textureLod(TEXTURE, final_uv + vec2(0.0,  px.y), 0.0).rgb;
+		vec3 e = textureLod(TEXTURE, final_uv + vec2( px.x, 0.0), 0.0).rgb;
+		vec3 w = textureLod(TEXTURE, final_uv + vec2(-px.x, 0.0), 0.0).rgb;
+		vec3 hi = col.rgb - (n + s + e + w) * 0.25;
+		col.rgb = clamp(col.rgb + hi * sharpen_amount * 1.1, vec3(0.0), vec3(1.0));
 	}
 
 	// Subtle sunlit sheen rolling over grass blades as the wind bends them
@@ -121,14 +133,14 @@ void fragment() {
 
 	float sun_pulse = 0.86 + 0.14 * sin(t * 0.85 * m) + 0.06 * sin(t * 1.9 * m);
 
-	// Bright warm core glare
-	float glare_core = exp(-aspect_dist * 9.5) * 0.52 * sun_pulse;
-	float glare_bloom = exp(-aspect_dist * 3.4) * 0.24 * sun_pulse;
+	// Gentle warm morning sun glare (softened so top-left leaves stay rich and legible)
+	float glare_core = exp(-aspect_dist * 10.5) * 0.28 * sun_pulse;
+	float glare_bloom = exp(-aspect_dist * 3.8) * 0.13 * sun_pulse;
 
-	// Crisp 6-point starburst glare spikes shimmering slightly as leaves pass the sun
+	// Subtle 6-point starburst glare spikes shimmering slightly as leaves pass the sun
 	float star_angle = angle + sin(t * 0.45 * m) * 0.03;
-	float spikes = pow(abs(cos(star_angle * 3.0)), 24.0) * exp(-aspect_dist * 3.8) * 0.34 * sun_pulse;
-	float fine_spikes = pow(abs(cos(star_angle * 6.0 + 0.5)), 36.0) * exp(-aspect_dist * 5.2) * 0.18 * sun_pulse;
+	float spikes = pow(abs(cos(star_angle * 3.0)), 24.0) * exp(-aspect_dist * 4.2) * 0.18 * sun_pulse;
+	float fine_spikes = pow(abs(cos(star_angle * 6.0 + 0.5)), 36.0) * exp(-aspect_dist * 5.6) * 0.10 * sun_pulse;
 
 	// Shimmering diagonal morning sunbeams fanning into the meadow
 	float beam_angle = atan(to_sun.y, to_sun.x);
@@ -136,7 +148,7 @@ void fragment() {
 		+ pow(max(0.0, sin(beam_angle * 6.0 + 1.75)), 4.0) * (0.65 + 0.35 * cos(t * 0.55 * m - beam_angle * 2.0));
 	float ray_fade = (1.0 - smoothstep(0.04, 0.78, dist)) * smoothstep(0.01, 0.08, dist);
 	float ray_sector = smoothstep(-0.10, 0.16, beam_angle) * (1.0 - smoothstep(1.08, 1.42, beam_angle));
-	float sunbeams = rays * 0.5 * ray_fade * ray_sector * 0.16;
+	float sunbeams = rays * 0.5 * ray_fade * ray_sector * 0.11;
 
 	// Subtle warm lens-flare rings along the diagonal sun axis
 	vec2 flare_dir = normalize(vec2(0.55, 0.83));
@@ -144,8 +156,8 @@ void fragment() {
 	vec2 flare2_pos = sun_pos + flare_dir * 0.44;
 	float f1_d = length(vec2(uv.x - flare1_pos.x, (uv.y - flare1_pos.y) * texture_aspect));
 	float f2_d = length(vec2(uv.x - flare2_pos.x, (uv.y - flare2_pos.y) * texture_aspect));
-	float flare1 = exp(-pow((f1_d - 0.055) / 0.018, 2.0)) * 0.085 * sun_pulse;
-	float flare2 = exp(-f2_d * 18.0) * 0.075 * sun_pulse;
+	float flare1 = exp(-pow((f1_d - 0.055) / 0.018, 2.0)) * 0.05 * sun_pulse;
+	float flare2 = exp(-f2_d * 18.0) * 0.045 * sun_pulse;
 
 	// Combine sun glare (hot white-gold core + warm golden rays + subtle lens flare)
 	col.rgb += vec3(1.0, 0.98, 0.88) * (glare_core + spikes * 0.85 + fine_spikes);

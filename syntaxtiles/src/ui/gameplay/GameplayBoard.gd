@@ -510,15 +510,24 @@ func _confirm_exit() -> void:
 
 
 func _build() -> void:
+	var board_theme := Theme.new()
+	board_theme.default_font = STYLE.body_font()
+	theme = board_theme
 	var background = ANIMATED_BG.instantiate()
 	background.name = "AnimatedBackground"
 	background.motion_intensity = 0.75
 	add_child(background)
 	var margin := MarginContainer.new()
+	margin.name = "BoardMargin"
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for key in ["margin_left", "margin_right"]: margin.add_theme_constant_override(key, 16)
 	for key in ["margin_top", "margin_bottom"]: margin.add_theme_constant_override(key, 12)
 	add_child(margin)
+	resized.connect(func() -> void:
+		var vw := size.x if size.x > 1.0 else get_viewport_rect().size.x
+		var hm := 16 if vw <= 492.0 else int(round((vw - 460.0) * 0.5))
+		margin.add_theme_constant_override("margin_left", hm)
+		margin.add_theme_constant_override("margin_right", hm))
 	var stack := VBoxContainer.new()
 	_stack = stack
 	var compact_view := get_viewport_rect().size.y < 700
@@ -535,7 +544,7 @@ func _build() -> void:
 	_preview_badge.visible = false
 	stack.add_child(_preview_badge)
 	var hud_frame := PanelContainer.new()
-	hud_frame.add_theme_stylebox_override("panel", STYLE.wood(3) if compact_view else STYLE.wood_pill())
+	hud_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 6, 3 if compact_view else 5))
 	stack.add_child(hud_frame)
 	var hud := HBoxContainer.new()
 	hud.add_theme_constant_override("separation", 4)
@@ -546,8 +555,9 @@ func _build() -> void:
 	hud.add_child(back)
 	_pause_button = BUTTON.instantiate()
 	_pause_button.label = "Pause"
-	_pause_button.custom_minimum_size = Vector2(52, 40)
-	_pause_button.get_node("Label").add_theme_font_size_override("font_size", 14)
+	_pause_button.custom_minimum_size = Vector2(58, 36 if compact_view else 40)
+	STYLE.style_texture_button(_pause_button, "parchment")
+	_pause_button.get_node("Label").add_theme_font_size_override("font_size", 11)
 	_pause_button.pressed.connect(_toggle_pause)
 	hud.add_child(_pause_button)
 	_level_label = Label.new()
@@ -573,7 +583,8 @@ func _build() -> void:
 	hud.add_child(_score_label)
 	_stage_label = Label.new()
 	_stage_label.text = "STAGE 1 • IDENTIFY THE CLAUSES"
-	_stage_label.add_theme_font_size_override("font_size", 13 if compact_view else 16)
+	_stage_label.add_theme_font_override("font", STYLE.TITLE_FONT)
+	_stage_label.add_theme_font_size_override("font_size", 12 if compact_view else 15)
 	_stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_stage_label.add_theme_color_override("font_color", Color("ffffff"))
 	_stage_label.add_theme_color_override("font_shadow_color", Color("231910"))
@@ -639,6 +650,7 @@ func _build() -> void:
 		sentence_margin.offset_bottom = -20
 	stack.add_child(board)
 	_sentence = board.get_node("Margin/Scroll/Sentence")
+	_sentence.add_theme_font_override("font", STYLE.body_font())
 	_lower_space = Control.new()
 	_lower_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_lower_space.size_flags_stretch_ratio = 1.75

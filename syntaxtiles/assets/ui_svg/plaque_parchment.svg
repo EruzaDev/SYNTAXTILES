@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="164" viewBox="0 0 340 164">
+  <defs>
+    <linearGradient id="board_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE0A6"/>
+      <stop offset="48%" stop-color="#ECC07C"/>
+      <stop offset="100%" stop-color="#D69E56"/>
+    </linearGradient>
+    <linearGradient id="rim_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF5D8"/>
+      <stop offset="100%" stop-color="#B2742E"/>
+    </linearGradient>
+    <radialGradient id="knot_g" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#B0702B" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#B0702B" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <!-- Deep carved cartoon bottom bevel -->
+  <path d="M18,16 Q170,10 322,16 L330,144 Q170,153 10,144 Z" fill="#63330E" transform="translate(0, 8)"/>
+  <!-- Main cartoon birch double-plank board -->
+  <path d="M18,10 Q170,4 322,10 L330,68 L314,74 L330,80 L326,142 Q170,150 14,142 L10,82 L26,76 L10,70 Z" fill="url(#board_g)" stroke="url(#rim_g)" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Inner subtle warm bevel line -->
+  <path d="M24,15 Q170,10 316,15" fill="none" stroke="#FFF8E6" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <!-- Horizontal plank split seam with shadow + highlight -->
+  <path d="M16,76 Q170,71 324,76" fill="none" stroke="#A66524" stroke-width="2.6" opacity="0.55"/>
+  <path d="M20,79 Q170,74 320,79" fill="none" stroke="#FFF2CE" stroke-width="1.8" opacity="0.45"/>
+  <!-- Rich cartoon wood-grain swirls & knot rings -->
+  <path d="M22,28 Q88,20 156,30 T316,25" fill="none" stroke="#C4823A" stroke-width="2.4" stroke-linecap="round" opacity="0.42"/>
+  <path d="M28,44 Q102,38 176,47 T310,41" fill="none" stroke="#C98840" stroke-width="1.8" stroke-linecap="round" opacity="0.34"/>
+  <path d="M24,58 Q112,52 192,60 T312,54" fill="none" stroke="#FFF0CC" stroke-width="2" stroke-linecap="round" opacity="0.42"/>
+  <path d="M22,98 Q104,90 186,101 T316,94" fill="none" stroke="#BD7B34" stroke-width="2.4" stroke-linecap="round" opacity="0.42"/>
+  <path d="M28,116 Q116,109 200,119 T312,113" fill="none" stroke="#B3702B" stroke-width="2" stroke-linecap="round" opacity="0.36"/>
+  <path d="M26,132 Q120,127 210,134 T310,129" fill="none" stroke="#9E5E1E" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+  <!-- Subtle wood knot swirl on right side -->
+  <ellipse cx="272" cy="108" rx="18" ry="7" fill="url(#knot_g)"/>
+  <ellipse cx="272" cy="108" rx="10" ry="3.5" fill="none" stroke="#B0702B" stroke-width="1.4" opacity="0.35"/>
+  <!-- Carved V-notches & tiny edge chips -->
+  <path d="M104,7 L109,18 L114,7" fill="#8C4F18"/>
+  <path d="M236,146 L241,134 L246,146" fill="#63330E"/>
+  <path d="M72,145 L75,138 L78,145" fill="#784014"/>
+  <!-- Sunlit cartoon oval highlights -->
+  <ellipse cx="68" cy="23" rx="26" ry="7" fill="#FFF9E6" opacity="0.58"/>
+  <ellipse cx="104" cy="25" rx="8" ry="3.5" fill="#FFF9E6" opacity="0.48"/>
+  <!-- Four detailed brass corner screws with highlight -->
+  <g transform="translate(27,27)">
+    <circle r="6.2" fill="#D49646" stroke="#633510" stroke-width="1.6"/>
+    <circle cx="-1.5" cy="-1.5" r="2" fill="#FFE6A8" opacity="0.65"/>
+    <path d="M-2.8,-2.8 L2.8,2.8 M2.8,-2.8 L-2.8,2.8" stroke="#5A2F0C" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(313,27)">
+    <circle r="6.2" fill="#D49646" stroke="#633510" stroke-width="1.6"/>
+    <circle cx="-1.5" cy="-1.5" r="2" fill="#FFE6A8" opacity="0.65"/>
+    <path d="M-2.8,-2.8 L2.8,2.8 M2.8,-2.8 L-2.8,2.8" stroke="#5A2F0C" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(27,127)">
+    <circle r="6.2" fill="#D49646" stroke="#633510" stroke-width="1.6"/>
+    <circle cx="-1.5" cy="-1.5" r="2" fill="#FFE6A8" opacity="0.65"/>
+    <path d="M-2.8,-2.8 L2.8,2.8 M2.8,-2.8 L-2.8,2.8" stroke="#5A2F0C" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(313,127)">
+    <circle r="6.2" fill="#D49646" stroke="#633510" stroke-width="1.6"/>
+    <circle cx="-1.5" cy="-1.5" r="2" fill="#FFE6A8" opacity="0.65"/>
+    <path d="M-2.8,-2.8 L2.8,2.8 M2.8,-2.8 L-2.8,2.8" stroke="#5A2F0C" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

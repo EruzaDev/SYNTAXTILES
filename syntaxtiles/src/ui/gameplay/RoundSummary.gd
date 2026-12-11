@@ -82,21 +82,38 @@ func _panel(title: String) -> VBoxContainer:
 		var top_space := Control.new()
 		top_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		add_child(top_space)
+	var compact := get_viewport_rect().size.y < 700.0
+	var wrap := VBoxContainer.new()
+	wrap.add_theme_constant_override("separation", -10 if compact else -14)
+	wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL if title != "ROUND COMPLETE" else Control.SIZE_SHRINK_CENTER
+	add_child(wrap)
+	var head_center := CenterContainer.new()
+	head_center.z_index = 2
+	wrap.add_child(head_center)
+	var head := PanelContainer.new()
+	head.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18 if compact else 22, 4 if compact else 7))
+	head_center.add_child(head)
+	var title_lbl := Label.new()
+	title_lbl.text = title
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
+	title_lbl.add_theme_font_size_override("font_size", 12 if compact else 14)
+	title_lbl.add_theme_color_override("font_color", Color("fff6dc"))
+	title_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	title_lbl.add_theme_constant_override("outline_size", 4)
+	head.add_child(title_lbl)
 	var board := PanelContainer.new()
-	board.add_theme_stylebox_override("panel", STYLE.wood(5))
-	board.custom_minimum_size.y = 230 if title != "ROUND COMPLETE" else (190 if get_viewport_rect().size.y < 700 else 250)
+	board.add_theme_stylebox_override("panel", STYLE.svg_plaque(20 if compact else 28, 14 if compact else 20))
+	board.custom_minimum_size.y = (160 if compact else 220) if title != "ROUND COMPLETE" else (165 if compact else 240)
 	board.size_flags_vertical = Control.SIZE_EXPAND_FILL if title != "ROUND COMPLETE" else Control.SIZE_SHRINK_CENTER
-	add_child(board)
-	var margin := PanelContainer.new()
-	margin.add_theme_stylebox_override("panel", STYLE.parchment(14))
-	board.add_child(margin)
+	wrap.add_child(board)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	margin.add_child(scroll)
+	board.add_child(scroll)
 	var content := VBoxContainer.new()
 	content.set_meta("is_results", title == "ROUND COMPLETE")
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.add_theme_constant_override("separation", 4 if title == "ROUND COMPLETE" else 8)
+	content.add_theme_constant_override("separation", 5 if title == "ROUND COMPLETE" else 8)
 	scroll.add_child(content)
 	return content
 
@@ -105,8 +122,10 @@ func _add_text(parent: Control, text: String) -> void:
 	var label := Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_override("font", STYLE.body_font())
 	label.add_theme_font_size_override("font_size", 13 if _stage_is_results(parent) else 15)
-	label.add_theme_color_override("font_color", Color("231910"))
+	label.add_theme_constant_override("line_spacing", 3)
+	label.add_theme_color_override("font_color", Color("261005"))
 	parent.add_child(label)
 
 
@@ -118,6 +137,8 @@ func _add_action(text: String, action: String) -> void:
 	var button = BUTTON.instantiate()
 	button.label = text
 	button.custom_minimum_size.y = 50
+	var variant := "emerald" if (action == "check" or action == "next") else "gold"
+	STYLE.style_texture_button(button, variant)
 	button.pressed.connect(func() -> void: action_requested.emit(action))
 	add_child(button)
 

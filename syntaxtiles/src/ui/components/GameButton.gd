@@ -9,5 +9,6 @@ extends TextureButton
 func _ready() -> void:
 	$Label.text = label
 	pivot_offset = size / 2.0
+	resized.connect(func() -> void: pivot_offset = size / 2.0)
 	button_down.connect(func() -> void: scale = Vector2(0.97, 0.97))
 	button_up.connect(func() -> void: scale = Vector2.ONE)

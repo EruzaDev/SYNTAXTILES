@@ -28,8 +28,8 @@ func run() -> void:
 		await _settle()
 		check(_inside(app.screen_router.start_game_button, bounds), "%s welcome Start visible" % dimensions)
 		var how: Control
-		for item in app.screen_router._content.get_children():
-			if item is TextureButton and item.get("label") == "How to Play": how = item
+		for item in app.screen_router._content.find_children("*", "TextureButton", true, false):
+			if item.get("label") == "How to Play": how = item
 		check(is_instance_valid(how) and _inside(how, bounds), "%s welcome tutorial visible" % dimensions)
 		app.queue_free()
 		await process_frame

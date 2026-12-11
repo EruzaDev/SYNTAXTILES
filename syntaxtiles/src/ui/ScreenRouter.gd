@@ -14,6 +14,9 @@ const PAGE = preload("res://src/ui/student/StudentPage.tscn")
 const SPLASH = preload("res://src/ui/student/Splash.tscn")
 const LOADING = preload("res://src/ui/student/LoadingScreen.tscn")
 const ANIMATED_BG = preload("res://src/ui/components/AnimatedMeadowBackground.tscn")
+const IDLE_MOTION = preload("res://src/ui/components/IdleMotion.gd")
+const MENU_FONT = preload("res://assets/fonts/MatchaBlock.otf")
+const DEV_FONTS = preload("res://src/ui/components/DevFontCatalog.gd")
 const BACKGROUND = preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const LOGO = preload("res://assets/branding/glossy_syntaxtiles_puzzle_logo.png")
 const BOARD = preload("res://assets/boards/board.png")
@@ -36,12 +39,30 @@ var _map
 
 
 func _ready() -> void:
+	var menu_theme := Theme.new()
+	menu_theme.default_font = MENU_FONT
+	theme = menu_theme
 	_background = ANIMATED_BG.instantiate()
 	_background.name = "AnimatedBackground"
 	add_child(_background)
+	resized.connect(_apply_responsive_margins)
 	present(NAV.Route.WELCOME)
 	_show_splash()
 	show_loading(1.8)
+
+
+func _apply_responsive_margins() -> void:
+	if not is_instance_valid(_page):
+		return
+	var view_w := size.x
+	if view_w <= 1.0:
+		view_w = get_viewport_rect().size.x
+	var max_w := 420.0
+	var h_margin := 12 if view_w < 350.0 else 16
+	if view_w > max_w + 32.0:
+		h_margin = int(round((view_w - max_w) * 0.5))
+	_page.add_theme_constant_override("margin_left", h_margin)
+	_page.add_theme_constant_override("margin_right", h_margin)
 
 
 func setup(value) -> void:
@@ -55,6 +76,7 @@ func present(route: int) -> void:
 		_page.queue_free()
 	_page = PAGE.instantiate()
 	add_child(_page)
+	_apply_responsive_margins()
 	if is_inside_tree() and not Engine.get_meta("syntaxtiles_reduced_motion", false):
 		_page.modulate.a = 0.0
 		create_tween().tween_property(_page, "modulate:a", 1.0, 0.18)
@@ -73,21 +95,30 @@ func present(route: int) -> void:
 		NAV.Route.SETTINGS: _settings()
 		NAV.Route.TEACHER_MODE:
 			_title("Teacher Mode")
-			_text("Teacher editing is not available yet.")
-			_button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME))
+			var box := _framed_box(_content)
+			_panel_text(box, "Teacher editing is not available yet.")
+			var back := _button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
+			back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			back.custom_minimum_size = Vector2(180, 48)
 		_: _welcome()
 
 
 func _welcome() -> void:
+	var view_h := size.y if size.y > 1.0 else get_viewport_rect().size.y
+	var compact := view_h < 640.0
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_theme_constant_override("separation", 6 if compact else 11)
+	var top_frame := PanelContainer.new()
+	top_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 8 if compact else 10, 5 if compact else 7))
+	_content.add_child(top_frame)
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 8)
-	_content.add_child(header)
-	_header_button(header, "Teacher Mode", func() -> void: route_requested.emit(NAV.Route.TEACHER_MODE))
+	top_frame.add_child(header)
+	_header_button(header, "Teacher Mode", func() -> void: route_requested.emit(NAV.Route.TEACHER_MODE), "parchment", true)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
-	_header_button(header, "Settings", func() -> void: route_requested.emit(NAV.Route.SETTINGS))
+	_header_button(header, "Settings", func() -> void: route_requested.emit(NAV.Route.SETTINGS), "parchment", true)
 	if service and service.development:
 		var badge := Label.new()
 		badge.text = "DEVELOPMENT • NOT APPROVED"
@@ -96,87 +127,156 @@ func _welcome() -> void:
 		badge.add_theme_constant_override("outline_size", 4)
 		_content.add_child(badge)
 	var upper_space := Control.new()
-	upper_space.custom_minimum_size.y = 8
+	upper_space.custom_minimum_size.y = 2 if compact else 8
 	upper_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(upper_space)
+	var tile_dim := 36 if compact else 46
 	var floats := HBoxContainer.new()
 	floats.alignment = BoxContainer.ALIGNMENT_CENTER
-	floats.add_theme_constant_override("separation", 42)
+	floats.add_theme_constant_override("separation", 26 if compact else 36)
+	floats.custom_minimum_size.y = (tile_dim + 12)
 	_content.add_child(floats)
-	for item in [["welcome_subject_blank.png", "S", "1e40af"], ["welcome_verb_blank.png", "V", "a16207"], ["welcome_object_blank.png", "O", "6b21a8"]]:
+	var svo_items := [["welcome_subject_blank.png", "S", "1e40af"], ["welcome_verb_blank.png", "V", "a16207"], ["welcome_object_blank.png", "O", "6b21a8"]]
+	for idx in range(svo_items.size()):
+		var item: Array = svo_items[idx]
+		var holder := Control.new()
+		holder.custom_minimum_size = Vector2(tile_dim, tile_dim + 10)
+		floats.add_child(holder)
+		var shadow := Panel.new()
+		var sh_style := StyleBoxFlat.new()
+		sh_style.bg_color = Color(0.12, 0.22, 0.06, 0.28)
+		sh_style.set_corner_radius_all(12)
+		shadow.add_theme_stylebox_override("panel", sh_style)
+		shadow.position = Vector2(5, tile_dim - 2)
+		shadow.size = Vector2(tile_dim - 10, 8)
+		shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(shadow)
 		var tile := TextureRect.new()
 		tile.texture = load("res://assets/branding/" + item[0])
 		tile.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tile.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tile.custom_minimum_size = Vector2(48, 48)
-		floats.add_child(tile)
+		tile.position = Vector2(0, 2)
+		tile.size = Vector2(tile_dim, tile_dim)
+		holder.add_child(tile)
+		IDLE_MOTION.attach(tile, 4.5, 0.015, 0.032, 1.75, float(idx) * 1.15, true)
 		var letter := Label.new()
 		letter.text = item[1]
 		letter.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		letter.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		letter.add_theme_font_size_override("font_size", 17)
+		letter.add_theme_font_size_override("font_size", 15 if compact else 18)
 		letter.add_theme_color_override("font_color", Color(item[2]))
 		letter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.add_child(letter)
+	var logo_holder := Control.new()
+	logo_holder.custom_minimum_size.y = 74 if compact else 108
+	_content.add_child(logo_holder)
 	var logo := TextureRect.new()
 	logo.texture = LOGO
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	logo.custom_minimum_size.y = 100
-	_content.add_child(logo)
+	logo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	logo_holder.add_child(logo)
+	IDLE_MOTION.attach_logo(logo)
 	var tagline := Label.new()
 	tagline.text = "Build. Analyze. Justify."
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tagline.add_theme_font_size_override("font_size", 15)
-	tagline.add_theme_constant_override("outline_size", 4)
+	tagline.add_theme_font_size_override("font_size", 16 if compact else 19)
+	tagline.add_theme_constant_override("outline_size", 6)
+	tagline.add_theme_color_override("font_color", Color("ffe7a0"))
+	tagline.add_theme_color_override("font_outline_color", Color("2b1207"))
+	tagline.add_theme_color_override("font_shadow_color", Color(0.10, 0.04, 0.01, 0.6))
+	tagline.add_theme_constant_override("shadow_offset_y", 2)
 	_content.add_child(tagline)
 	var lower_space := Control.new()
-	lower_space.custom_minimum_size.y = 8
+	lower_space.custom_minimum_size.y = 2 if compact else 8
 	lower_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(lower_space)
-	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", STYLE.wood(3))
-	_content.add_child(frame)
-	var inset := PanelContainer.new()
-	inset.add_theme_stylebox_override("panel", STYLE.parchment(9))
-	frame.add_child(inset)
+	var plaque_wrap := VBoxContainer.new()
+	plaque_wrap.add_theme_constant_override("separation", -10 if compact else -14)
+	_content.add_child(plaque_wrap)
+	var header_center := CenterContainer.new()
+	header_center.z_index = 2
+	plaque_wrap.add_child(header_center)
+	var header_sign := PanelContainer.new()
+	header_sign.custom_minimum_size = Vector2(0, 32 if compact else 40)
+	header_sign.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18 if compact else 24, 6 if compact else 8))
+	header_center.add_child(header_sign)
+	var heading := Label.new()
+	heading.text = "Welcome to SYNTAXTILES"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 13 if compact else 16)
+	heading.add_theme_color_override("font_color", Color("fff6dc"))
+	heading.add_theme_constant_override("outline_size", 5)
+	heading.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	header_sign.add_child(heading)
+	var plaque := PanelContainer.new()
+	plaque.add_theme_stylebox_override("panel", STYLE.svg_plaque(32 if compact else 42, 16 if compact else 22))
+	plaque_wrap.add_child(plaque)
 	var description := Label.new()
 	description.text = WELCOME_TEXT
 	description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.add_theme_font_size_override("font_size", 14)
-	description.add_theme_color_override("font_color", Color("231910"))
-	inset.add_child(description)
+	description.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	description.add_theme_font_size_override("font_size", 12 if compact else 14)
+	description.add_theme_constant_override("line_spacing", 4 if compact else 6)
+	description.add_theme_color_override("font_color", Color("3b1d0b"))
+	plaque.add_child(description)
 	if service and not service.error.is_empty(): _text(service.error)
-	start_game_button = _button("Start Game", func() -> void: play_requested.emit(""))
+	start_game_button = _button("Start Game", func() -> void: play_requested.emit(""), "emerald")
 	start_game_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	start_game_button.custom_minimum_size.x = 200
-	var how := _button("How to Play", func() -> void: route_requested.emit(NAV.Route.HOW_TO_PLAY))
-	how.texture_normal = CREAM
-	how.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	start_game_button.custom_minimum_size = Vector2(216 if compact else 236, 46 if compact else 54)
+	start_game_button.get_node("Label").add_theme_font_size_override("font_size", 15 if compact else 18)
+	var how := _button("How to Play", func() -> void: route_requested.emit(NAV.Route.HOW_TO_PLAY), "gold")
 	how.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	how.custom_minimum_size.x = 180
-	how.get_node("Label").add_theme_color_override("font_color", Color("231910"))
+	how.custom_minimum_size = Vector2(196 if compact else 212, 42 if compact else 48)
+	how.get_node("Label").add_theme_font_size_override("font_size", 14 if compact else 17)
+	var bottom_space := Control.new()
+	bottom_space.custom_minimum_size.y = 4 if compact else 10
+	bottom_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(bottom_space)
+	var bottom_frame := PanelContainer.new()
+	bottom_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("bottom", 8 if compact else 10, 5 if compact else 7))
+	_content.add_child(bottom_frame)
 	var navigation := HBoxContainer.new()
 	navigation.alignment = BoxContainer.ALIGNMENT_CENTER
-	navigation.add_theme_constant_override("separation", 4)
-	_content.add_child(navigation)
-	_header_button(navigation, "Map", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP))
-	_header_button(navigation, "Lessons", func() -> void: route_requested.emit(NAV.Route.LESSONS))
-	_header_button(navigation, "Progress", func() -> void: route_requested.emit(NAV.Route.PROGRESS))
+	navigation.add_theme_constant_override("separation", 8)
+	bottom_frame.add_child(navigation)
+	_header_button(navigation, "Map", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP), "parchment", true, true)
+	_header_button(navigation, "Lessons", func() -> void: route_requested.emit(NAV.Route.LESSONS), "parchment", true, true)
+	_header_button(navigation, "Progress", func() -> void: route_requested.emit(NAV.Route.PROGRESS), "parchment", true, true)
 	if OS.is_debug_build():
-		var preview := _button("Development Preview (Stages 1–3)", func() -> void: development_preview_requested.emit())
+		# Keep hidden node for automated Phase04Test hook while keeping Welcome screen uncluttered;
+		# interactive access to Dev Preview & Student Draft lives cleanly in Settings -> Dev Tools.
+		var preview := _button("Dev Preview (Stages 1–3)", func() -> void: development_preview_requested.emit(), "wood")
 		preview.name = "DevelopmentPreview"
-		_button("Explore Student Mode (draft)", func() -> void: development_student_requested.emit())
+		preview.visible = false
 
 
-func _header_button(parent: Control, label: String, callback: Callable) -> void:
+func _header_button(parent: Control, label: String, callback: Callable, variant: String = "wood", dark_ink: bool = false, expand: bool = false) -> void:
 	var button := Button.new()
 	button.text = label
-	button.custom_minimum_size.y = 42
-	button.add_theme_font_size_override("font_size", 13)
-	for state in ["normal", "hover", "pressed", "focus"]: button.add_theme_stylebox_override(state, STYLE.wood_pill())
+	button.custom_minimum_size = Vector2(0, 40)
+	if expand:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_size_override("font_size", 12)
+	if dark_ink:
+		button.add_theme_color_override("font_color", Color("261005"))
+		button.add_theme_color_override("font_hover_color", Color("140702"))
+		button.add_theme_color_override("font_pressed_color", Color("3b1a08"))
+		button.add_theme_color_override("font_focus_color", Color("261005"))
+		button.add_theme_constant_override("outline_size", 0)
+	else:
+		button.add_theme_color_override("font_color", Color("fff6dc"))
+		button.add_theme_color_override("font_hover_color", Color("ffffff"))
+		button.add_theme_color_override("font_pressed_color", Color("f2d07b"))
+		button.add_theme_color_override("font_focus_color", Color("fff6dc"))
+		button.add_theme_constant_override("outline_size", 4)
+		button.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	button.add_theme_stylebox_override("normal", STYLE.svg_button(variant, "normal"))
+	button.add_theme_stylebox_override("hover", STYLE.svg_button(variant, "hover"))
+	button.add_theme_stylebox_override("pressed", STYLE.svg_button(variant, "pressed"))
+	button.add_theme_stylebox_override("focus", STYLE.svg_button(variant, "hover"))
 	button.pressed.connect(callback)
 	parent.add_child(button)
 
@@ -185,13 +285,15 @@ func _tutorial() -> void:
 	_title("How to Play")
 	var tutorial = TUTORIAL.instantiate()
 	_content.add_child(tutorial)
-	_button("Choose a Level", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP))
-	_button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME))
+	_button("Choose a Level", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP), "emerald")
+	_button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
 
 
 func _lessons() -> void:
 	_title("Choose a Lesson")
-	if not service or service.lessons.is_empty(): _text("No approved lessons are available yet.")
+	if not service or service.lessons.is_empty():
+		var empty_box := _framed_box(_content)
+		_panel_text(empty_box, "No approved lessons are available yet.")
 	else:
 		for lesson in service.lessons:
 			var name: String = lesson.title
@@ -199,8 +301,10 @@ func _lessons() -> void:
 			_button(name, func() -> void:
 				var result: Dictionary = service.select_lesson(lesson.lesson_id)
 				if result.ok: route_requested.emit(NAV.Route.LEVEL_MAP)
-				else: show_message("Unable to save", str(result.error)))
-	_button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME))
+				else: show_message("Unable to save", str(result.error)), "gold")
+	var back := _button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.custom_minimum_size = Vector2(180, 48)
 
 
 func _progress() -> void:
@@ -237,25 +341,23 @@ func _progress() -> void:
 				row.add_child(icon)
 				var label := Label.new()
 				label.text = "Level %d  •  %d stars%s" % [i + 1, state.stars, "  •  Mastered" if state.mastered else ""]
+				label.add_theme_font_override("font", DEV_FONTS.current_body_font())
 				label.add_theme_color_override("font_color", Color("231910"))
 				row.add_child(label)
 	var lower := Control.new()
 	lower.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(lower)
-	var back := _button("Back to Map", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP))
+	var back := _button("Back to Map", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP), "wood")
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	back.custom_minimum_size.x = 180
+	back.custom_minimum_size = Vector2(200, 48)
 
 
 func _framed_box(parent: Control) -> VBoxContainer:
-	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", STYLE.wood(5))
-	parent.add_child(frame)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", STYLE.parchment(12))
-	frame.add_child(panel)
+	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(28, 20))
+	parent.add_child(panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
+	box.add_theme_constant_override("separation", 8)
 	panel.add_child(box)
 	return box
 
@@ -265,8 +367,10 @@ func _panel_text(parent: Control, text: String) -> void:
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_color_override("font_color", Color("231910"))
-	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	label.add_theme_color_override("font_color", Color("33190b"))
+	label.add_theme_font_size_override("font_size", 16)
+	label.add_theme_constant_override("line_spacing", 4)
 	parent.add_child(label)
 
 
@@ -276,29 +380,29 @@ func _settings() -> void:
 	var upper := Control.new()
 	upper.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(upper)
-	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", STYLE.wood(5))
-	_content.add_child(frame)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", STYLE.parchment(10))
-	frame.add_child(panel)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 6)
-	panel.add_child(body)
-	var banner := TextureRect.new()
-	banner.texture = RIBBON
-	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	banner.custom_minimum_size.y = 34
-	body.add_child(banner)
+	var plaque_wrap := VBoxContainer.new()
+	plaque_wrap.add_theme_constant_override("separation", -14)
+	_content.add_child(plaque_wrap)
+	var banner_center := CenterContainer.new()
+	banner_center.z_index = 2
+	plaque_wrap.add_child(banner_center)
+	var banner := PanelContainer.new()
+	banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(22, 7))
+	banner_center.add_child(banner)
 	var caption := Label.new()
 	caption.text = "AUDIO & OPTIONS"
-	caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	caption.add_theme_font_size_override("font_size", 15)
-	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.add_theme_font_size_override("font_size", 13)
+	caption.add_theme_color_override("font_color", Color("ffe7a0"))
+	caption.add_theme_constant_override("outline_size", 4)
+	caption.add_theme_color_override("font_outline_color", Color("2b1207"))
 	banner.add_child(caption)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(24, 22))
+	plaque_wrap.add_child(panel)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 8)
+	panel.add_child(body)
 	if service:
 		_toggle("Adventure Music", "music", body)
 		_toggle("Tile Snap SFX", "sound", body)
@@ -306,10 +410,14 @@ func _settings() -> void:
 		_toggle("Reduced Tile Motion", "reduced_motion", body)
 		var note := Label.new()
 		note.text = "Audio awaits approved files."
-		note.add_theme_color_override("font_color", Color("6e4423"))
-		note.add_theme_font_size_override("font_size", 12)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.add_theme_font_override("font", DEV_FONTS.current_body_font())
+		note.add_theme_color_override("font_color", Color("6e3b12"))
+		note.add_theme_font_size_override("font_size", 13)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(note)
+	if OS.is_debug_build():
+		_add_dev_font_lab()
 	var lower := Control.new()
 	lower.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(lower)
@@ -317,9 +425,9 @@ func _settings() -> void:
 		if not service: return
 		var result: Dictionary = service.save_settings()
 		if result.ok: route_requested.emit(NAV.Route.WELCOME)
-		else: show_message("Unable to save", str(result.error)))
+		else: show_message("Unable to save", str(result.error)), "emerald")
 	save.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	save.custom_minimum_size.x = 180
+	save.custom_minimum_size = Vector2(210, 50)
 
 
 func _toggle(label: String, key: String, parent: Control) -> void:
@@ -334,12 +442,15 @@ func _toggle(label: String, key: String, parent: Control) -> void:
 	caption.text = "  " + label
 	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	caption.add_theme_font_size_override("font_size", 14)
+	caption.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	caption.add_theme_font_size_override("font_size", 15)
 	caption.add_theme_color_override("font_color", Color("231910"))
 	row.add_child(caption)
 	var button := Button.new()
 	button.text = "ON" if service.settings[key] else "OFF"
-	button.custom_minimum_size = Vector2(52, 48)
+	button.custom_minimum_size = Vector2(56, 44)
+	for col_key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(col_key, Color("fff6dc"))
 	for state in ["normal", "hover", "pressed", "focus"]: button.add_theme_stylebox_override(state, STYLE.toggle(service.settings[key]))
 	row.add_child(button)
 	button.pressed.connect(func() -> void:
@@ -349,11 +460,19 @@ func _toggle(label: String, key: String, parent: Control) -> void:
 
 
 func _build_map(parent: VBoxContainer) -> void:
+	var top_frame := PanelContainer.new()
+	top_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 10, 6))
+	parent.add_child(top_frame)
 	var header := HBoxContainer.new()
-	parent.add_child(header)
+	header.add_theme_constant_override("separation", 8)
+	top_frame.add_child(header)
 	var back = BUTTON.instantiate()
 	back.label = "Home"
-	back.custom_minimum_size = Vector2(90, 48)
+	back.custom_minimum_size = Vector2(96, 44)
+	_apply_svg_skin(back, "parchment")
+	back.get_node("Label").add_theme_color_override("font_color", Color("33190b"))
+	back.get_node("Label").add_theme_constant_override("outline_size", 0)
+	back.get_node("Label").add_theme_font_size_override("font_size", 13)
 	back.pressed.connect(func() -> void: route_requested.emit(NAV.Route.WELCOME))
 	header.add_child(back)
 	var label := Label.new()
@@ -363,15 +482,21 @@ func _build_map(parent: VBoxContainer) -> void:
 	label.clip_text = true
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.y = 42
-	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Color("ffe7a0"))
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_FILL
 	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_outline_color", Color("2b1207"))
 	header.add_child(label)
 	if not service or service.active().is_empty():
 		label.text = "No approved lesson available"
 		var choose = BUTTON.instantiate()
 		choose.label = "Choose Lesson"
+		choose.custom_minimum_size = Vector2(0, 50)
+		_apply_svg_skin(choose, "gold")
+		choose.get_node("Label").add_theme_color_override("font_color", Color("33190b"))
+		choose.get_node("Label").add_theme_constant_override("outline_size", 0)
 		choose.pressed.connect(func() -> void: route_requested.emit(NAV.Route.LESSONS))
 		parent.add_child(choose)
 		return
@@ -385,12 +510,17 @@ func _build_map(parent: VBoxContainer) -> void:
 	_map.setup(service.active(), result.data)
 	_map.level_selected.connect(_preview_level)
 	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
 	parent.add_child(row)
 	for item in [["Lessons", NAV.Route.LESSONS], ["Progress", NAV.Route.PROGRESS]]:
 		var button = BUTTON.instantiate()
 		button.label = item[0]
-		button.custom_minimum_size = Vector2(0, 50)
+		button.custom_minimum_size = Vector2(0, 48)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_apply_svg_skin(button, "wood")
+		button.get_node("Label").add_theme_color_override("font_color", Color("ffe7a0"))
+		button.get_node("Label").add_theme_color_override("font_outline_color", Color("2b1207"))
+		button.get_node("Label").add_theme_constant_override("outline_size", 4)
 		button.pressed.connect(func() -> void: route_requested.emit(item[1]))
 		row.add_child(button)
 
@@ -413,36 +543,55 @@ func show_message(title: String, message: String, action: String = "OK", callbac
 	_modal.layer = 120
 	add_child(_modal)
 	var overlay := ColorRect.new()
-	overlay.color = Color(0, 0, 0, 0.75)
+	overlay.color = Color(0, 0, 0, 0.72)
+	overlay.theme = theme
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_modal.add_child(overlay)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", STYLE.wood(5))
-	panel.custom_minimum_size = Vector2(300, 300)
-	center.add_child(panel)
-	var inset := PanelContainer.new()
-	inset.add_theme_stylebox_override("panel", STYLE.parchment(18))
-	panel.add_child(inset)
-	var box := VBoxContainer.new()
-	inset.add_child(box)
+	var modal_wrap := VBoxContainer.new()
+	modal_wrap.add_theme_constant_override("separation", -14)
+	center.add_child(modal_wrap)
+	var head_center := CenterContainer.new()
+	head_center.z_index = 2
+	modal_wrap.add_child(head_center)
+	var head_sign := PanelContainer.new()
+	head_sign.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(24, 8))
+	head_center.add_child(head_sign)
 	var heading := Label.new()
 	heading.text = title
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_color_override("font_color", Color("006030"))
-	box.add_child(heading)
+	heading.add_theme_font_size_override("font_size", 15)
+	heading.add_theme_color_override("font_color", Color("ffe7a0"))
+	heading.add_theme_constant_override("outline_size", 4)
+	heading.add_theme_color_override("font_outline_color", Color("2b1207"))
+	head_sign.add_child(heading)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(28, 24))
+	panel.custom_minimum_size = Vector2(300, 230)
+	modal_wrap.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
 	var body := Label.new()
 	body.text = message
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_color_override("font_color", Color("231910"))
+	body.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	body.add_theme_font_size_override("font_size", 16)
+	body.add_theme_constant_override("line_spacing", 4)
+	body.add_theme_color_override("font_color", Color("33190b"))
 	box.add_child(body)
 	var confirm = BUTTON.instantiate()
 	confirm.label = action
-	confirm.custom_minimum_size = Vector2(0, 50)
+	confirm.custom_minimum_size = Vector2(0, 48)
+	_apply_svg_skin(confirm, "emerald")
+	confirm.get_node("Label").add_theme_color_override("font_color", Color("fff9e6"))
+	confirm.get_node("Label").add_theme_color_override("font_outline_color", Color("0b3b1e"))
+	confirm.get_node("Label").add_theme_constant_override("outline_size", 4)
 	confirm.pressed.connect(func() -> void:
 		close_modal()
 		if callback.is_valid(): callback.call())
@@ -450,7 +599,11 @@ func show_message(title: String, message: String, action: String = "OK", callbac
 	if callback.is_valid():
 		var cancel = BUTTON.instantiate()
 		cancel.label = "Cancel"
-		cancel.custom_minimum_size = Vector2(0, 45)
+		cancel.custom_minimum_size = Vector2(0, 44)
+		_apply_svg_skin(cancel, "wood")
+		cancel.get_node("Label").add_theme_color_override("font_color", Color("ffe7a0"))
+		cancel.get_node("Label").add_theme_color_override("font_outline_color", Color("2b1207"))
+		cancel.get_node("Label").add_theme_constant_override("outline_size", 4)
 		cancel.pressed.connect(close_modal)
 		box.add_child(cancel)
 
@@ -492,42 +645,135 @@ func show_loading(duration: float = 1.8, messages: Array[String] = [], on_done: 
 func _show_splash() -> void:
 	_splash = SPLASH.instantiate()
 	add_child(_splash)
-	_splash.get_node("Background/Content/Continue").pressed.connect(close_splash)
+	var splash_bg: Control = _splash.get_node_or_null("Background")
+	if is_instance_valid(splash_bg):
+		splash_bg.theme = theme
+	var splash_logo: Control = _splash.get_node_or_null("Background/Content/Logo")
+	if is_instance_valid(splash_logo):
+		IDLE_MOTION.attach_logo(splash_logo)
+	var splash_continue: TextureButton = _splash.get_node("Background/Content/Continue")
+	_apply_svg_skin(splash_continue, "emerald")
+	splash_continue.pressed.connect(close_splash)
 
 
-func _button(label: String, callback: Callable) -> TextureButton:
+func _apply_svg_skin(button: TextureButton, variant: String = "emerald") -> void:
+	STYLE.style_texture_button(button, variant)
+
+
+func _button_in(parent: Control, label: String, callback: Callable, variant: String = "emerald") -> TextureButton:
 	var button = BUTTON.instantiate()
 	button.label = label
 	button.custom_minimum_size = Vector2(0, 50)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_apply_svg_skin(button, variant)
 	button.get_node("Label").add_theme_font_size_override("font_size", 16)
 	button.pressed.connect(callback)
-	_content.add_child(button)
+	parent.add_child(button)
 	return button
+
+
+func _button(label: String, callback: Callable, variant: String = "emerald") -> TextureButton:
+	return _button_in(_content, label, callback, variant)
 
 
 func _title(value: String) -> void:
 	var holder := CenterContainer.new()
-	holder.custom_minimum_size.y = 65
+	holder.custom_minimum_size.y = 54
 	_content.add_child(holder)
-	var banner := TextureRect.new()
-	banner.texture = BOARD
-	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	banner.custom_minimum_size = Vector2(260, 65)
+	var banner := PanelContainer.new()
+	banner.custom_minimum_size = Vector2(240, 46)
+	banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(26, 9))
 	holder.add_child(banner)
 	var label := Label.new()
 	label.text = value
-	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	label.offset_left = 20
-	label.offset_right = -20
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 18)
-	label.add_theme_color_override("font_color", Color("231910"))
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 16)
+	label.add_theme_color_override("font_color", Color("ffe7a0"))
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_outline_color", Color("2b1207"))
 	banner.add_child(label)
+
+
+func _add_dev_font_lab() -> void:
+	var fonts: Array[Dictionary] = DEV_FONTS.discover()
+	if fonts.is_empty():
+		return
+	var wrap := VBoxContainer.new()
+	wrap.add_theme_constant_override("separation", -14)
+	_content.add_child(wrap)
+	var head_center := CenterContainer.new()
+	head_center.z_index = 2
+	wrap.add_child(head_center)
+	var head := PanelContainer.new()
+	head.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 6))
+	head_center.add_child(head)
+	var head_lbl := Label.new()
+	head_lbl.text = "DEV TOOLS • NOT IN RELEASE"
+	head_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head_lbl.add_theme_font_size_override("font_size", 11)
+	head_lbl.add_theme_color_override("font_color", Color("ffe7a0"))
+	head_lbl.add_theme_constant_override("outline_size", 4)
+	head_lbl.add_theme_color_override("font_outline_color", Color("2b1207"))
+	head.add_child(head_lbl)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(24, 20))
+	wrap.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	panel.add_child(box)
+	var dev_preview := _button_in(box, "Dev Preview (Stages 1–3)", func() -> void: development_preview_requested.emit(), "wood")
+	dev_preview.custom_minimum_size = Vector2(0, 42)
+	dev_preview.get_node("Label").add_theme_font_size_override("font_size", 12)
+	var dev_student := _button_in(box, "Explore Student Mode (Draft)", func() -> void: development_student_requested.emit(), "wood")
+	dev_student.custom_minimum_size = Vector2(0, 42)
+	dev_student.get_node("Label").add_theme_font_size_override("font_size", 12)
+	var picker := OptionButton.new()
+	picker.name = "DevFontPicker"
+	picker.custom_minimum_size = Vector2(0, 44)
+	picker.add_theme_font_size_override("font_size", 13)
+	for col_key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		picker.add_theme_color_override(col_key, Color("261005"))
+	picker.add_theme_stylebox_override("normal", STYLE.svg_button("parchment", "normal"))
+	picker.add_theme_stylebox_override("hover", STYLE.svg_button("parchment", "hover"))
+	picker.add_theme_stylebox_override("pressed", STYLE.svg_button("parchment", "pressed"))
+	picker.add_theme_stylebox_override("focus", STYLE.svg_button("parchment", "hover"))
+	var popup := picker.get_popup()
+	popup.add_theme_stylebox_override("panel", STYLE.parchment(8))
+	popup.add_theme_color_override("font_color", Color("261005"))
+	popup.add_theme_color_override("font_hover_color", Color("fff6dc"))
+	var active_name: String = DEV_FONTS.current_font_name()
+	var selected_idx := 0
+	for i in range(fonts.size()):
+		var fname := str(fonts[i].name)
+		picker.add_item(fname, i)
+		if fname == active_name:
+			selected_idx = i
+	picker.select(selected_idx)
+	box.add_child(picker)
+	var preview := Label.new()
+	preview.text = WELCOME_TEXT
+	preview.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	preview.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	preview.add_theme_font_size_override("font_size", 15)
+	preview.add_theme_constant_override("line_spacing", 4)
+	preview.add_theme_color_override("font_color", Color("33190b"))
+	box.add_child(preview)
+	var hint := Label.new()
+	hint.text = "Drop any .ttf/.otf into res/ to test it here."
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	hint.add_theme_font_size_override("font_size", 12)
+	hint.add_theme_color_override("font_color", Color("6e3b12"))
+	box.add_child(hint)
+	picker.item_selected.connect(func(index: int) -> void:
+		if index >= 0 and index < fonts.size():
+			DEV_FONTS.select_entry(fonts[index])
+			var new_font: Font = DEV_FONTS.current_body_font()
+			preview.add_theme_font_override("font", new_font)
+			hint.add_theme_font_override("font", new_font))
 
 
 func _text(value: String) -> void:
@@ -535,7 +781,8 @@ func _text(value: String) -> void:
 	label.text = value
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 16)
+	label.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	label.add_theme_font_size_override("font_size", 17)
 	label.add_theme_constant_override("outline_size", 4)
 	label.add_theme_color_override("font_outline_color", Color("231910"))
 	_content.add_child(label)

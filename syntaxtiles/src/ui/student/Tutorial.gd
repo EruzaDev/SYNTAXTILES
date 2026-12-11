@@ -45,11 +45,14 @@ func _add_text(value: String) -> Label:
 	var label := Label.new()
 	label.text = value
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 16)
-	label.add_theme_color_override("font_color", Color("231910"))
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", STYLE.body_font())
+	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_constant_override("line_spacing", 4)
+	label.add_theme_color_override("font_color", Color("261005"))
 	var padding := StyleBoxEmpty.new()
-	padding.content_margin_left = 16
-	padding.content_margin_right = 16
+	padding.content_margin_left = 26
+	padding.content_margin_right = 26
 	padding.content_margin_top = 8
 	padding.content_margin_bottom = 8
 	label.add_theme_stylebox_override("normal", padding)
@@ -58,5 +61,4 @@ func _add_text(value: String) -> Label:
 
 
 func _draw() -> void:
-	draw_style_box(STYLE.wood(5), Rect2(Vector2.ZERO, size))
-	draw_style_box(STYLE.parchment(8), Rect2(Vector2(6, 6), size - Vector2(12, 12)))
+	draw_style_box(STYLE.svg_plaque(24, 18), Rect2(Vector2.ZERO, size))

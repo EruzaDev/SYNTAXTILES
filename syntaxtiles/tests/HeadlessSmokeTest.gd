@@ -30,6 +30,12 @@ func _initialize() -> void:
 		bg._process(0.5)
 		_expect(is_equal_approx(bg.get_elapsed(), t1), "AnimatedMeadowBackground respects reduced motion.", failures)
 		Engine.set_meta("syntaxtiles_reduced_motion", false)
+	_expect(router != null and is_instance_valid(router._splash), "ScreenRouter presents Splash on boot.", failures)
+	if router != null and is_instance_valid(router._splash):
+		var splash_bg: Node = router._splash.get_node_or_null("Background")
+		var splash_content: Node = router._splash.get_node_or_null("Background/Content")
+		var splash_backdrop: Node = router._splash.get_node_or_null("Background/Backdrop")
+		_expect(splash_bg != null and splash_content != null and splash_backdrop != null and splash_content.get_index() > splash_backdrop.get_index(), "Splash content renders above AnimatedMeadowBackground backdrop.", failures)
 	_expect(router != null and is_instance_valid(router._loading), "ScreenRouter presents LoadingScreen on boot.", failures)
 	if router != null and is_instance_valid(router._loading):
 		router._loading.set_progress(0.5, "Testing...")

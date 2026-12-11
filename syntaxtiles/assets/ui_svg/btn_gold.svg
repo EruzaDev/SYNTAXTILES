@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72">
+  <defs>
+    <linearGradient id="wood_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE59E"/>
+      <stop offset="50%" stop-color="#F2BC60"/>
+      <stop offset="100%" stop-color="#DA963A"/>
+    </linearGradient>
+    <linearGradient id="rim_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8DF"/>
+      <stop offset="100%" stop-color="#B57122"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="10" width="264" height="58" rx="16" fill="#6B3810"/>
+  <rect x="8" y="4" width="264" height="56" rx="16" fill="url(#wood_g)" stroke="url(#rim_g)" stroke-width="2.8"/>
+  <rect x="16" y="7" width="248" height="12" rx="6" fill="#FFFBF0" fill-opacity="0.50"/>
+  <path d="M22,25 Q88,19 156,26 T258,23" fill="none" stroke="#BF7A28" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+  <path d="M28,36 Q104,31 176,37 T254,34" fill="none" stroke="#FFF4D2" stroke-width="1.8" stroke-linecap="round" opacity="0.42"/>
+  <path d="M24,47 Q98,42 172,49 T256,45" fill="none" stroke="#AD691D" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+  <path d="M180,4 L184,12 L188,4" fill="#99581A"/>
+  <path d="M84,60 L88,52 L92,60" fill="#6B3810"/>
+  <ellipse cx="62" cy="14" rx="20" ry="4.5" fill="#FFFDF5" opacity="0.60"/>
+  <ellipse cx="92" cy="15" rx="6" ry="3" fill="#FFFDF5" opacity="0.48"/>
+</svg>

@@ -26,7 +26,9 @@ expand_mode = 1
 stretch_mode = 5
 [node name="Tagline" type="Label" parent="Background/Content"]
 layout_mode = 2
-theme_override_constants/outline_size = 4
+theme_override_colors/font_color = Color(1, 0.905882, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.168627, 0.0705882, 0.027451, 1)
+theme_override_constants/outline_size = 5
 text = "Build. Analyze. Justify."
 horizontal_alignment = 1
 [node name="Continue" parent="Background/Content" instance=ExtResource("3")]

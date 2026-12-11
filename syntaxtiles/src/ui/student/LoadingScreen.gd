@@ -4,6 +4,9 @@ extends CanvasLayer
 signal finished
 
 const ANIMATED_BG := preload("res://src/ui/components/AnimatedMeadowBackground.tscn")
+const IDLE_MOTION := preload("res://src/ui/components/IdleMotion.gd")
+const MENU_FONT := preload("res://assets/fonts/MatchaBlock.otf")
+const DEV_FONTS := preload("res://src/ui/components/DevFontCatalog.gd")
 const LOGO := preload("res://assets/branding/glossy_syntaxtiles_puzzle_logo.png")
 const STYLE := preload("res://src/ui/components/GameStyle.gd")
 const DEFAULT_MESSAGES := [
@@ -119,8 +122,6 @@ func _process(delta: float) -> void:
 			var tile := _tile_nodes[i]
 			if is_instance_valid(tile):
 				tile.position.y = sin(_elapsed * 4.2 + float(i) * 0.9) * 5.0
-		if is_instance_valid(_logo_node):
-			_logo_node.position.y = sin(_elapsed * 2.4) * 3.0
 
 	if raw_t >= 1.0:
 		_finish_transition()
@@ -164,6 +165,9 @@ func _apply_progress(ratio: float, explicit_message: String = "") -> void:
 func _build() -> void:
 	_root = Control.new()
 	_root.name = "Root"
+	var loading_theme := Theme.new()
+	loading_theme.default_font = MENU_FONT
+	_root.theme = loading_theme
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_root)
@@ -187,16 +191,18 @@ func _build() -> void:
 	column.add_theme_constant_override("separation", 14)
 	margin.add_child(column)
 
-	# Top wood pill badge matching Stitch splash reference
+	# Top carved cedar banner matching Welcome header plaque
 	var top_center := CenterContainer.new()
 	column.add_child(top_center)
 	var pill := PanelContainer.new()
-	pill.add_theme_stylebox_override("panel", STYLE.wood_pill())
+	pill.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(22, 7))
 	top_center.add_child(pill)
 	var pill_label := Label.new()
 	pill_label.text = "Emerald Meadows Adventure"
 	pill_label.add_theme_font_size_override("font_size", 12)
-	pill_label.add_theme_color_override("font_color", Color("faf3e0"))
+	pill_label.add_theme_color_override("font_color", Color("ffe7a0"))
+	pill_label.add_theme_constant_override("outline_size", 4)
+	pill_label.add_theme_color_override("font_outline_color", Color("2b1207"))
 	pill.add_child(pill_label)
 
 	var top_spacer := Control.new()
@@ -253,33 +259,30 @@ func _build() -> void:
 	logo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	logo_holder.add_child(logo)
 	_logo_node = logo
+	IDLE_MOTION.attach_logo(logo)
 
 	var tagline := Label.new()
 	tagline.text = "Build. Analyze. Justify."
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tagline.add_theme_font_size_override("font_size", 16)
-	tagline.add_theme_constant_override("outline_size", 4)
-	tagline.add_theme_color_override("font_color", Color("ffffff"))
-	tagline.add_theme_color_override("font_outline_color", Color("231910"))
+	tagline.add_theme_constant_override("outline_size", 5)
+	tagline.add_theme_color_override("font_color", Color("ffe7a0"))
+	tagline.add_theme_color_override("font_outline_color", Color("2b1207"))
 	column.add_child(tagline)
 
 	var bottom_spacer := Control.new()
 	bottom_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(bottom_spacer)
 
-	# Bottom walnut + parchment loading panel
+	# Bottom illustrated birch wooden loading panel (matching Welcome board)
 	var wood_frame := PanelContainer.new()
 	_loading_card = wood_frame
-	wood_frame.add_theme_stylebox_override("panel", STYLE.wood(4))
+	wood_frame.add_theme_stylebox_override("panel", STYLE.svg_plaque(24, 16))
 	column.add_child(wood_frame)
-
-	var inset := PanelContainer.new()
-	inset.add_theme_stylebox_override("panel", STYLE.parchment(14))
-	wood_frame.add_child(inset)
 
 	var card_box := VBoxContainer.new()
 	card_box.add_theme_constant_override("separation", 8)
-	inset.add_child(card_box)
+	wood_frame.add_child(card_box)
 
 	var header_row := HBoxContainer.new()
 	card_box.add_child(header_row)
@@ -287,7 +290,10 @@ func _build() -> void:
 	_status_label = Label.new()
 	_status_label.text = DEFAULT_MESSAGES[0]
 	_status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_status_label.add_theme_font_size_override("font_size", 14)
+	_status_label.clip_text = true
+	_status_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_status_label.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	_status_label.add_theme_font_size_override("font_size", 15)
 	_status_label.add_theme_color_override("font_color", Color("231910"))
 	header_row.add_child(_status_label)
 

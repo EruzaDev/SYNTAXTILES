@@ -47,15 +47,17 @@ func present(question: Dictionary, initially_correct: bool, context: Dictionary 
 	prompt.text = question.get("question", "")
 	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.add_theme_color_override("font_color", Color("231910"))
-	prompt.add_theme_font_size_override("font_size", 17)
+	prompt.add_theme_font_override("font", STYLE.body_font())
+	prompt.add_theme_color_override("font_color", Color("261005"))
+	prompt.add_theme_font_size_override("font_size", 16)
 	_choices.add_child(prompt)
 	if not str(context.get("sentence", "")).is_empty():
 		var sentence := Label.new()
 		sentence.text = "“" + str(context.sentence) + "”"
 		sentence.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sentence.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		sentence.add_theme_color_override("font_color", Color("231910"))
+		sentence.add_theme_font_override("font", STYLE.body_font())
+		sentence.add_theme_color_override("font_color", Color("33190b"))
 		sentence.add_theme_font_size_override("font_size", 14)
 		_choices.add_child(sentence)
 	var group := ButtonGroup.new()
@@ -64,6 +66,7 @@ func present(question: Dictionary, initially_correct: bool, context: Dictionary 
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.choice_text = entry.text
 		var choice_label: Label = tile.get_node("Label")
+		choice_label.add_theme_font_override("font", STYLE.body_font())
 		choice_label.add_theme_font_size_override("font_size", 14)
 		tile.button_group = group
 		tile.toggled.connect(_on_selected.bind(entry.id))
@@ -116,11 +119,12 @@ func show_feedback(correct: bool, hint: String) -> void:
 
 func _build() -> void:
 	var overlay := Control.new()
+	overlay.theme = STYLE.app_theme()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(overlay)
 	var scrim := ColorRect.new()
-	scrim.color = Color(0.02, 0.05, 0.06, 0.75)
+	scrim.color = Color(0.02, 0.05, 0.06, 0.72)
 	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scrim.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.add_child(scrim)
@@ -128,40 +132,40 @@ func _build() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", STYLE.wood(5))
+	panel.add_theme_stylebox_override("panel", STYLE.svg_plaque(24, 18))
 	var viewport := get_viewport().get_visible_rect().size
-	panel.custom_minimum_size = Vector2(maxf(260, viewport.x - 40), minf(640, viewport.y - 60))
+	panel.custom_minimum_size = Vector2(minf(420.0, maxf(260.0, viewport.x - 36.0)), minf(640.0, viewport.y - 56.0))
 	center.add_child(panel)
-	var inset := PanelContainer.new()
-	inset.add_theme_stylebox_override("panel", STYLE.parchment(12))
-	panel.add_child(inset)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 6)
-	inset.add_child(stack)
-	var banner := TextureRect.new()
-	banner.texture = RIBBON
-	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	banner.custom_minimum_size.y = 42
-	stack.add_child(banner)
+	panel.add_child(stack)
+	var banner_center := CenterContainer.new()
+	stack.add_child(banner_center)
+	var banner := PanelContainer.new()
+	banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(20, 7))
+	banner_center.add_child(banner)
 	var title := Label.new()
 	title.text = "JUSTIFY YOUR ANSWER"
-	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title.add_theme_color_override("font_color", Color.WHITE)
-	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_color_override("font_color", Color("fff6dc"))
+	title.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	title.add_theme_constant_override("outline_size", 4)
+	title.add_theme_font_size_override("font_size", 14)
 	banner.add_child(title)
 	_summary = Label.new()
 	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_summary.add_theme_color_override("font_color", Color("6e4423"))
+	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_summary.add_theme_font_override("font", STYLE.body_font())
+	_summary.add_theme_color_override("font_color", Color("6e3b12"))
 	_summary.add_theme_font_size_override("font_size", 13)
 	stack.add_child(_summary)
 	_heading = Label.new()
 	_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_heading.add_theme_color_override("font_color", Color("231910"))
+	_heading.add_theme_font_override("font", STYLE.body_font())
+	_heading.add_theme_color_override("font_color", Color("261005"))
 	_heading.add_theme_font_size_override("font_size", 14)
 	stack.add_child(_heading)
 	var scroll := ScrollContainer.new()
@@ -175,9 +179,11 @@ func _build() -> void:
 	_hint = Label.new()
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.add_theme_font_override("font", STYLE.body_font())
 	stack.add_child(_hint)
 	_submit = BUTTON.instantiate()
 	_submit.label = "Submit Justification"
-	_submit.custom_minimum_size = Vector2(0, 58)
+	_submit.custom_minimum_size = Vector2(0, 52)
+	STYLE.style_texture_button(_submit, "emerald")
 	_submit.pressed.connect(_submit_choice)
 	stack.add_child(_submit)
