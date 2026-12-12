@@ -11,6 +11,8 @@ Welcome -> active Stage 1 -> required Justification 1
 
 An incorrect justification remains in the same justification state, records the retry, and displays the authored hint. A timeout, exit, duplicate event, or background transition must not finalize twice or award completion rewards.
 
+Timeouts and results below the unlock threshold with no available next level request the loss/retry sound. A passing result or a result with an already accessible next level requests the finish sound. Each attempt requests its result sound once, honoring the existing SFX settings.
+
 ## Input and feedback
 
 Primary input is a lifted drag-and-drop tile; a tap-to-select/tap-to-place path must produce the same gameplay command. Stage 2 permits contiguous spans and multiple linked segments for one assignment, scoped overlapping annotations, repeated role labels, replacement, undo, and reset until submission. Correct feedback combines color with text/icon state; errors shake briefly and corrected answers appear only after original attempts are recorded.

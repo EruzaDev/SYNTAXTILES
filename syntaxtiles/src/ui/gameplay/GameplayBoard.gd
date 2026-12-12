@@ -4,6 +4,7 @@ signal exit_requested
 signal stage_two_entered
 signal stage_three_entered
 signal restart_requested(level_id: String)
+signal result_sound_requested(sound_name: String)
 
 const SESSION = preload("res://src/application/RoundSession.gd")
 const TILE = preload("res://src/ui/components/PhysicalTile.tscn")
@@ -79,6 +80,7 @@ var _pause_button: TextureButton
 var _manual_paused := false
 var _overlay: CanvasLayer
 var _new_unlock := false
+var _result_sound_played := false
 var _tray: Control
 var _upper_space: Control
 var _lower_space: Control
@@ -230,6 +232,7 @@ func _timeout() -> void:
 	_epoch += 1
 	var interrupted: Dictionary = session.interrupt("timed_out")
 	if not interrupted.ok: return
+	_play_result_sound("game_loss")
 	_drag.set_interaction_enabled(false)
 	_dialog.visible = false
 	if is_instance_valid(_component_stage): _component_stage.set_locked(true)
@@ -411,7 +414,8 @@ func _enter_stage_three() -> void:
 	_socket.queue_redraw()
 	_socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var compact_s3 := get_viewport_rect().size.y < 700
-	_socket.custom_minimum_size = Vector2(128, 62) if compact_s3 else Vector2(146, 78)
+	# Match the wide structure artwork's aspect ratio inside the 8 px frame.
+	_socket.custom_minimum_size = Vector2(104, 72) if compact_s3 else Vector2(116, 80)
 	if compact_s3:
 		_board.custom_minimum_size.y = 126
 		_stack.add_theme_constant_override("separation", 3)
@@ -560,7 +564,16 @@ func _finalize() -> void:
 	_stage_label.text = "RESULTS"
 	_notice.text = "Round complete!"
 	var next := _next_level()
+	var passed := int(_outcome.points) >= int(_scoring.get("unlock_points", 70))
+	_play_result_sound("game_finish" if passed or not next.is_empty() else "game_loss")
 	_summary.show_results(_outcome, not next.is_empty(), "Next level unlocked!" if _new_unlock and not next.is_empty() and next != _level_id else "")
+
+
+func _play_result_sound(sound_name: String) -> void:
+	if _result_sound_played: return
+	_result_sound_played = true
+	result_sound_requested.emit(sound_name)
+	SFX.play(self, sound_name)
 
 
 func _save_attempt() -> bool:
@@ -768,13 +781,14 @@ func _build() -> void:
 	_socket.add_child(_slot_hint)
 	_slot_tile = TILE.instantiate()
 	_slot_tile.interaction_enabled = false
+	_slot_tile.custom_minimum_size = Vector2.ZERO
+	_socket.add_child(_slot_tile)
 	_slot_tile.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_slot_tile.offset_left = 8
-	_slot_tile.offset_top = 6
+	_slot_tile.offset_top = 8
 	_slot_tile.offset_right = -8
-	_slot_tile.offset_bottom = -6
+	_slot_tile.offset_bottom = -8
 	_slot_tile.visible = false
-	_socket.add_child(_slot_tile)
 	_lower_space = Control.new()
 	_lower_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_lower_space.size_flags_stretch_ratio = 0.80

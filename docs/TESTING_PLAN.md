@@ -42,5 +42,6 @@ Phase 06.5 adds `tests/VisualLayoutTest.gd` to the suite. It checks primary cont
 - Approved-art comparison against each relevant Stitch screen.
 - Android install/offline/restart/background/device performance checks after toolchain setup.
 - Confirm on desktop and Android that the timer stops on Final Review, stays stopped while the app is backgrounded, and saved elapsed time excludes review time.
+- Listen for the loss and finish result sounds with SFX enabled, disabled, and volume adjusted on desktop and Android; check tile fit with touch and mouse at Stage 1 and Stage 3 sockets.
 
 Never record a manual or automated test as passed without the command, device, or evidence actually used.

@@ -128,12 +128,12 @@ func _move(position: Vector2, touch: bool) -> void:
 		_set_socket(target)
 		if is_instance_valid(target):
 			# Magnetically snap preview cleanly into the drop frameholder
-			var rect := target.get_global_rect()
-			var inset := 8.0 if target.get("wooden_frame") else 2.0
-			var snap_size := Vector2(maxf(28.0, rect.size.x - inset * 2.0), maxf(28.0, rect.size.y - inset * 2.0))
-			_preview.size = snap_size
-			_preview.position = rect.position + (rect.size - snap_size) * 0.5
-			_shadow.size = snap_size
+			var local_rect := Rect2(Vector2(2, 2), (target.size - Vector2(4, 4)).max(Vector2.ZERO))
+			if target.has_method("tile_content_rect"): local_rect = target.tile_content_rect()
+			var screen_rect: Rect2 = target.get_global_transform_with_canvas() * local_rect
+			_preview.size = screen_rect.size
+			_preview.position = screen_rect.position
+			_shadow.size = screen_rect.size
 			_shadow.position = _preview.position + Vector2(0, 4)
 		else:
 			_preview.size = _tile.size * 1.08

@@ -9,6 +9,8 @@ const STREAMS := {
 	"correct": preload("res://assets/audio/sfx/correct.wav"),
 	"wrong": preload("res://assets/audio/sfx/wrong.wav"),
 	"cloud_whoosh": preload("res://assets/audio/sfx/cloud_whoosh.wav"),
+	"game_loss": preload("res://assets/audio/sfx/game-loss_retry.mp3"),
+	"game_finish": preload("res://assets/audio/sfx/game_finish.mp3"),
 }
 
 const DEFAULT_VOLUMES := {
@@ -19,6 +21,8 @@ const DEFAULT_VOLUMES := {
 	"correct": -3.0,
 	"wrong": -4.0,
 	"cloud_whoosh": -6.0,
+	"game_loss": -4.0,
+	"game_finish": -4.0,
 }
 
 

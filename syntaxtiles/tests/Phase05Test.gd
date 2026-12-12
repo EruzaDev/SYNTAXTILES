@@ -7,6 +7,7 @@ const STORE = preload("res://src/infrastructure/VersionedStore.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const OUTCOME = preload("res://src/domain/RoundOutcome.gd")
 const CONTENT = preload("res://src/domain/ContentValidator.gd")
+const SFX = preload("res://src/ui/components/SfxPlayer.gd")
 var failures: Array[String] = []
 var checks := 0
 var lesson: Dictionary
@@ -20,6 +21,9 @@ func _init() -> void:
 func run() -> void:
 	lesson = REPO.new().load_bundled("res://data/lessons/development_fixture.json").data
 	var board = _new_board("complete")
+	var complete_sounds: Array = []
+	board.result_sound_requested.connect(func(sound: String) -> void: complete_sounds.append(sound))
+	check(SFX.STREAMS.game_loss is AudioStreamMP3 and SFX.STREAMS.game_finish is AudioStreamMP3, "requested result sounds are imported MP3 streams")
 	var deadline: int = board._deadline
 	_step_to_three(board, false)
 	check(board._timer_running and board._deadline == deadline, "single countdown continues through both stages")
@@ -32,6 +36,8 @@ func run() -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.position = into
 	board._drag._input(motion)
+	var snap_rect: Rect2 = board._socket.get_global_transform_with_canvas() * board._socket.tile_content_rect()
+	check(board._drag._preview.get_rect().is_equal_approx(snap_rect), "structure drag preview aligns with socket content")
 	_mouse(board._drag, into, false)
 	check(board._dialog.visible and board.session.snapshot().attempt.stages[2].original == "complex", "structure answer recorded before mandatory justification")
 	board._on_drop(board._structure_tiles[0], board._socket)
@@ -47,6 +53,7 @@ func run() -> void:
 	check(is_equal_approx(board.session.snapshot().attempt.elapsed_seconds, review_elapsed), "review time does not increase recorded elapsed time")
 	board._summary_action("check")
 	check(board.session.snapshot().state == "completed" and board._outcome.points == 100 and board._outcome.stars == 3, "all-correct final result and completion bonus")
+	check(complete_sounds == ["game_finish"], "successful completion requests the finish sound")
 	var store = STORE.new(base)
 	var saved: Dictionary = store.read("attempts", "complete")
 	check(saved.ok and saved.data.attempt.status == "completed" and saved.data.attempt.stages.size() == 3, "completed attempt survives reload")
@@ -55,6 +62,7 @@ func run() -> void:
 	check(progress.ok and progress.data.levels["dev-level-3"].best_points == 100 and progress.data.levels["dev-level-3"].rewards.size() == 3, "best score and rewards saved")
 	var generation: int = progress.generation
 	board._summary_action("check")
+	check(complete_sounds == ["game_finish"], "duplicate finalization cannot repeat the result sound")
 	check(STORE.new(base).read("progress", "dev-lesson").generation == generation, "duplicate check cannot grant rewards again")
 	check(ARCHIVE.new(base).save(board.session.snapshot().attempt, board._outcome, 70).ok, "replaying saved attempt is idempotent")
 	check(STORE.new(base).read("progress", "dev-lesson").generation == generation, "archive retry does not duplicate rewards")
@@ -65,6 +73,8 @@ func run() -> void:
 	board.queue_free()
 	await process_frame
 	var mixed = _new_board("mixed")
+	var replay_sounds: Array = []
+	mixed.result_sound_requested.connect(func(sound: String) -> void: replay_sounds.append(sound))
 	_step_to_three(mixed, true)
 	mixed._on_drop(mixed._structure_tiles[0], mixed._socket)
 	check(mixed.session.snapshot().attempt.stages[2].original == "simple" and mixed.session.snapshot().attempt.stages[2].correction == "complex", "incorrect structure and correction kept separately")
@@ -75,17 +85,33 @@ func run() -> void:
 	check(mixed._outcome.points == 20 and mixed._outcome.stars == 0 and mixed._outcome.correct_stages == 0, "mixed mistakes and retries never receive first-answer credit")
 	check(mixed.session.snapshot().attempt.stages[2].justification_attempts.size() == 2, "reason retry history retained")
 	check(mixed._next_level() == "dev-level-4", "previously unlocked level stays unlocked after a lower score")
+	check(replay_sounds == ["game_finish"], "replay with an already unlocked next level requests finish sound")
 	var low_archive = ARCHIVE.new(base + "-low")
 	check(low_archive.save(mixed.session.snapshot().attempt, mixed._outcome, 70).ok and not low_archive.is_next_unlocked("dev-lesson", "dev-level-3"), "low score alone does not unlock next level")
 	check(STORE.new(base).read("progress", "dev-lesson").data.levels["dev-level-3"].best_points == 100, "lower retry cannot overwrite best score")
 	mixed.queue_free()
 	await process_frame
+	var failed = _new_board("failed")
+	failed._archive = ARCHIVE.new(base + "-no-unlock")
+	var fail_sounds: Array = []
+	failed.result_sound_requested.connect(func(sound: String) -> void: fail_sounds.append(sound))
+	_step_to_three(failed, true)
+	failed._on_drop(failed._structure_tiles[0], failed._socket)
+	_reason(failed, "d3-a3")
+	failed._summary_action("check")
+	check(failed._next_level().is_empty() and fail_sounds == ["game_loss"], "below-threshold result without an unlocked next level requests loss sound")
+	failed.queue_free()
+	await process_frame
 	var timeout = _new_board("timeout")
+	var timeout_sounds: Array = []
+	timeout.result_sound_requested.connect(func(sound: String) -> void: timeout_sounds.append(sound))
 	timeout._deadline = Time.get_ticks_msec() - 1
 	timeout._on_drop(timeout._tiles[2], timeout._socket)
 	var timed: Dictionary = STORE.new(base).read("attempts", "timeout")
 	check(timeout.session.snapshot().state == "timed_out" and timed.ok and timed.data.attempt.status == "timed_out", "late answer loses race to recorded timeout")
 	check(timeout.session.snapshot().attempt.stages.is_empty() and timeout._summary != null, "timeout offers learning review without recording late answer")
+	timeout._timeout()
+	check(timeout_sounds == ["game_loss"], "timeout requests loss sound exactly once")
 	var retried := []
 	timeout.restart_requested.connect(func(id: String) -> void: retried.append(id))
 	timeout._summary_action("retry")

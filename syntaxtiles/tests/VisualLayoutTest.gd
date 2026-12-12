@@ -52,6 +52,9 @@ func run() -> void:
 		check(_inside(board._socket, bounds) and not board._socket.get_global_rect().intersects(board._clause_bank.get_global_rect()), "%s stage 1 socket separate" % dimensions)
 		board._on_drop(board._tiles[2], board._socket)
 		await _settle()
+		for tile in board._tiles:
+			board._show_slot(tile.tile_id, "correct")
+			check(board._slot_tile.texture.texture != null and board._slot_tile.get_rect().is_equal_approx(board._socket.tile_content_rect()), "%s stage 1 %s fits socket inset" % [dimensions, tile.tile_id])
 		check(_inside(board._dialog._submit, bounds), "%s justification submit visible" % dimensions)
 		for choice in board._dialog._choice_nodes.values(): check(choice.size.y <= 160, "%s short justification choice stays compact" % dimensions)
 		board._dialog._choice_nodes["d3-a1"].button_pressed = true
@@ -69,6 +72,10 @@ func run() -> void:
 		for tile in board._structure_tiles: check(_inside(tile, bounds), "%s stage 3 %s visible" % [dimensions, tile.tile_id])
 		check(_inside(board._socket, bounds) and not board._socket.get_global_rect().intersects(board._structure_bank.get_global_rect()), "%s stage 3 socket separate" % dimensions)
 		board._on_drop(board._structure_tiles[2], board._socket)
+		await _settle()
+		for tile in board._structure_tiles:
+			board._show_slot(tile.tile_id, "correct")
+			check(board._slot_tile.texture.texture != null and board._slot_tile.get_rect().is_equal_approx(board._socket.tile_content_rect()), "%s stage 3 %s fits socket inset" % [dimensions, tile.tile_id])
 		board._dialog._choice_nodes["d3-a3"].button_pressed = true
 		board._dialog._submit.emit_signal("pressed")
 		await _settle()
