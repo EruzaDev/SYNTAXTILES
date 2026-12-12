@@ -159,6 +159,8 @@ func _wait_for_continue(prompt_text: String, next_cb: Callable) -> void:
 		return
 	_awaiting_continue = true
 	_continue_callback = next_cb
+	if is_instance_valid(_notice):
+		_notice.visible = false
 	if is_instance_valid(_continue_banner):
 		var lbl: Label = _continue_banner.get_node_or_null("Label")
 		if is_instance_valid(lbl):
@@ -172,6 +174,8 @@ func _consume_continue() -> void:
 	_awaiting_continue = false
 	if is_instance_valid(_continue_banner):
 		_continue_banner.visible = false
+	if is_instance_valid(_notice):
+		_notice.visible = true
 	SFX.play(self, "click", 0.05)
 	var cb := _continue_callback
 	_continue_callback = Callable()
@@ -396,14 +400,16 @@ func _enter_stage_three() -> void:
 	_socket.wooden_frame = true
 	_socket.set_feedback_state("")
 	_socket.queue_redraw()
-	_socket.custom_minimum_size = Vector2(0, 52 if get_viewport_rect().size.y < 700 else 72)
-	if get_viewport_rect().size.y < 700:
+	_socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var compact_s3 := get_viewport_rect().size.y < 700
+	_socket.custom_minimum_size = Vector2(128, 62) if compact_s3 else Vector2(146, 78)
+	if compact_s3:
 		_board.custom_minimum_size.y = 126
 		_stack.add_theme_constant_override("separation", 3)
 		for tile in _structure_tiles: tile.custom_minimum_size = Vector2(115, 50)
 	_slot_tile.visible = false
-	_slot_hint.text = "Drag a Structure tile here"
-	_slot_hint.add_theme_font_size_override("font_size", 13 if get_viewport_rect().size.y < 700 else 15)
+	_slot_hint.text = "Drop Tile"
+	_slot_hint.add_theme_font_size_override("font_size", 12 if compact_s3 else 13)
 	_slot_hint.visible = true
 	_structure_bank.visible = true
 	for tile in _structure_tiles: tile.interaction_enabled = true
@@ -731,20 +737,20 @@ func _build() -> void:
 	stack.add_child(board)
 	_sentence = board.get_node("Margin/Scroll/Sentence")
 	_sentence.add_theme_font_override("font", STYLE.body_font())
-	# Unified wooden dashed drop-guide box right below the sentence board for Stage 1 & Stage 3
+	# Tile-sized wooden dashed drop-guide box right below the sentence board (matches tile dimensions)
 	_socket = SOCKET.instantiate()
 	_socket.socket_id = "clause"
 	_socket.wooden_frame = true
-	_socket.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_socket.custom_minimum_size = Vector2(0, 56 if compact_view else 76)
+	_socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_socket.custom_minimum_size = Vector2(76, 76) if compact_view else Vector2(100, 100)
 	stack.add_child(_socket)
 	_slot_hint = Label.new()
-	_slot_hint.text = "Drag a Clause tile here"
+	_slot_hint.text = "Drop\nTile"
 	_slot_hint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_slot_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_slot_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_slot_hint.add_theme_font_override("font", STYLE.TITLE_FONT)
-	_slot_hint.add_theme_font_size_override("font_size", 12 if compact_view else 15)
+	_slot_hint.add_theme_font_size_override("font_size", 11 if compact_view else 13)
 	_slot_hint.add_theme_color_override("font_color", Color("fde68a"))
 	_slot_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_socket.add_child(_slot_hint)
@@ -770,6 +776,26 @@ func _build() -> void:
 	_notice.add_theme_constant_override("shadow_offset_x", 2)
 	_notice.add_theme_constant_override("shadow_offset_y", 2)
 	stack.add_child(_notice)
+	# Inline tap-anywhere-to-continue banner (replaces _notice in flow so it never overlaps tiles/buttons)
+	_continue_banner = PanelContainer.new()
+	_continue_banner.name = "ContinueBanner"
+	_continue_banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_continue_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_continue_banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 6))
+	_continue_banner.visible = false
+	stack.add_child(_continue_banner)
+	var cont_lbl := Label.new()
+	cont_lbl.name = "Label"
+	cont_lbl.text = "Tap anywhere to continue →"
+	cont_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cont_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cont_lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
+	cont_lbl.add_theme_font_size_override("font_size", 12 if compact_view else 13)
+	cont_lbl.add_theme_color_override("font_color", Color("ffe7a0"))
+	cont_lbl.add_theme_color_override("font_outline_color", Color("2b1207"))
+	cont_lbl.add_theme_constant_override("outline_size", 4)
+	cont_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_continue_banner.add_child(cont_lbl)
 	var bank := HBoxContainer.new()
 	_clause_bank = bank
 	bank.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -827,34 +853,6 @@ func _build() -> void:
 	_edge_glow.z_index = 60
 	_edge_glow.draw.connect(_draw_edge_glow)
 	add_child(_edge_glow)
-	# Floating tap-anywhere-to-continue banner for unhurried answer review
-	_continue_banner = PanelContainer.new()
-	_continue_banner.name = "ContinueBanner"
-	_continue_banner.anchor_left = 0.5
-	_continue_banner.anchor_right = 0.5
-	_continue_banner.anchor_top = 1.0
-	_continue_banner.anchor_bottom = 1.0
-	_continue_banner.offset_left = -165.0
-	_continue_banner.offset_right = 165.0
-	_continue_banner.offset_top = -64.0
-	_continue_banner.offset_bottom = -16.0
-	_continue_banner.z_index = 70
-	_continue_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_continue_banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 8))
-	_continue_banner.visible = false
-	add_child(_continue_banner)
-	var cont_lbl := Label.new()
-	cont_lbl.name = "Label"
-	cont_lbl.text = "Tap anywhere to continue →"
-	cont_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cont_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	cont_lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
-	cont_lbl.add_theme_font_size_override("font_size", 13)
-	cont_lbl.add_theme_color_override("font_color", Color("ffe7a0"))
-	cont_lbl.add_theme_color_override("font_outline_color", Color("2b1207"))
-	cont_lbl.add_theme_constant_override("outline_size", 4)
-	cont_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_continue_banner.add_child(cont_lbl)
 
 
 func _draw_edge_glow() -> void:
