@@ -71,11 +71,16 @@ func _offer(lesson: Dictionary) -> void:
 	lessons.append(lesson.duplicate(true))
 
 
-func enable_development_fixture() -> bool:
+func enable_development_fixture(use_sentences: bool = false) -> bool:
 	if not OS.is_debug_build(): return false
-	var loaded: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
+	var primary_path := "res://data/lessons/sentences_draft.json" if use_sentences else "res://data/lessons/development_fixture.json"
+	var loaded: Dictionary = repo.load_bundled(primary_path)
 	if not loaded.ok or not loaded.diagnostics.is_empty(): return false
 	lessons = [loaded.data]
+	if use_sentences:
+		var dev_fix: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
+		if dev_fix.ok and dev_fix.diagnostics.is_empty():
+			lessons.append(dev_fix.data)
 	settings.active_lesson_id = loaded.data.lesson_id
 	development = true
 	return true

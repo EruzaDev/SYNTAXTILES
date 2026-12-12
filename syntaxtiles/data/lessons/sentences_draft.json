@@ -1,0 +1,6198 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sentences-docx-draft",
+  "lesson_version": 1,
+  "title": "Business Letters (20 Levels \u2022 Draft)",
+  "status": "draft",
+  "settings": {
+    "round_seconds": 150
+  },
+  "levels": [
+    {
+      "level_id": "sent-level-1",
+      "exercises": [
+        {
+          "exercise_id": "ex-01",
+          "sentence": "I am writing to request permission to use the school auditorium for our upcoming literary presentation.",
+          "tokens": [
+            {
+              "id": "ex-01-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-01-t-002",
+              "text": "am",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "id": "ex-01-t-003",
+              "text": "writing",
+              "start": 5,
+              "end": 12
+            },
+            {
+              "id": "ex-01-t-004",
+              "text": "to",
+              "start": 13,
+              "end": 15
+            },
+            {
+              "id": "ex-01-t-005",
+              "text": "request",
+              "start": 16,
+              "end": 23
+            },
+            {
+              "id": "ex-01-t-006",
+              "text": "permission",
+              "start": 24,
+              "end": 34
+            },
+            {
+              "id": "ex-01-t-007",
+              "text": "to",
+              "start": 35,
+              "end": 37
+            },
+            {
+              "id": "ex-01-t-008",
+              "text": "use",
+              "start": 38,
+              "end": 41
+            },
+            {
+              "id": "ex-01-t-009",
+              "text": "the",
+              "start": 42,
+              "end": 45
+            },
+            {
+              "id": "ex-01-t-010",
+              "text": "school",
+              "start": 46,
+              "end": 52
+            },
+            {
+              "id": "ex-01-t-011",
+              "text": "auditorium",
+              "start": 53,
+              "end": 63
+            },
+            {
+              "id": "ex-01-t-012",
+              "text": "for",
+              "start": 64,
+              "end": 67
+            },
+            {
+              "id": "ex-01-t-013",
+              "text": "our",
+              "start": 68,
+              "end": 71
+            },
+            {
+              "id": "ex-01-t-014",
+              "text": "upcoming",
+              "start": 72,
+              "end": 80
+            },
+            {
+              "id": "ex-01-t-015",
+              "text": "literary",
+              "start": 81,
+              "end": 89
+            },
+            {
+              "id": "ex-01-t-016",
+              "text": "presentation",
+              "start": 90,
+              "end": 102
+            },
+            {
+              "id": "ex-01-t-017",
+              "text": ".",
+              "start": 102,
+              "end": 103
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-01-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  16
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-01-c1",
+              "scope_id": "ex-01-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-01-c2",
+              "scope_id": "ex-01-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-01-c3",
+              "scope_id": "ex-01-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  16
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-01-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-01-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-01-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-01-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-01-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-01-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-01-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-01-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-01-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-01-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-01-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-01-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-01-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-01-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-01-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-2",
+      "exercises": [
+        {
+          "exercise_id": "ex-02",
+          "sentence": "We need additional reference materials, so I would like to request access to the school library's digital resources.",
+          "tokens": [
+            {
+              "id": "ex-02-t-001",
+              "text": "We",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "id": "ex-02-t-002",
+              "text": "need",
+              "start": 3,
+              "end": 7
+            },
+            {
+              "id": "ex-02-t-003",
+              "text": "additional",
+              "start": 8,
+              "end": 18
+            },
+            {
+              "id": "ex-02-t-004",
+              "text": "reference",
+              "start": 19,
+              "end": 28
+            },
+            {
+              "id": "ex-02-t-005",
+              "text": "materials",
+              "start": 29,
+              "end": 38
+            },
+            {
+              "id": "ex-02-t-006",
+              "text": ",",
+              "start": 38,
+              "end": 39
+            },
+            {
+              "id": "ex-02-t-007",
+              "text": "so",
+              "start": 40,
+              "end": 42
+            },
+            {
+              "id": "ex-02-t-008",
+              "text": "I",
+              "start": 43,
+              "end": 44
+            },
+            {
+              "id": "ex-02-t-009",
+              "text": "would",
+              "start": 45,
+              "end": 50
+            },
+            {
+              "id": "ex-02-t-010",
+              "text": "like",
+              "start": 51,
+              "end": 55
+            },
+            {
+              "id": "ex-02-t-011",
+              "text": "to",
+              "start": 56,
+              "end": 58
+            },
+            {
+              "id": "ex-02-t-012",
+              "text": "request",
+              "start": 59,
+              "end": 66
+            },
+            {
+              "id": "ex-02-t-013",
+              "text": "access",
+              "start": 67,
+              "end": 73
+            },
+            {
+              "id": "ex-02-t-014",
+              "text": "to",
+              "start": 74,
+              "end": 76
+            },
+            {
+              "id": "ex-02-t-015",
+              "text": "the",
+              "start": 77,
+              "end": 80
+            },
+            {
+              "id": "ex-02-t-016",
+              "text": "school",
+              "start": 81,
+              "end": 87
+            },
+            {
+              "id": "ex-02-t-017",
+              "text": "library's",
+              "start": 88,
+              "end": 97
+            },
+            {
+              "id": "ex-02-t-018",
+              "text": "digital",
+              "start": 98,
+              "end": 105
+            },
+            {
+              "id": "ex-02-t-019",
+              "text": "resources",
+              "start": 106,
+              "end": 115
+            },
+            {
+              "id": "ex-02-t-020",
+              "text": ".",
+              "start": 115,
+              "end": 116
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-02-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-02-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  7,
+                  19
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "compound",
+          "components": [
+            {
+              "id": "ex-02-c1",
+              "scope_id": "ex-02-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-02-c2",
+              "scope_id": "ex-02-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-02-c3",
+              "scope_id": "ex-02-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-02-c4",
+              "scope_id": "ex-02-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-02-c5",
+              "scope_id": "ex-02-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-02-c6",
+              "scope_id": "ex-02-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  10,
+                  19
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-02-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-02-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-02-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-02-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-02-a1",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-02-q2",
+              "stage": 2,
+              "question": "Why is \"We\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-02-a2",
+                  "text": "\"We\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-02-b2",
+                  "text": "\"We\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-02-x2",
+                  "text": "\"We\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-02-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-02-q3",
+              "stage": 3,
+              "question": "Why is this a Compound Sentence?",
+              "choices": [
+                {
+                  "id": "ex-02-a3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-02-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-02-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-02-a3",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-3",
+      "exercises": [
+        {
+          "exercise_id": "ex-03",
+          "sentence": "Although the deadline is approaching, I would appreciate an extension for submitting my research paper.",
+          "tokens": [
+            {
+              "id": "ex-03-t-001",
+              "text": "Although",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "id": "ex-03-t-002",
+              "text": "the",
+              "start": 9,
+              "end": 12
+            },
+            {
+              "id": "ex-03-t-003",
+              "text": "deadline",
+              "start": 13,
+              "end": 21
+            },
+            {
+              "id": "ex-03-t-004",
+              "text": "is",
+              "start": 22,
+              "end": 24
+            },
+            {
+              "id": "ex-03-t-005",
+              "text": "approaching",
+              "start": 25,
+              "end": 36
+            },
+            {
+              "id": "ex-03-t-006",
+              "text": ",",
+              "start": 36,
+              "end": 37
+            },
+            {
+              "id": "ex-03-t-007",
+              "text": "I",
+              "start": 38,
+              "end": 39
+            },
+            {
+              "id": "ex-03-t-008",
+              "text": "would",
+              "start": 40,
+              "end": 45
+            },
+            {
+              "id": "ex-03-t-009",
+              "text": "appreciate",
+              "start": 46,
+              "end": 56
+            },
+            {
+              "id": "ex-03-t-010",
+              "text": "an",
+              "start": 57,
+              "end": 59
+            },
+            {
+              "id": "ex-03-t-011",
+              "text": "extension",
+              "start": 60,
+              "end": 69
+            },
+            {
+              "id": "ex-03-t-012",
+              "text": "for",
+              "start": 70,
+              "end": 73
+            },
+            {
+              "id": "ex-03-t-013",
+              "text": "submitting",
+              "start": 74,
+              "end": 84
+            },
+            {
+              "id": "ex-03-t-014",
+              "text": "my",
+              "start": 85,
+              "end": 87
+            },
+            {
+              "id": "ex-03-t-015",
+              "text": "research",
+              "start": 88,
+              "end": 96
+            },
+            {
+              "id": "ex-03-t-016",
+              "text": "paper",
+              "start": 97,
+              "end": 102
+            },
+            {
+              "id": "ex-03-t-017",
+              "text": ".",
+              "start": 102,
+              "end": 103
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-03-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-03-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  6,
+                  16
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "complex",
+          "components": [
+            {
+              "id": "ex-03-c1",
+              "scope_id": "ex-03-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-03-c2",
+              "scope_id": "ex-03-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  3,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-03-c3",
+              "scope_id": "ex-03-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  6,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-03-c4",
+              "scope_id": "ex-03-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  7,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-03-c5",
+              "scope_id": "ex-03-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  9,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-03-c6",
+              "scope_id": "ex-03-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  11,
+                  16
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-03-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-03-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-03-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-03-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-03-a1",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-03-q2",
+              "stage": 2,
+              "question": "Why is \"the deadline\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-03-a2",
+                  "text": "\"the deadline\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-03-b2",
+                  "text": "\"the deadline\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-03-x2",
+                  "text": "\"the deadline\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-03-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-03-q3",
+              "stage": 3,
+              "question": "Why is this a Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-03-a3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                },
+                {
+                  "id": "ex-03-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-03-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-03-a3",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-4",
+      "exercises": [
+        {
+          "exercise_id": "ex-04",
+          "sentence": "I would like to borrow the projector for our class presentation, and I promise to return it immediately after the activity.",
+          "tokens": [
+            {
+              "id": "ex-04-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-04-t-002",
+              "text": "would",
+              "start": 2,
+              "end": 7
+            },
+            {
+              "id": "ex-04-t-003",
+              "text": "like",
+              "start": 8,
+              "end": 12
+            },
+            {
+              "id": "ex-04-t-004",
+              "text": "to",
+              "start": 13,
+              "end": 15
+            },
+            {
+              "id": "ex-04-t-005",
+              "text": "borrow",
+              "start": 16,
+              "end": 22
+            },
+            {
+              "id": "ex-04-t-006",
+              "text": "the",
+              "start": 23,
+              "end": 26
+            },
+            {
+              "id": "ex-04-t-007",
+              "text": "projector",
+              "start": 27,
+              "end": 36
+            },
+            {
+              "id": "ex-04-t-008",
+              "text": "for",
+              "start": 37,
+              "end": 40
+            },
+            {
+              "id": "ex-04-t-009",
+              "text": "our",
+              "start": 41,
+              "end": 44
+            },
+            {
+              "id": "ex-04-t-010",
+              "text": "class",
+              "start": 45,
+              "end": 50
+            },
+            {
+              "id": "ex-04-t-011",
+              "text": "presentation",
+              "start": 51,
+              "end": 63
+            },
+            {
+              "id": "ex-04-t-012",
+              "text": ",",
+              "start": 63,
+              "end": 64
+            },
+            {
+              "id": "ex-04-t-013",
+              "text": "and",
+              "start": 65,
+              "end": 68
+            },
+            {
+              "id": "ex-04-t-014",
+              "text": "I",
+              "start": 69,
+              "end": 70
+            },
+            {
+              "id": "ex-04-t-015",
+              "text": "promise",
+              "start": 71,
+              "end": 78
+            },
+            {
+              "id": "ex-04-t-016",
+              "text": "to",
+              "start": 79,
+              "end": 81
+            },
+            {
+              "id": "ex-04-t-017",
+              "text": "return",
+              "start": 82,
+              "end": 88
+            },
+            {
+              "id": "ex-04-t-018",
+              "text": "it",
+              "start": 89,
+              "end": 91
+            },
+            {
+              "id": "ex-04-t-019",
+              "text": "immediately",
+              "start": 92,
+              "end": 103
+            },
+            {
+              "id": "ex-04-t-020",
+              "text": "after",
+              "start": 104,
+              "end": 109
+            },
+            {
+              "id": "ex-04-t-021",
+              "text": "the",
+              "start": 110,
+              "end": 113
+            },
+            {
+              "id": "ex-04-t-022",
+              "text": "activity",
+              "start": 114,
+              "end": 122
+            },
+            {
+              "id": "ex-04-t-023",
+              "text": ".",
+              "start": 122,
+              "end": 123
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-04-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-04-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  13,
+                  22
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "compound",
+          "components": [
+            {
+              "id": "ex-04-c1",
+              "scope_id": "ex-04-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-04-c2",
+              "scope_id": "ex-04-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-04-c3",
+              "scope_id": "ex-04-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  3,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-04-c4",
+              "scope_id": "ex-04-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  13,
+                  14
+                ]
+              ]
+            },
+            {
+              "id": "ex-04-c5",
+              "scope_id": "ex-04-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  14,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-04-c6",
+              "scope_id": "ex-04-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  15,
+                  22
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-04-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-04-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-04-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-04-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-04-a1",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-04-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-04-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-04-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-04-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-04-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-04-q3",
+              "stage": 3,
+              "question": "Why is this a Compound Sentence?",
+              "choices": [
+                {
+                  "id": "ex-04-a3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-04-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-04-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-04-a3",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-5",
+      "exercises": [
+        {
+          "exercise_id": "ex-05",
+          "sentence": "Since our classroom lacks sufficient learning materials, we are requesting additional books from the school administration, and we hope that our request will receive favorable consideration.",
+          "tokens": [
+            {
+              "id": "ex-05-t-001",
+              "text": "Since",
+              "start": 0,
+              "end": 5
+            },
+            {
+              "id": "ex-05-t-002",
+              "text": "our",
+              "start": 6,
+              "end": 9
+            },
+            {
+              "id": "ex-05-t-003",
+              "text": "classroom",
+              "start": 10,
+              "end": 19
+            },
+            {
+              "id": "ex-05-t-004",
+              "text": "lacks",
+              "start": 20,
+              "end": 25
+            },
+            {
+              "id": "ex-05-t-005",
+              "text": "sufficient",
+              "start": 26,
+              "end": 36
+            },
+            {
+              "id": "ex-05-t-006",
+              "text": "learning",
+              "start": 37,
+              "end": 45
+            },
+            {
+              "id": "ex-05-t-007",
+              "text": "materials",
+              "start": 46,
+              "end": 55
+            },
+            {
+              "id": "ex-05-t-008",
+              "text": ",",
+              "start": 55,
+              "end": 56
+            },
+            {
+              "id": "ex-05-t-009",
+              "text": "we",
+              "start": 57,
+              "end": 59
+            },
+            {
+              "id": "ex-05-t-010",
+              "text": "are",
+              "start": 60,
+              "end": 63
+            },
+            {
+              "id": "ex-05-t-011",
+              "text": "requesting",
+              "start": 64,
+              "end": 74
+            },
+            {
+              "id": "ex-05-t-012",
+              "text": "additional",
+              "start": 75,
+              "end": 85
+            },
+            {
+              "id": "ex-05-t-013",
+              "text": "books",
+              "start": 86,
+              "end": 91
+            },
+            {
+              "id": "ex-05-t-014",
+              "text": "from",
+              "start": 92,
+              "end": 96
+            },
+            {
+              "id": "ex-05-t-015",
+              "text": "the",
+              "start": 97,
+              "end": 100
+            },
+            {
+              "id": "ex-05-t-016",
+              "text": "school",
+              "start": 101,
+              "end": 107
+            },
+            {
+              "id": "ex-05-t-017",
+              "text": "administration",
+              "start": 108,
+              "end": 122
+            },
+            {
+              "id": "ex-05-t-018",
+              "text": ",",
+              "start": 122,
+              "end": 123
+            },
+            {
+              "id": "ex-05-t-019",
+              "text": "and",
+              "start": 124,
+              "end": 127
+            },
+            {
+              "id": "ex-05-t-020",
+              "text": "we",
+              "start": 128,
+              "end": 130
+            },
+            {
+              "id": "ex-05-t-021",
+              "text": "hope",
+              "start": 131,
+              "end": 135
+            },
+            {
+              "id": "ex-05-t-022",
+              "text": "that",
+              "start": 136,
+              "end": 140
+            },
+            {
+              "id": "ex-05-t-023",
+              "text": "our",
+              "start": 141,
+              "end": 144
+            },
+            {
+              "id": "ex-05-t-024",
+              "text": "request",
+              "start": 145,
+              "end": 152
+            },
+            {
+              "id": "ex-05-t-025",
+              "text": "will",
+              "start": 153,
+              "end": 157
+            },
+            {
+              "id": "ex-05-t-026",
+              "text": "receive",
+              "start": 158,
+              "end": 165
+            },
+            {
+              "id": "ex-05-t-027",
+              "text": "favorable",
+              "start": 166,
+              "end": 175
+            },
+            {
+              "id": "ex-05-t-028",
+              "text": "consideration",
+              "start": 176,
+              "end": 189
+            },
+            {
+              "id": "ex-05-t-029",
+              "text": ".",
+              "start": 189,
+              "end": 190
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-05-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  17
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-s3",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  19,
+                  28
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-s4",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  21,
+                  28
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-05-c1",
+              "scope_id": "ex-05-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c2",
+              "scope_id": "ex-05-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c3",
+              "scope_id": "ex-05-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  4,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c4",
+              "scope_id": "ex-05-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c5",
+              "scope_id": "ex-05-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  9,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c6",
+              "scope_id": "ex-05-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  11,
+                  13
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c7",
+              "scope_id": "ex-05-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  13,
+                  17
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c8",
+              "scope_id": "ex-05-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  19,
+                  20
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c9",
+              "scope_id": "ex-05-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  20,
+                  21
+                ]
+              ]
+            },
+            {
+              "id": "ex-05-c10",
+              "scope_id": "ex-05-s4",
+              "role": "O",
+              "ranges": [
+                [
+                  21,
+                  28
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-05-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-05-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-05-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-05-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-05-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-05-q2",
+              "stage": 2,
+              "question": "Why is \"our classroom\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-05-a2",
+                  "text": "\"our classroom\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-05-b2",
+                  "text": "\"our classroom\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-05-x2",
+                  "text": "\"our classroom\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-05-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-05-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-05-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-05-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-05-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-05-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-6",
+      "exercises": [
+        {
+          "exercise_id": "ex-06",
+          "sentence": "I am interested in learning more about your institution's scholarship program.",
+          "tokens": [
+            {
+              "id": "ex-06-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-06-t-002",
+              "text": "am",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "id": "ex-06-t-003",
+              "text": "interested",
+              "start": 5,
+              "end": 15
+            },
+            {
+              "id": "ex-06-t-004",
+              "text": "in",
+              "start": 16,
+              "end": 18
+            },
+            {
+              "id": "ex-06-t-005",
+              "text": "learning",
+              "start": 19,
+              "end": 27
+            },
+            {
+              "id": "ex-06-t-006",
+              "text": "more",
+              "start": 28,
+              "end": 32
+            },
+            {
+              "id": "ex-06-t-007",
+              "text": "about",
+              "start": 33,
+              "end": 38
+            },
+            {
+              "id": "ex-06-t-008",
+              "text": "your",
+              "start": 39,
+              "end": 43
+            },
+            {
+              "id": "ex-06-t-009",
+              "text": "institution's",
+              "start": 44,
+              "end": 57
+            },
+            {
+              "id": "ex-06-t-010",
+              "text": "scholarship",
+              "start": 58,
+              "end": 69
+            },
+            {
+              "id": "ex-06-t-011",
+              "text": "program",
+              "start": 70,
+              "end": 77
+            },
+            {
+              "id": "ex-06-t-012",
+              "text": ".",
+              "start": 77,
+              "end": 78
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-06-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  11
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-06-c1",
+              "scope_id": "ex-06-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-06-c2",
+              "scope_id": "ex-06-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-06-c3",
+              "scope_id": "ex-06-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-06-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-06-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-06-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-06-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-06-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-06-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-06-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-06-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-06-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-06-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-06-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-06-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-06-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-06-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-06-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-7",
+      "exercises": [
+        {
+          "exercise_id": "ex-07",
+          "sentence": "Could you please provide information about the admission requirements and application deadlines?",
+          "tokens": [
+            {
+              "id": "ex-07-t-001",
+              "text": "Could",
+              "start": 0,
+              "end": 5
+            },
+            {
+              "id": "ex-07-t-002",
+              "text": "you",
+              "start": 6,
+              "end": 9
+            },
+            {
+              "id": "ex-07-t-003",
+              "text": "please",
+              "start": 10,
+              "end": 16
+            },
+            {
+              "id": "ex-07-t-004",
+              "text": "provide",
+              "start": 17,
+              "end": 24
+            },
+            {
+              "id": "ex-07-t-005",
+              "text": "information",
+              "start": 25,
+              "end": 36
+            },
+            {
+              "id": "ex-07-t-006",
+              "text": "about",
+              "start": 37,
+              "end": 42
+            },
+            {
+              "id": "ex-07-t-007",
+              "text": "the",
+              "start": 43,
+              "end": 46
+            },
+            {
+              "id": "ex-07-t-008",
+              "text": "admission",
+              "start": 47,
+              "end": 56
+            },
+            {
+              "id": "ex-07-t-009",
+              "text": "requirements",
+              "start": 57,
+              "end": 69
+            },
+            {
+              "id": "ex-07-t-010",
+              "text": "and",
+              "start": 70,
+              "end": 73
+            },
+            {
+              "id": "ex-07-t-011",
+              "text": "application",
+              "start": 74,
+              "end": 85
+            },
+            {
+              "id": "ex-07-t-012",
+              "text": "deadlines",
+              "start": 86,
+              "end": 95
+            },
+            {
+              "id": "ex-07-t-013",
+              "text": "?",
+              "start": 95,
+              "end": 96
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-07-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  12
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-07-c1",
+              "scope_id": "ex-07-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-07-c2",
+              "scope_id": "ex-07-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-07-c3",
+              "scope_id": "ex-07-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-07-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-07-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-07-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-07-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-07-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-07-q2",
+              "stage": 2,
+              "question": "Why is \"you\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-07-a2",
+                  "text": "\"you\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-07-b2",
+                  "text": "\"you\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-07-x2",
+                  "text": "\"you\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-07-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-07-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-07-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-07-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-07-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-07-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-8",
+      "exercises": [
+        {
+          "exercise_id": "ex-08",
+          "sentence": "I would like to know whether the program offers financial assistance because I am interested in pursuing my studies at your institution.",
+          "tokens": [
+            {
+              "id": "ex-08-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-08-t-002",
+              "text": "would",
+              "start": 2,
+              "end": 7
+            },
+            {
+              "id": "ex-08-t-003",
+              "text": "like",
+              "start": 8,
+              "end": 12
+            },
+            {
+              "id": "ex-08-t-004",
+              "text": "to",
+              "start": 13,
+              "end": 15
+            },
+            {
+              "id": "ex-08-t-005",
+              "text": "know",
+              "start": 16,
+              "end": 20
+            },
+            {
+              "id": "ex-08-t-006",
+              "text": "whether",
+              "start": 21,
+              "end": 28
+            },
+            {
+              "id": "ex-08-t-007",
+              "text": "the",
+              "start": 29,
+              "end": 32
+            },
+            {
+              "id": "ex-08-t-008",
+              "text": "program",
+              "start": 33,
+              "end": 40
+            },
+            {
+              "id": "ex-08-t-009",
+              "text": "offers",
+              "start": 41,
+              "end": 47
+            },
+            {
+              "id": "ex-08-t-010",
+              "text": "financial",
+              "start": 48,
+              "end": 57
+            },
+            {
+              "id": "ex-08-t-011",
+              "text": "assistance",
+              "start": 58,
+              "end": 68
+            },
+            {
+              "id": "ex-08-t-012",
+              "text": "because",
+              "start": 69,
+              "end": 76
+            },
+            {
+              "id": "ex-08-t-013",
+              "text": "I",
+              "start": 77,
+              "end": 78
+            },
+            {
+              "id": "ex-08-t-014",
+              "text": "am",
+              "start": 79,
+              "end": 81
+            },
+            {
+              "id": "ex-08-t-015",
+              "text": "interested",
+              "start": 82,
+              "end": 92
+            },
+            {
+              "id": "ex-08-t-016",
+              "text": "in",
+              "start": 93,
+              "end": 95
+            },
+            {
+              "id": "ex-08-t-017",
+              "text": "pursuing",
+              "start": 96,
+              "end": 104
+            },
+            {
+              "id": "ex-08-t-018",
+              "text": "my",
+              "start": 105,
+              "end": 107
+            },
+            {
+              "id": "ex-08-t-019",
+              "text": "studies",
+              "start": 108,
+              "end": 115
+            },
+            {
+              "id": "ex-08-t-020",
+              "text": "at",
+              "start": 116,
+              "end": 118
+            },
+            {
+              "id": "ex-08-t-021",
+              "text": "your",
+              "start": 119,
+              "end": 123
+            },
+            {
+              "id": "ex-08-t-022",
+              "text": "institution",
+              "start": 124,
+              "end": 135
+            },
+            {
+              "id": "ex-08-t-023",
+              "text": ".",
+              "start": 135,
+              "end": 136
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-08-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-s2",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  5,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-s3",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  11,
+                  22
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "complex",
+          "components": [
+            {
+              "id": "ex-08-c1",
+              "scope_id": "ex-08-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c2",
+              "scope_id": "ex-08-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c3",
+              "scope_id": "ex-08-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  3,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c4",
+              "scope_id": "ex-08-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  6,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c5",
+              "scope_id": "ex-08-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c6",
+              "scope_id": "ex-08-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  9,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c7",
+              "scope_id": "ex-08-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  12,
+                  13
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c8",
+              "scope_id": "ex-08-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  13,
+                  14
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c9",
+              "scope_id": "ex-08-s3",
+              "role": "C",
+              "ranges": [
+                [
+                  14,
+                  15
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-08-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-08-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-08-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-08-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-08-a1",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-08-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-08-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-08-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-08-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-08-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-08-q3",
+              "stage": 3,
+              "question": "Why is this a Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-08-a3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                },
+                {
+                  "id": "ex-08-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-08-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-08-a3",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-9",
+      "exercises": [
+        {
+          "exercise_id": "ex-09",
+          "sentence": "Your organization offers several training programs, but I would like to know which courses are available for senior high school graduates.",
+          "tokens": [
+            {
+              "id": "ex-09-t-001",
+              "text": "Your",
+              "start": 0,
+              "end": 4
+            },
+            {
+              "id": "ex-09-t-002",
+              "text": "organization",
+              "start": 5,
+              "end": 17
+            },
+            {
+              "id": "ex-09-t-003",
+              "text": "offers",
+              "start": 18,
+              "end": 24
+            },
+            {
+              "id": "ex-09-t-004",
+              "text": "several",
+              "start": 25,
+              "end": 32
+            },
+            {
+              "id": "ex-09-t-005",
+              "text": "training",
+              "start": 33,
+              "end": 41
+            },
+            {
+              "id": "ex-09-t-006",
+              "text": "programs",
+              "start": 42,
+              "end": 50
+            },
+            {
+              "id": "ex-09-t-007",
+              "text": ",",
+              "start": 50,
+              "end": 51
+            },
+            {
+              "id": "ex-09-t-008",
+              "text": "but",
+              "start": 52,
+              "end": 55
+            },
+            {
+              "id": "ex-09-t-009",
+              "text": "I",
+              "start": 56,
+              "end": 57
+            },
+            {
+              "id": "ex-09-t-010",
+              "text": "would",
+              "start": 58,
+              "end": 63
+            },
+            {
+              "id": "ex-09-t-011",
+              "text": "like",
+              "start": 64,
+              "end": 68
+            },
+            {
+              "id": "ex-09-t-012",
+              "text": "to",
+              "start": 69,
+              "end": 71
+            },
+            {
+              "id": "ex-09-t-013",
+              "text": "know",
+              "start": 72,
+              "end": 76
+            },
+            {
+              "id": "ex-09-t-014",
+              "text": "which",
+              "start": 77,
+              "end": 82
+            },
+            {
+              "id": "ex-09-t-015",
+              "text": "courses",
+              "start": 83,
+              "end": 90
+            },
+            {
+              "id": "ex-09-t-016",
+              "text": "are",
+              "start": 91,
+              "end": 94
+            },
+            {
+              "id": "ex-09-t-017",
+              "text": "available",
+              "start": 95,
+              "end": 104
+            },
+            {
+              "id": "ex-09-t-018",
+              "text": "for",
+              "start": 105,
+              "end": 108
+            },
+            {
+              "id": "ex-09-t-019",
+              "text": "senior",
+              "start": 109,
+              "end": 115
+            },
+            {
+              "id": "ex-09-t-020",
+              "text": "high",
+              "start": 116,
+              "end": 120
+            },
+            {
+              "id": "ex-09-t-021",
+              "text": "school",
+              "start": 121,
+              "end": 127
+            },
+            {
+              "id": "ex-09-t-022",
+              "text": "graduates",
+              "start": 128,
+              "end": 137
+            },
+            {
+              "id": "ex-09-t-023",
+              "text": ".",
+              "start": 137,
+              "end": 138
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-09-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-s3",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  13,
+                  22
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-09-c1",
+              "scope_id": "ex-09-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c2",
+              "scope_id": "ex-09-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c3",
+              "scope_id": "ex-09-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  3,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c4",
+              "scope_id": "ex-09-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c5",
+              "scope_id": "ex-09-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  9,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c6",
+              "scope_id": "ex-09-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  11,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c7",
+              "scope_id": "ex-09-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  13,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c8",
+              "scope_id": "ex-09-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  15,
+                  16
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c9",
+              "scope_id": "ex-09-s3",
+              "role": "C",
+              "ranges": [
+                [
+                  16,
+                  17
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c10",
+              "scope_id": "ex-09-s3",
+              "role": "A",
+              "ranges": [
+                [
+                  17,
+                  22
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-09-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-09-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-09-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-09-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-09-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-09-q2",
+              "stage": 2,
+              "question": "Why is \"Your organization\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-09-a2",
+                  "text": "\"Your organization\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-09-b2",
+                  "text": "\"Your organization\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-09-x2",
+                  "text": "\"Your organization\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-09-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-09-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-09-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-09-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-09-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-09-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-10",
+      "exercises": [
+        {
+          "exercise_id": "ex-10",
+          "sentence": "Although I have already visited your website, I still have questions about the enrollment process, and I would appreciate it if you could provide further clarification.",
+          "tokens": [
+            {
+              "id": "ex-10-t-001",
+              "text": "Although",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "id": "ex-10-t-002",
+              "text": "I",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "ex-10-t-003",
+              "text": "have",
+              "start": 11,
+              "end": 15
+            },
+            {
+              "id": "ex-10-t-004",
+              "text": "already",
+              "start": 16,
+              "end": 23
+            },
+            {
+              "id": "ex-10-t-005",
+              "text": "visited",
+              "start": 24,
+              "end": 31
+            },
+            {
+              "id": "ex-10-t-006",
+              "text": "your",
+              "start": 32,
+              "end": 36
+            },
+            {
+              "id": "ex-10-t-007",
+              "text": "website",
+              "start": 37,
+              "end": 44
+            },
+            {
+              "id": "ex-10-t-008",
+              "text": ",",
+              "start": 44,
+              "end": 45
+            },
+            {
+              "id": "ex-10-t-009",
+              "text": "I",
+              "start": 46,
+              "end": 47
+            },
+            {
+              "id": "ex-10-t-010",
+              "text": "still",
+              "start": 48,
+              "end": 53
+            },
+            {
+              "id": "ex-10-t-011",
+              "text": "have",
+              "start": 54,
+              "end": 58
+            },
+            {
+              "id": "ex-10-t-012",
+              "text": "questions",
+              "start": 59,
+              "end": 68
+            },
+            {
+              "id": "ex-10-t-013",
+              "text": "about",
+              "start": 69,
+              "end": 74
+            },
+            {
+              "id": "ex-10-t-014",
+              "text": "the",
+              "start": 75,
+              "end": 78
+            },
+            {
+              "id": "ex-10-t-015",
+              "text": "enrollment",
+              "start": 79,
+              "end": 89
+            },
+            {
+              "id": "ex-10-t-016",
+              "text": "process",
+              "start": 90,
+              "end": 97
+            },
+            {
+              "id": "ex-10-t-017",
+              "text": ",",
+              "start": 97,
+              "end": 98
+            },
+            {
+              "id": "ex-10-t-018",
+              "text": "and",
+              "start": 99,
+              "end": 102
+            },
+            {
+              "id": "ex-10-t-019",
+              "text": "I",
+              "start": 103,
+              "end": 104
+            },
+            {
+              "id": "ex-10-t-020",
+              "text": "would",
+              "start": 105,
+              "end": 110
+            },
+            {
+              "id": "ex-10-t-021",
+              "text": "appreciate",
+              "start": 111,
+              "end": 121
+            },
+            {
+              "id": "ex-10-t-022",
+              "text": "it",
+              "start": 122,
+              "end": 124
+            },
+            {
+              "id": "ex-10-t-023",
+              "text": "if",
+              "start": 125,
+              "end": 127
+            },
+            {
+              "id": "ex-10-t-024",
+              "text": "you",
+              "start": 128,
+              "end": 131
+            },
+            {
+              "id": "ex-10-t-025",
+              "text": "could",
+              "start": 132,
+              "end": 137
+            },
+            {
+              "id": "ex-10-t-026",
+              "text": "provide",
+              "start": 138,
+              "end": 145
+            },
+            {
+              "id": "ex-10-t-027",
+              "text": "further",
+              "start": 146,
+              "end": 153
+            },
+            {
+              "id": "ex-10-t-028",
+              "text": "clarification",
+              "start": 154,
+              "end": 167
+            },
+            {
+              "id": "ex-10-t-029",
+              "text": ".",
+              "start": 167,
+              "end": 168
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-10-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  16
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-s3",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  18,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-s4",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  22,
+                  28
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-10-c1",
+              "scope_id": "ex-10-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c2",
+              "scope_id": "ex-10-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c3",
+              "scope_id": "ex-10-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  5,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c4",
+              "scope_id": "ex-10-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c5",
+              "scope_id": "ex-10-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c6",
+              "scope_id": "ex-10-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  10,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c7",
+              "scope_id": "ex-10-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  11,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c8",
+              "scope_id": "ex-10-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  9,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c9",
+              "scope_id": "ex-10-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  18,
+                  19
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c10",
+              "scope_id": "ex-10-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  19,
+                  21
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c11",
+              "scope_id": "ex-10-s3",
+              "role": "O",
+              "ranges": [
+                [
+                  21,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c12",
+              "scope_id": "ex-10-s4",
+              "role": "S",
+              "ranges": [
+                [
+                  23,
+                  24
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c13",
+              "scope_id": "ex-10-s4",
+              "role": "V",
+              "ranges": [
+                [
+                  24,
+                  26
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c14",
+              "scope_id": "ex-10-s4",
+              "role": "O",
+              "ranges": [
+                [
+                  26,
+                  28
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-10-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-10-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-10-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-10-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-10-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-10-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-10-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-10-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-10-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-10-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-10-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-10-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-10-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-10-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-10-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-11",
+      "exercises": [
+        {
+          "exercise_id": "ex-11",
+          "sentence": "I am writing to express my dissatisfaction with the damaged learning materials delivered to our classroom.",
+          "tokens": [
+            {
+              "id": "ex-11-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-11-t-002",
+              "text": "am",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "id": "ex-11-t-003",
+              "text": "writing",
+              "start": 5,
+              "end": 12
+            },
+            {
+              "id": "ex-11-t-004",
+              "text": "to",
+              "start": 13,
+              "end": 15
+            },
+            {
+              "id": "ex-11-t-005",
+              "text": "express",
+              "start": 16,
+              "end": 23
+            },
+            {
+              "id": "ex-11-t-006",
+              "text": "my",
+              "start": 24,
+              "end": 26
+            },
+            {
+              "id": "ex-11-t-007",
+              "text": "dissatisfaction",
+              "start": 27,
+              "end": 42
+            },
+            {
+              "id": "ex-11-t-008",
+              "text": "with",
+              "start": 43,
+              "end": 47
+            },
+            {
+              "id": "ex-11-t-009",
+              "text": "the",
+              "start": 48,
+              "end": 51
+            },
+            {
+              "id": "ex-11-t-010",
+              "text": "damaged",
+              "start": 52,
+              "end": 59
+            },
+            {
+              "id": "ex-11-t-011",
+              "text": "learning",
+              "start": 60,
+              "end": 68
+            },
+            {
+              "id": "ex-11-t-012",
+              "text": "materials",
+              "start": 69,
+              "end": 78
+            },
+            {
+              "id": "ex-11-t-013",
+              "text": "delivered",
+              "start": 79,
+              "end": 88
+            },
+            {
+              "id": "ex-11-t-014",
+              "text": "to",
+              "start": 89,
+              "end": 91
+            },
+            {
+              "id": "ex-11-t-015",
+              "text": "our",
+              "start": 92,
+              "end": 95
+            },
+            {
+              "id": "ex-11-t-016",
+              "text": "classroom",
+              "start": 96,
+              "end": 105
+            },
+            {
+              "id": "ex-11-t-017",
+              "text": ".",
+              "start": 105,
+              "end": 106
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-11-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  16
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-11-c1",
+              "scope_id": "ex-11-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-11-c2",
+              "scope_id": "ex-11-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-11-c3",
+              "scope_id": "ex-11-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  16
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-11-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-11-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-11-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-11-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-11-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-11-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-11-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-11-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-11-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-11-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-11-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-11-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-11-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-11-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-11-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-12",
+      "exercises": [
+        {
+          "exercise_id": "ex-12",
+          "sentence": "The package arrived late, and several items were missing from the order.",
+          "tokens": [
+            {
+              "id": "ex-12-t-001",
+              "text": "The",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "id": "ex-12-t-002",
+              "text": "package",
+              "start": 4,
+              "end": 11
+            },
+            {
+              "id": "ex-12-t-003",
+              "text": "arrived",
+              "start": 12,
+              "end": 19
+            },
+            {
+              "id": "ex-12-t-004",
+              "text": "late",
+              "start": 20,
+              "end": 24
+            },
+            {
+              "id": "ex-12-t-005",
+              "text": ",",
+              "start": 24,
+              "end": 25
+            },
+            {
+              "id": "ex-12-t-006",
+              "text": "and",
+              "start": 26,
+              "end": 29
+            },
+            {
+              "id": "ex-12-t-007",
+              "text": "several",
+              "start": 30,
+              "end": 37
+            },
+            {
+              "id": "ex-12-t-008",
+              "text": "items",
+              "start": 38,
+              "end": 43
+            },
+            {
+              "id": "ex-12-t-009",
+              "text": "were",
+              "start": 44,
+              "end": 48
+            },
+            {
+              "id": "ex-12-t-010",
+              "text": "missing",
+              "start": 49,
+              "end": 56
+            },
+            {
+              "id": "ex-12-t-011",
+              "text": "from",
+              "start": 57,
+              "end": 61
+            },
+            {
+              "id": "ex-12-t-012",
+              "text": "the",
+              "start": 62,
+              "end": 65
+            },
+            {
+              "id": "ex-12-t-013",
+              "text": "order",
+              "start": 66,
+              "end": 71
+            },
+            {
+              "id": "ex-12-t-014",
+              "text": ".",
+              "start": 71,
+              "end": 72
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-12-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  6,
+                  13
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "compound",
+          "components": [
+            {
+              "id": "ex-12-c1",
+              "scope_id": "ex-12-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-c2",
+              "scope_id": "ex-12-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-c3",
+              "scope_id": "ex-12-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-c4",
+              "scope_id": "ex-12-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  6,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-c5",
+              "scope_id": "ex-12-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-c6",
+              "scope_id": "ex-12-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  9,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-12-c7",
+              "scope_id": "ex-12-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  10,
+                  13
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-12-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-12-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-12-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-12-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-12-a1",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-12-q2",
+              "stage": 2,
+              "question": "Why is \"The package\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-12-a2",
+                  "text": "\"The package\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-12-b2",
+                  "text": "\"The package\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-12-x2",
+                  "text": "\"The package\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-12-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-12-q3",
+              "stage": 3,
+              "question": "Why is this a Compound Sentence?",
+              "choices": [
+                {
+                  "id": "ex-12-a3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-12-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-12-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-12-a3",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-13",
+      "exercises": [
+        {
+          "exercise_id": "ex-13",
+          "sentence": "Because the equipment was defective, we were unable to use it during our scheduled classroom activity.",
+          "tokens": [
+            {
+              "id": "ex-13-t-001",
+              "text": "Because",
+              "start": 0,
+              "end": 7
+            },
+            {
+              "id": "ex-13-t-002",
+              "text": "the",
+              "start": 8,
+              "end": 11
+            },
+            {
+              "id": "ex-13-t-003",
+              "text": "equipment",
+              "start": 12,
+              "end": 21
+            },
+            {
+              "id": "ex-13-t-004",
+              "text": "was",
+              "start": 22,
+              "end": 25
+            },
+            {
+              "id": "ex-13-t-005",
+              "text": "defective",
+              "start": 26,
+              "end": 35
+            },
+            {
+              "id": "ex-13-t-006",
+              "text": ",",
+              "start": 35,
+              "end": 36
+            },
+            {
+              "id": "ex-13-t-007",
+              "text": "we",
+              "start": 37,
+              "end": 39
+            },
+            {
+              "id": "ex-13-t-008",
+              "text": "were",
+              "start": 40,
+              "end": 44
+            },
+            {
+              "id": "ex-13-t-009",
+              "text": "unable",
+              "start": 45,
+              "end": 51
+            },
+            {
+              "id": "ex-13-t-010",
+              "text": "to",
+              "start": 52,
+              "end": 54
+            },
+            {
+              "id": "ex-13-t-011",
+              "text": "use",
+              "start": 55,
+              "end": 58
+            },
+            {
+              "id": "ex-13-t-012",
+              "text": "it",
+              "start": 59,
+              "end": 61
+            },
+            {
+              "id": "ex-13-t-013",
+              "text": "during",
+              "start": 62,
+              "end": 68
+            },
+            {
+              "id": "ex-13-t-014",
+              "text": "our",
+              "start": 69,
+              "end": 72
+            },
+            {
+              "id": "ex-13-t-015",
+              "text": "scheduled",
+              "start": 73,
+              "end": 82
+            },
+            {
+              "id": "ex-13-t-016",
+              "text": "classroom",
+              "start": 83,
+              "end": 92
+            },
+            {
+              "id": "ex-13-t-017",
+              "text": "activity",
+              "start": 93,
+              "end": 101
+            },
+            {
+              "id": "ex-13-t-018",
+              "text": ".",
+              "start": 101,
+              "end": 102
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-13-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-13-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  6,
+                  17
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "complex",
+          "components": [
+            {
+              "id": "ex-13-c1",
+              "scope_id": "ex-13-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-13-c2",
+              "scope_id": "ex-13-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-13-c3",
+              "scope_id": "ex-13-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-13-c4",
+              "scope_id": "ex-13-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  6,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-13-c5",
+              "scope_id": "ex-13-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-13-c6",
+              "scope_id": "ex-13-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-13-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-13-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-13-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-13-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-13-a1",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-13-q2",
+              "stage": 2,
+              "question": "Why is \"the equipment\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-13-a2",
+                  "text": "\"the equipment\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-13-b2",
+                  "text": "\"the equipment\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-13-x2",
+                  "text": "\"the equipment\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-13-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-13-q3",
+              "stage": 3,
+              "question": "Why is this a Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-13-a3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                },
+                {
+                  "id": "ex-13-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-13-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-13-a3",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-14",
+      "exercises": [
+        {
+          "exercise_id": "ex-14",
+          "sentence": "I reported the issue last week, but I have not received any response from your customer service department.",
+          "tokens": [
+            {
+              "id": "ex-14-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-14-t-002",
+              "text": "reported",
+              "start": 2,
+              "end": 10
+            },
+            {
+              "id": "ex-14-t-003",
+              "text": "the",
+              "start": 11,
+              "end": 14
+            },
+            {
+              "id": "ex-14-t-004",
+              "text": "issue",
+              "start": 15,
+              "end": 20
+            },
+            {
+              "id": "ex-14-t-005",
+              "text": "last",
+              "start": 21,
+              "end": 25
+            },
+            {
+              "id": "ex-14-t-006",
+              "text": "week",
+              "start": 26,
+              "end": 30
+            },
+            {
+              "id": "ex-14-t-007",
+              "text": ",",
+              "start": 30,
+              "end": 31
+            },
+            {
+              "id": "ex-14-t-008",
+              "text": "but",
+              "start": 32,
+              "end": 35
+            },
+            {
+              "id": "ex-14-t-009",
+              "text": "I",
+              "start": 36,
+              "end": 37
+            },
+            {
+              "id": "ex-14-t-010",
+              "text": "have",
+              "start": 38,
+              "end": 42
+            },
+            {
+              "id": "ex-14-t-011",
+              "text": "not",
+              "start": 43,
+              "end": 46
+            },
+            {
+              "id": "ex-14-t-012",
+              "text": "received",
+              "start": 47,
+              "end": 55
+            },
+            {
+              "id": "ex-14-t-013",
+              "text": "any",
+              "start": 56,
+              "end": 59
+            },
+            {
+              "id": "ex-14-t-014",
+              "text": "response",
+              "start": 60,
+              "end": 68
+            },
+            {
+              "id": "ex-14-t-015",
+              "text": "from",
+              "start": 69,
+              "end": 73
+            },
+            {
+              "id": "ex-14-t-016",
+              "text": "your",
+              "start": 74,
+              "end": 78
+            },
+            {
+              "id": "ex-14-t-017",
+              "text": "customer",
+              "start": 79,
+              "end": 87
+            },
+            {
+              "id": "ex-14-t-018",
+              "text": "service",
+              "start": 88,
+              "end": 95
+            },
+            {
+              "id": "ex-14-t-019",
+              "text": "department",
+              "start": 96,
+              "end": 106
+            },
+            {
+              "id": "ex-14-t-020",
+              "text": ".",
+              "start": 106,
+              "end": 107
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-14-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  19
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "compound",
+          "components": [
+            {
+              "id": "ex-14-c1",
+              "scope_id": "ex-14-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c2",
+              "scope_id": "ex-14-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c3",
+              "scope_id": "ex-14-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  2,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c4",
+              "scope_id": "ex-14-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  4,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c5",
+              "scope_id": "ex-14-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c6",
+              "scope_id": "ex-14-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  9,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c7",
+              "scope_id": "ex-14-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  12,
+                  14
+                ]
+              ]
+            },
+            {
+              "id": "ex-14-c8",
+              "scope_id": "ex-14-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  14,
+                  19
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-14-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-14-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-14-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-14-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-14-a1",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-14-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-14-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-14-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-14-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-14-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-14-q3",
+              "stage": 3,
+              "question": "Why is this a Compound Sentence?",
+              "choices": [
+                {
+                  "id": "ex-14-a3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-14-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-14-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-14-a3",
+              "explanation": "Draft from sentences.docx (Compound Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-15",
+      "exercises": [
+        {
+          "exercise_id": "ex-15",
+          "sentence": "Although I followed the proper purchasing procedure, the product arrived damaged, and I expect your company to provide an appropriate replacement.",
+          "tokens": [
+            {
+              "id": "ex-15-t-001",
+              "text": "Although",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "id": "ex-15-t-002",
+              "text": "I",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "ex-15-t-003",
+              "text": "followed",
+              "start": 11,
+              "end": 19
+            },
+            {
+              "id": "ex-15-t-004",
+              "text": "the",
+              "start": 20,
+              "end": 23
+            },
+            {
+              "id": "ex-15-t-005",
+              "text": "proper",
+              "start": 24,
+              "end": 30
+            },
+            {
+              "id": "ex-15-t-006",
+              "text": "purchasing",
+              "start": 31,
+              "end": 41
+            },
+            {
+              "id": "ex-15-t-007",
+              "text": "procedure",
+              "start": 42,
+              "end": 51
+            },
+            {
+              "id": "ex-15-t-008",
+              "text": ",",
+              "start": 51,
+              "end": 52
+            },
+            {
+              "id": "ex-15-t-009",
+              "text": "the",
+              "start": 53,
+              "end": 56
+            },
+            {
+              "id": "ex-15-t-010",
+              "text": "product",
+              "start": 57,
+              "end": 64
+            },
+            {
+              "id": "ex-15-t-011",
+              "text": "arrived",
+              "start": 65,
+              "end": 72
+            },
+            {
+              "id": "ex-15-t-012",
+              "text": "damaged",
+              "start": 73,
+              "end": 80
+            },
+            {
+              "id": "ex-15-t-013",
+              "text": ",",
+              "start": 80,
+              "end": 81
+            },
+            {
+              "id": "ex-15-t-014",
+              "text": "and",
+              "start": 82,
+              "end": 85
+            },
+            {
+              "id": "ex-15-t-015",
+              "text": "I",
+              "start": 86,
+              "end": 87
+            },
+            {
+              "id": "ex-15-t-016",
+              "text": "expect",
+              "start": 88,
+              "end": 94
+            },
+            {
+              "id": "ex-15-t-017",
+              "text": "your",
+              "start": 95,
+              "end": 99
+            },
+            {
+              "id": "ex-15-t-018",
+              "text": "company",
+              "start": 100,
+              "end": 107
+            },
+            {
+              "id": "ex-15-t-019",
+              "text": "to",
+              "start": 108,
+              "end": 110
+            },
+            {
+              "id": "ex-15-t-020",
+              "text": "provide",
+              "start": 111,
+              "end": 118
+            },
+            {
+              "id": "ex-15-t-021",
+              "text": "an",
+              "start": 119,
+              "end": 121
+            },
+            {
+              "id": "ex-15-t-022",
+              "text": "appropriate",
+              "start": 122,
+              "end": 133
+            },
+            {
+              "id": "ex-15-t-023",
+              "text": "replacement",
+              "start": 134,
+              "end": 145
+            },
+            {
+              "id": "ex-15-t-024",
+              "text": ".",
+              "start": 145,
+              "end": 146
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-15-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-s3",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  14,
+                  23
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-15-c1",
+              "scope_id": "ex-15-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c2",
+              "scope_id": "ex-15-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c3",
+              "scope_id": "ex-15-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  3,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c4",
+              "scope_id": "ex-15-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c5",
+              "scope_id": "ex-15-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  10,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c6",
+              "scope_id": "ex-15-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  11,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c7",
+              "scope_id": "ex-15-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  14,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c8",
+              "scope_id": "ex-15-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  15,
+                  16
+                ]
+              ]
+            },
+            {
+              "id": "ex-15-c9",
+              "scope_id": "ex-15-s3",
+              "role": "O",
+              "ranges": [
+                [
+                  16,
+                  23
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-15-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-15-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-15-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-15-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-15-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-15-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-15-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-15-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-15-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-15-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-15-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-15-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-15-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-15-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-15-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-16",
+      "exercises": [
+        {
+          "exercise_id": "ex-16",
+          "sentence": "I am applying for the position of student assistant in your institution.",
+          "tokens": [
+            {
+              "id": "ex-16-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-16-t-002",
+              "text": "am",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "id": "ex-16-t-003",
+              "text": "applying",
+              "start": 5,
+              "end": 13
+            },
+            {
+              "id": "ex-16-t-004",
+              "text": "for",
+              "start": 14,
+              "end": 17
+            },
+            {
+              "id": "ex-16-t-005",
+              "text": "the",
+              "start": 18,
+              "end": 21
+            },
+            {
+              "id": "ex-16-t-006",
+              "text": "position",
+              "start": 22,
+              "end": 30
+            },
+            {
+              "id": "ex-16-t-007",
+              "text": "of",
+              "start": 31,
+              "end": 33
+            },
+            {
+              "id": "ex-16-t-008",
+              "text": "student",
+              "start": 34,
+              "end": 41
+            },
+            {
+              "id": "ex-16-t-009",
+              "text": "assistant",
+              "start": 42,
+              "end": 51
+            },
+            {
+              "id": "ex-16-t-010",
+              "text": "in",
+              "start": 52,
+              "end": 54
+            },
+            {
+              "id": "ex-16-t-011",
+              "text": "your",
+              "start": 55,
+              "end": 59
+            },
+            {
+              "id": "ex-16-t-012",
+              "text": "institution",
+              "start": 60,
+              "end": 71
+            },
+            {
+              "id": "ex-16-t-013",
+              "text": ".",
+              "start": 71,
+              "end": 72
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-16-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  12
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-16-c1",
+              "scope_id": "ex-16-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-16-c2",
+              "scope_id": "ex-16-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-16-c3",
+              "scope_id": "ex-16-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  12
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-16-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-16-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-16-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-16-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-16-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-16-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-16-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-16-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-16-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-16-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-16-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-16-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-16-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-16-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-16-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-17",
+      "exercises": [
+        {
+          "exercise_id": "ex-17",
+          "sentence": "I have developed strong communication skills, and I believe that I can contribute positively to your organization.",
+          "tokens": [
+            {
+              "id": "ex-17-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-17-t-002",
+              "text": "have",
+              "start": 2,
+              "end": 6
+            },
+            {
+              "id": "ex-17-t-003",
+              "text": "developed",
+              "start": 7,
+              "end": 16
+            },
+            {
+              "id": "ex-17-t-004",
+              "text": "strong",
+              "start": 17,
+              "end": 23
+            },
+            {
+              "id": "ex-17-t-005",
+              "text": "communication",
+              "start": 24,
+              "end": 37
+            },
+            {
+              "id": "ex-17-t-006",
+              "text": "skills",
+              "start": 38,
+              "end": 44
+            },
+            {
+              "id": "ex-17-t-007",
+              "text": ",",
+              "start": 44,
+              "end": 45
+            },
+            {
+              "id": "ex-17-t-008",
+              "text": "and",
+              "start": 46,
+              "end": 49
+            },
+            {
+              "id": "ex-17-t-009",
+              "text": "I",
+              "start": 50,
+              "end": 51
+            },
+            {
+              "id": "ex-17-t-010",
+              "text": "believe",
+              "start": 52,
+              "end": 59
+            },
+            {
+              "id": "ex-17-t-011",
+              "text": "that",
+              "start": 60,
+              "end": 64
+            },
+            {
+              "id": "ex-17-t-012",
+              "text": "I",
+              "start": 65,
+              "end": 66
+            },
+            {
+              "id": "ex-17-t-013",
+              "text": "can",
+              "start": 67,
+              "end": 70
+            },
+            {
+              "id": "ex-17-t-014",
+              "text": "contribute",
+              "start": 71,
+              "end": 81
+            },
+            {
+              "id": "ex-17-t-015",
+              "text": "positively",
+              "start": 82,
+              "end": 92
+            },
+            {
+              "id": "ex-17-t-016",
+              "text": "to",
+              "start": 93,
+              "end": 95
+            },
+            {
+              "id": "ex-17-t-017",
+              "text": "your",
+              "start": 96,
+              "end": 100
+            },
+            {
+              "id": "ex-17-t-018",
+              "text": "organization",
+              "start": 101,
+              "end": 113
+            },
+            {
+              "id": "ex-17-t-019",
+              "text": ".",
+              "start": 113,
+              "end": 114
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-17-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  18
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-s3",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  10,
+                  18
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-17-c1",
+              "scope_id": "ex-17-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-c2",
+              "scope_id": "ex-17-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-c3",
+              "scope_id": "ex-17-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  3,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-c4",
+              "scope_id": "ex-17-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-c5",
+              "scope_id": "ex-17-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  9,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-17-c6",
+              "scope_id": "ex-17-s3",
+              "role": "O",
+              "ranges": [
+                [
+                  10,
+                  18
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-17-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-17-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-17-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-17-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-17-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-17-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-17-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-17-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-17-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-17-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-17-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-17-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-17-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-17-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-17-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-18",
+      "exercises": [
+        {
+          "exercise_id": "ex-18",
+          "sentence": "Because I am passionate about teaching, I wish to apply for the available teaching position in your school.",
+          "tokens": [
+            {
+              "id": "ex-18-t-001",
+              "text": "Because",
+              "start": 0,
+              "end": 7
+            },
+            {
+              "id": "ex-18-t-002",
+              "text": "I",
+              "start": 8,
+              "end": 9
+            },
+            {
+              "id": "ex-18-t-003",
+              "text": "am",
+              "start": 10,
+              "end": 12
+            },
+            {
+              "id": "ex-18-t-004",
+              "text": "passionate",
+              "start": 13,
+              "end": 23
+            },
+            {
+              "id": "ex-18-t-005",
+              "text": "about",
+              "start": 24,
+              "end": 29
+            },
+            {
+              "id": "ex-18-t-006",
+              "text": "teaching",
+              "start": 30,
+              "end": 38
+            },
+            {
+              "id": "ex-18-t-007",
+              "text": ",",
+              "start": 38,
+              "end": 39
+            },
+            {
+              "id": "ex-18-t-008",
+              "text": "I",
+              "start": 40,
+              "end": 41
+            },
+            {
+              "id": "ex-18-t-009",
+              "text": "wish",
+              "start": 42,
+              "end": 46
+            },
+            {
+              "id": "ex-18-t-010",
+              "text": "to",
+              "start": 47,
+              "end": 49
+            },
+            {
+              "id": "ex-18-t-011",
+              "text": "apply",
+              "start": 50,
+              "end": 55
+            },
+            {
+              "id": "ex-18-t-012",
+              "text": "for",
+              "start": 56,
+              "end": 59
+            },
+            {
+              "id": "ex-18-t-013",
+              "text": "the",
+              "start": 60,
+              "end": 63
+            },
+            {
+              "id": "ex-18-t-014",
+              "text": "available",
+              "start": 64,
+              "end": 73
+            },
+            {
+              "id": "ex-18-t-015",
+              "text": "teaching",
+              "start": 74,
+              "end": 82
+            },
+            {
+              "id": "ex-18-t-016",
+              "text": "position",
+              "start": 83,
+              "end": 91
+            },
+            {
+              "id": "ex-18-t-017",
+              "text": "in",
+              "start": 92,
+              "end": 94
+            },
+            {
+              "id": "ex-18-t-018",
+              "text": "your",
+              "start": 95,
+              "end": 99
+            },
+            {
+              "id": "ex-18-t-019",
+              "text": "school",
+              "start": 100,
+              "end": 106
+            },
+            {
+              "id": "ex-18-t-020",
+              "text": ".",
+              "start": 106,
+              "end": 107
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-18-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-18-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  7,
+                  19
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "complex",
+          "components": [
+            {
+              "id": "ex-18-c1",
+              "scope_id": "ex-18-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-18-c2",
+              "scope_id": "ex-18-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-18-c3",
+              "scope_id": "ex-18-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-18-c4",
+              "scope_id": "ex-18-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-18-c5",
+              "scope_id": "ex-18-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-18-c6",
+              "scope_id": "ex-18-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  9,
+                  19
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-18-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-18-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-18-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-18-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-18-a1",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-18-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-18-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-18-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-18-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-18-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-18-q3",
+              "stage": 3,
+              "question": "Why is this a Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-18-a3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                },
+                {
+                  "id": "ex-18-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-18-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-18-a3",
+              "explanation": "Draft from sentences.docx (Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-19",
+      "exercises": [
+        {
+          "exercise_id": "ex-19",
+          "sentence": "I have participated in several academic activities that strengthened my leadership abilities, and I believe these experiences have prepared me for the position.",
+          "tokens": [
+            {
+              "id": "ex-19-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-19-t-002",
+              "text": "have",
+              "start": 2,
+              "end": 6
+            },
+            {
+              "id": "ex-19-t-003",
+              "text": "participated",
+              "start": 7,
+              "end": 19
+            },
+            {
+              "id": "ex-19-t-004",
+              "text": "in",
+              "start": 20,
+              "end": 22
+            },
+            {
+              "id": "ex-19-t-005",
+              "text": "several",
+              "start": 23,
+              "end": 30
+            },
+            {
+              "id": "ex-19-t-006",
+              "text": "academic",
+              "start": 31,
+              "end": 39
+            },
+            {
+              "id": "ex-19-t-007",
+              "text": "activities",
+              "start": 40,
+              "end": 50
+            },
+            {
+              "id": "ex-19-t-008",
+              "text": "that",
+              "start": 51,
+              "end": 55
+            },
+            {
+              "id": "ex-19-t-009",
+              "text": "strengthened",
+              "start": 56,
+              "end": 68
+            },
+            {
+              "id": "ex-19-t-010",
+              "text": "my",
+              "start": 69,
+              "end": 71
+            },
+            {
+              "id": "ex-19-t-011",
+              "text": "leadership",
+              "start": 72,
+              "end": 82
+            },
+            {
+              "id": "ex-19-t-012",
+              "text": "abilities",
+              "start": 83,
+              "end": 92
+            },
+            {
+              "id": "ex-19-t-013",
+              "text": ",",
+              "start": 92,
+              "end": 93
+            },
+            {
+              "id": "ex-19-t-014",
+              "text": "and",
+              "start": 94,
+              "end": 97
+            },
+            {
+              "id": "ex-19-t-015",
+              "text": "I",
+              "start": 98,
+              "end": 99
+            },
+            {
+              "id": "ex-19-t-016",
+              "text": "believe",
+              "start": 100,
+              "end": 107
+            },
+            {
+              "id": "ex-19-t-017",
+              "text": "these",
+              "start": 108,
+              "end": 113
+            },
+            {
+              "id": "ex-19-t-018",
+              "text": "experiences",
+              "start": 114,
+              "end": 125
+            },
+            {
+              "id": "ex-19-t-019",
+              "text": "have",
+              "start": 126,
+              "end": 130
+            },
+            {
+              "id": "ex-19-t-020",
+              "text": "prepared",
+              "start": 131,
+              "end": 139
+            },
+            {
+              "id": "ex-19-t-021",
+              "text": "me",
+              "start": 140,
+              "end": 142
+            },
+            {
+              "id": "ex-19-t-022",
+              "text": "for",
+              "start": 143,
+              "end": 146
+            },
+            {
+              "id": "ex-19-t-023",
+              "text": "the",
+              "start": 147,
+              "end": 150
+            },
+            {
+              "id": "ex-19-t-024",
+              "text": "position",
+              "start": 151,
+              "end": 159
+            },
+            {
+              "id": "ex-19-t-025",
+              "text": ".",
+              "start": 159,
+              "end": 160
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-19-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-s2",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  7,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-s3",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  14,
+                  24
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-s4",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  16,
+                  24
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-19-c1",
+              "scope_id": "ex-19-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c2",
+              "scope_id": "ex-19-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c3",
+              "scope_id": "ex-19-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c4",
+              "scope_id": "ex-19-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c5",
+              "scope_id": "ex-19-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  9,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c6",
+              "scope_id": "ex-19-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  14,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c7",
+              "scope_id": "ex-19-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  15,
+                  16
+                ]
+              ]
+            },
+            {
+              "id": "ex-19-c8",
+              "scope_id": "ex-19-s4",
+              "role": "O",
+              "ranges": [
+                [
+                  16,
+                  24
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-19-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-19-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-19-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-19-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-19-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-19-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-19-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-19-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-19-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-19-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-19-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-19-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-19-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-19-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-19-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-20",
+      "exercises": [
+        {
+          "exercise_id": "ex-20",
+          "sentence": "Although I have limited professional experience, I have developed valuable skills through academic activities, and I am confident that I can fulfill the responsibilities of the position.",
+          "tokens": [
+            {
+              "id": "ex-20-t-001",
+              "text": "Although",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "id": "ex-20-t-002",
+              "text": "I",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "ex-20-t-003",
+              "text": "have",
+              "start": 11,
+              "end": 15
+            },
+            {
+              "id": "ex-20-t-004",
+              "text": "limited",
+              "start": 16,
+              "end": 23
+            },
+            {
+              "id": "ex-20-t-005",
+              "text": "professional",
+              "start": 24,
+              "end": 36
+            },
+            {
+              "id": "ex-20-t-006",
+              "text": "experience",
+              "start": 37,
+              "end": 47
+            },
+            {
+              "id": "ex-20-t-007",
+              "text": ",",
+              "start": 47,
+              "end": 48
+            },
+            {
+              "id": "ex-20-t-008",
+              "text": "I",
+              "start": 49,
+              "end": 50
+            },
+            {
+              "id": "ex-20-t-009",
+              "text": "have",
+              "start": 51,
+              "end": 55
+            },
+            {
+              "id": "ex-20-t-010",
+              "text": "developed",
+              "start": 56,
+              "end": 65
+            },
+            {
+              "id": "ex-20-t-011",
+              "text": "valuable",
+              "start": 66,
+              "end": 74
+            },
+            {
+              "id": "ex-20-t-012",
+              "text": "skills",
+              "start": 75,
+              "end": 81
+            },
+            {
+              "id": "ex-20-t-013",
+              "text": "through",
+              "start": 82,
+              "end": 89
+            },
+            {
+              "id": "ex-20-t-014",
+              "text": "academic",
+              "start": 90,
+              "end": 98
+            },
+            {
+              "id": "ex-20-t-015",
+              "text": "activities",
+              "start": 99,
+              "end": 109
+            },
+            {
+              "id": "ex-20-t-016",
+              "text": ",",
+              "start": 109,
+              "end": 110
+            },
+            {
+              "id": "ex-20-t-017",
+              "text": "and",
+              "start": 111,
+              "end": 114
+            },
+            {
+              "id": "ex-20-t-018",
+              "text": "I",
+              "start": 115,
+              "end": 116
+            },
+            {
+              "id": "ex-20-t-019",
+              "text": "am",
+              "start": 117,
+              "end": 119
+            },
+            {
+              "id": "ex-20-t-020",
+              "text": "confident",
+              "start": 120,
+              "end": 129
+            },
+            {
+              "id": "ex-20-t-021",
+              "text": "that",
+              "start": 130,
+              "end": 134
+            },
+            {
+              "id": "ex-20-t-022",
+              "text": "I",
+              "start": 135,
+              "end": 136
+            },
+            {
+              "id": "ex-20-t-023",
+              "text": "can",
+              "start": 137,
+              "end": 140
+            },
+            {
+              "id": "ex-20-t-024",
+              "text": "fulfill",
+              "start": 141,
+              "end": 148
+            },
+            {
+              "id": "ex-20-t-025",
+              "text": "the",
+              "start": 149,
+              "end": 152
+            },
+            {
+              "id": "ex-20-t-026",
+              "text": "responsibilities",
+              "start": 153,
+              "end": 169
+            },
+            {
+              "id": "ex-20-t-027",
+              "text": "of",
+              "start": 170,
+              "end": 172
+            },
+            {
+              "id": "ex-20-t-028",
+              "text": "the",
+              "start": 173,
+              "end": 176
+            },
+            {
+              "id": "ex-20-t-029",
+              "text": "position",
+              "start": 177,
+              "end": 185
+            },
+            {
+              "id": "ex-20-t-030",
+              "text": ".",
+              "start": 185,
+              "end": 186
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-20-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  7,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-s3",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  17,
+                  20
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-s4",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  20,
+                  29
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-20-c1",
+              "scope_id": "ex-20-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c2",
+              "scope_id": "ex-20-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c3",
+              "scope_id": "ex-20-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  3,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c4",
+              "scope_id": "ex-20-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  7,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c5",
+              "scope_id": "ex-20-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c6",
+              "scope_id": "ex-20-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  10,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c7",
+              "scope_id": "ex-20-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  12,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c8",
+              "scope_id": "ex-20-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  17,
+                  18
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c9",
+              "scope_id": "ex-20-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  18,
+                  19
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c10",
+              "scope_id": "ex-20-s3",
+              "role": "C",
+              "ranges": [
+                [
+                  19,
+                  20
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c11",
+              "scope_id": "ex-20-s4",
+              "role": "S",
+              "ranges": [
+                [
+                  21,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c12",
+              "scope_id": "ex-20-s4",
+              "role": "V",
+              "ranges": [
+                [
+                  22,
+                  24
+                ]
+              ]
+            },
+            {
+              "id": "ex-20-c13",
+              "scope_id": "ex-20-s4",
+              "role": "O",
+              "ranges": [
+                [
+                  24,
+                  29
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-20-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-20-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-20-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-20-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-20-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-20-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-20-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-20-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-20-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-20-a2",
+              "explanation": "Draft from sentences.docx \u2014 awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-20-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-20-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-20-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-20-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-20-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) \u2014 awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
