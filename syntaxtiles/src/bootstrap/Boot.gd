@@ -20,6 +20,7 @@ var _gameplay: Control
 
 
 func _ready() -> void:
+	_enforce_mobile_desktop_window()
 	student.load_all()
 	screen_router.setup(student)
 	screen_router.route_requested.connect(_on_route_requested)
@@ -27,6 +28,28 @@ func _ready() -> void:
 	screen_router.development_student_requested.connect(_open_development_student)
 	screen_router.play_requested.connect(_start_level)
 	screen_router.present(navigation_state.current_route)
+
+
+func _enforce_mobile_desktop_window() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if OS.get_name() not in ["Windows", "Linux", "FreeBSD", "NetBSD", "OpenBSD", "BSD", "macOS"]:
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_RESIZE_DISABLED, true)
+	var target := Vector2i(390, 844)
+	var screen := DisplayServer.window_get_current_screen()
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	if usable.size.x > 0 and usable.size.y > 0:
+		var max_h := maxi(568, usable.size.y - 48)
+		if target.y > max_h:
+			var ratio := float(max_h) / float(target.y)
+			target = Vector2i(int(round(float(target.x) * ratio)), max_h)
+		DisplayServer.window_set_size(target)
+		DisplayServer.window_set_min_size(target)
+		DisplayServer.window_set_max_size(target)
+		var centered := usable.position + (usable.size - target) / 2
+		DisplayServer.window_set_position(centered)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

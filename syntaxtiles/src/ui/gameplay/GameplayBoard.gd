@@ -280,7 +280,7 @@ func _on_drop(tile: Control, target: Control) -> void:
 			await get_tree().create_timer(0.45).timeout
 			if expected_epoch != _epoch: return
 			_show_slot(str(result.feedback.correction), "correct")
-		_wait_for_continue("Tap anywhere to justify your answer →", open_justify)
+		_wait_for_continue("Tap anywhere to continue →", open_justify)
 	else:
 		open_justify.call()
 
@@ -382,7 +382,7 @@ func _submit_components(assignments: Array) -> void:
 			await get_tree().create_timer(0.5).timeout
 			if expected_epoch != _epoch: return
 			_component_stage.show_correction(result.feedback.correction)
-		_wait_for_continue("Review your labels • Tap anywhere to continue →", open_s2_justify)
+		_wait_for_continue("Tap anywhere to continue →", open_s2_justify)
 	else:
 		open_s2_justify.call()
 
@@ -511,6 +511,7 @@ func _show_review(incomplete: bool) -> void:
 	_progress_labels[2].text = "3. STRUCTURE\nLOCKED" if not incomplete else "3. STRUCTURE\nINCOMPLETE"
 	if not is_instance_valid(_summary):
 		_summary = SUMMARY.new()
+		_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_summary.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_stack.add_child(_summary)
 		_summary.action_requested.connect(_summary_action)
@@ -639,6 +640,8 @@ func _build() -> void:
 		margin.add_theme_constant_override("margin_right", hm))
 	var stack := VBoxContainer.new()
 	_stack = stack
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.clip_contents = false
 	var compact_view := get_viewport_rect().size.y < 700
 	stack.add_theme_constant_override("separation", 3 if compact_view else 8)
 	margin.add_child(stack)
@@ -779,14 +782,17 @@ func _build() -> void:
 	# Inline tap-anywhere-to-continue banner (replaces _notice in flow so it never overlaps tiles/buttons)
 	_continue_banner = PanelContainer.new()
 	_continue_banner.name = "ContinueBanner"
-	_continue_banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_continue_banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_continue_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_continue_banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 6))
+	_continue_banner.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(16, 6))
 	_continue_banner.visible = false
 	stack.add_child(_continue_banner)
 	var cont_lbl := Label.new()
 	cont_lbl.name = "Label"
 	cont_lbl.text = "Tap anywhere to continue →"
+	cont_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cont_lbl.custom_minimum_size.x = 120
+	cont_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cont_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cont_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cont_lbl.add_theme_font_override("font", STYLE.TITLE_FONT)

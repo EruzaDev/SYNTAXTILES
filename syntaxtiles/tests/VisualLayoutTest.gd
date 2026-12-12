@@ -13,7 +13,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var lesson: Dictionary = REPO.new().load_bundled("res://data/lessons/development_fixture.json").data
-	for dimensions in [Vector2i(320, 568), Vector2i(360, 800), Vector2i(390, 844), Vector2i(390, 884), Vector2i(412, 915)]:
+	for dimensions in [Vector2i(320, 568), Vector2i(360, 720), Vector2i(360, 800), Vector2i(390, 844), Vector2i(390, 884), Vector2i(412, 915)]:
 		root.size = dimensions
 		root.content_scale_size = dimensions
 		var bounds := Rect2(Vector2.ZERO, Vector2(dimensions))
@@ -72,6 +72,7 @@ func run() -> void:
 		board._dialog._choice_nodes["d3-a3"].button_pressed = true
 		board._dialog._submit.emit_signal("pressed")
 		await _settle()
+		check(_inside(board._summary, bounds) and _inside(board._stage_label, bounds), "%s final review fits inside viewport without horizontal overflow" % dimensions)
 		for child in board._summary.get_children():
 			if child is TextureButton: check(_inside(child, bounds), "%s final review action visible" % dimensions)
 		board._summary_action("check")

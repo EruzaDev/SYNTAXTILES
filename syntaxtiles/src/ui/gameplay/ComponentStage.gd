@@ -190,7 +190,8 @@ func _build() -> void:
 	scope_row.add_child(_add_segment_button)
 	var board := PanelContainer.new()
 	var viewport_height := get_viewport_rect().size.y
-	board.custom_minimum_size.y = 135 if viewport_height < 700 else (195 if viewport_height < 820 else 220)
+	board.custom_minimum_size.y = 124 if viewport_height < 700 else (150 if viewport_height < 800 else 190)
+	board.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	board.add_theme_stylebox_override("panel", STYLE.svg_plaque(22, 24))
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -202,13 +203,10 @@ func _build() -> void:
 	_flow.add_theme_constant_override("v_separation", 8)
 	scroll.add_child(_flow)
 	add_child(board)
-	var space := Control.new()
-	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(space)
-	var compact := get_viewport_rect().size.y < 700
+	var compact := viewport_height < 780
 	_bank = HBoxContainer.new() if compact else HFlowContainer.new()
 	_bank.set("alignment", 1)
-	_bank.add_theme_constant_override("separation", 3)
+	_bank.add_theme_constant_override("separation", 4)
 	_bank.add_theme_constant_override("h_separation", 6)
 	_bank.add_theme_constant_override("v_separation", 4)
 	_bank.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -217,7 +215,7 @@ func _build() -> void:
 		var tile = TILE.instantiate()
 		tile.tile_id = role
 		tile.artwork = ART[role]
-		var tile_size := clampf((get_viewport_rect().size.x - 52.0) / 5.0, 48.0, 58.0) if compact else clampf((get_viewport_rect().size.x - 64.0) / 3.0, 80.0, 100.0)
+		var tile_size := clampf((get_viewport_rect().size.x - 56.0) / 5.0, 48.0, 62.0) if compact else clampf((get_viewport_rect().size.x - 64.0) / 3.0, 76.0, 96.0)
 		tile.custom_minimum_size = Vector2(tile_size, tile_size)
 		_bank.add_child(tile)
 	_controls = HBoxContainer.new()
