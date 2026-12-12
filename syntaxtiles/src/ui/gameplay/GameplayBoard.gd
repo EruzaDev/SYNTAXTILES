@@ -299,6 +299,15 @@ func _on_justification(choice_id: String) -> void:
 	SFX.play(self, "correct" if result.feedback.correct else "wrong")
 	_dialog.show_feedback(result.feedback.correct, result.feedback.hint)
 	if not result.feedback.correct: return
+	if current_stage == 3:
+		# The session has entered review; freeze before the feedback animation can
+		# consume time or race a timeout. Keep the frozen instant for persistence.
+		if _paused_at == 0: _paused_at = Time.get_ticks_msec()
+		_record_clock()
+		_timer_running = false
+		_pause_button.disabled = true
+		var remaining := maxi(0, ceili(_remaining()))
+		_timer_label.text = "%02d:%02d" % [remaining / 60, remaining % 60]
 	var attempts: Array = session.snapshot().attempt.stages[current_stage - 1].justification_attempts
 	if attempts.size() == 1:
 		_score += _justification_points

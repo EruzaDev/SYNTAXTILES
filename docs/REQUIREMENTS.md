@@ -12,7 +12,7 @@ The client brief and `SYNTAXTILES_Software_Engineering_Documentation_v0.2.docx` 
 2. Stage 1 records the first clause answer before feedback, then requires an authored justification.
 3. Stage 2 permits repeated S/V/O/C/A labels and phrase spans, supports undo/reset before submit, records the original assignments, then requires a justification.
 4. Stage 3 records the original sentence-structure answer before feedback, then requires a justification.
-5. Final Review shows original attempts, corrections, justification history, time, and completion. Finalization must occur exactly once.
+5. Final Review shows original attempts, corrections, justification history, time, and completion. Stop the countdown when the final justification succeeds; time spent reviewing does not count toward elapsed time. Finalization must occur exactly once.
 
 ## Content and safety constraints
 

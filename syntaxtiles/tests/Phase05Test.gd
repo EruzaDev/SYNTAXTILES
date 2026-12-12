@@ -36,13 +36,21 @@ func run() -> void:
 	check(board._dialog.visible and board.session.snapshot().attempt.stages[2].original == "complex", "structure answer recorded before mandatory justification")
 	board._on_drop(board._structure_tiles[0], board._socket)
 	check(board.session.snapshot().attempt.stages.size() == 3, "duplicate structure drop ignored")
+	board._deadline = Time.get_ticks_msec() + 200
 	_reason(board, "d3-a3")
-	check(board.session.snapshot().state == "review" and board._stage3_locked and board._timer_running, "third justification enters timed final review")
+	check(board.session.snapshot().state == "review" and board._stage3_locked and not board._timer_running, "third justification stops countdown on entry to final review")
+	var review_remaining: float = board._remaining()
+	var review_elapsed: float = board.session.snapshot().attempt.elapsed_seconds
+	await create_timer(0.35).timeout
+	board._process(0)
+	check(is_equal_approx(board._remaining(), review_remaining) and board.session.snapshot().state == "review", "time spent in review does not decrease remaining time or cause timeout")
+	check(is_equal_approx(board.session.snapshot().attempt.elapsed_seconds, review_elapsed), "review time does not increase recorded elapsed time")
 	board._summary_action("check")
 	check(board.session.snapshot().state == "completed" and board._outcome.points == 100 and board._outcome.stars == 3, "all-correct final result and completion bonus")
 	var store = STORE.new(base)
 	var saved: Dictionary = store.read("attempts", "complete")
 	check(saved.ok and saved.data.attempt.status == "completed" and saved.data.attempt.stages.size() == 3, "completed attempt survives reload")
+	check(is_equal_approx(saved.data.attempt.elapsed_seconds, review_elapsed) and is_equal_approx(saved.data.attempt.remaining_seconds, review_remaining), "saved timing excludes time in final review")
 	var progress: Dictionary = store.read("progress", "dev-lesson")
 	check(progress.ok and progress.data.levels["dev-level-3"].best_points == 100 and progress.data.levels["dev-level-3"].rewards.size() == 3, "best score and rewards saved")
 	var generation: int = progress.generation
@@ -84,14 +92,24 @@ func run() -> void:
 	check(retried == ["dev-level-3"], "timeout offers retry of same level")
 	timeout.queue_free()
 	await process_frame
-	var timed_review = _new_board("review-timeout")
-	_step_to_three(timed_review, false)
-	timed_review._on_drop(timed_review._structure_tiles[2], timed_review._socket)
-	_reason(timed_review, "d3-a3")
-	timed_review._deadline = Time.get_ticks_msec() - 1
-	timed_review._summary_action("check")
-	check(timed_review.session.snapshot().state == "timed_out" and not timed_review._outcome.complete, "timeout wins over final review submission")
-	timed_review.queue_free()
+	var late_reason = _new_board("reason-timeout")
+	_step_to_three(late_reason, false)
+	late_reason._on_drop(late_reason._structure_tiles[2], late_reason._socket)
+	late_reason._deadline = Time.get_ticks_msec() - 1
+	_reason(late_reason, "d3-a3")
+	check(late_reason.session.snapshot().state == "timed_out" and not late_reason._outcome.complete, "timeout wins if final justification is submitted after expiry")
+	late_reason.queue_free()
+	await process_frame
+	var feedback = _new_board("review-feedback")
+	_step_to_three(feedback, false)
+	feedback._on_drop(feedback._structure_tiles[2], feedback._socket)
+	feedback.feedback_delay = 0.2
+	feedback._deadline = Time.get_ticks_msec() + 100
+	_reason(feedback, "d3-a3")
+	check(feedback.session.snapshot().state == "review" and not feedback._timer_running, "timer freezes immediately before success feedback delay")
+	await create_timer(0.3).timeout
+	check(feedback._stage3_locked and feedback.session.snapshot().state == "review", "feedback delay cannot time out an accepted final justification")
+	feedback.queue_free()
 	await process_frame
 	var pause = _new_board("pause")
 	var before: float = pause._remaining()

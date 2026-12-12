@@ -16,7 +16,7 @@ Phase 03's `Phase03Test.gd` exercises the Stage 1 development preview using synt
 
 `Phase04Test.gd` covers stable token selection, contiguous and linked segments, scope restrictions, overlaps, repeated labels, move/remove/undo/reset, approved alternatives and partial accuracy, synthetic mouse and touch interruption, no correctness before submission, justification gating and Stage 3 entry, long-content scrolling, and debug-menu navigation. These checks do not substitute for Android gestures or a real desktop mouse test.
 
-`Phase05Test.gd` covers the complete three-stage round, synthetic Stage 3 mouse drag, mandatory justification retry, final review, scoring overrides, duplicate finalization, saved progress, persistent unlocks, timeout races, review/retry, background and manual pause, and unique preview retries. `tools/preview/CaptureStage3.gd` renders Stage 3, review and results at 320×568 and 390×844. Captures are not physical input or Android acceptance tests.
+`Phase05Test.gd` covers the complete three-stage round, synthetic Stage 3 mouse drag, mandatory justification retry, a frozen countdown and elapsed time during final review (including success-feedback delay and persistence), expiry before the final justification, scoring overrides, duplicate finalization, saved progress, persistent unlocks, timeout races, review/retry, background and manual pause, and unique preview retries. `tools/preview/CaptureStage3.gd` renders Stage 3, review and results at 320×568 and 390×844. Captures are not physical input or Android acceptance tests.
 
 `Phase06Test.gd` covers the publication gate, synthetic approval metadata in an isolated test store, lesson selection, settings reload, stable-ID progress, score-gated unlock/replay, multi-exercise progression, extensible maps, level previews, modal navigation, synthetic Android-back actions, timeout, and tutorial drag/tap interactions. `tools/preview/CaptureStudent.gd` renders student screens and overlays at 320×568 and 390×844; no capture is evidence of physical-device or adviser acceptance.
 
@@ -41,5 +41,6 @@ Phase 06.5 adds `tests/VisualLayoutTest.gd` to the suite. It checks primary cont
 - Tap, drag, and accessible feedback paths; 48 dp touch-target review.
 - Approved-art comparison against each relevant Stitch screen.
 - Android install/offline/restart/background/device performance checks after toolchain setup.
+- Confirm on desktop and Android that the timer stops on Final Review, stays stopped while the app is backgrounded, and saved elapsed time excludes review time.
 
 Never record a manual or automated test as passed without the command, device, or evidence actually used.

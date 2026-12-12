@@ -1,5 +1,11 @@
 # Development Status
 
+## Final Review countdown
+
+On `fix/stop-timer-final-review`, a correctly submitted Stage 3 justification freezes the authoritative countdown before success feedback and Final Review. The displayed remaining time and saved attempt duration exclude review time; expiry still takes precedence if the justification arrives too late. Check Answers remains responsible for finalizing the attempt once.
+
+Verification on Windows with Godot 4.6: `syntaxtiles/scripts/run-tests.ps1` passed the boot smoke test, Phase 01 (38), Phase 02 (44), Phase 03 (20), Phase 04 (54), Phase 05 (46), Phase 06 (46), and visual layout (240) checks. `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v` passed four tests. The timer checks use automated events; hands-on desktop and physical Android verification remain outstanding.
+
 ## UI Overlap Fixes, Strict Mobile Desktop Window & Multi-Platform Exports (Android APK, Windows EXE, Linux)
 
 Audited every screen, modal, and gameplay stage across `320×568`, `360×640`, `360×720`, `360×740`, `360×800`, `390×760`, `390×844`, `390×884`, and `412×915` (including normal and large sentence text modes):
