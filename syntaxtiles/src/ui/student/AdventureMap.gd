@@ -18,7 +18,7 @@ const TOTAL_MAP_LEVELS := 30
 const PATH_ANCHORS: Array[Vector2] = [
 	Vector2(0.53, 0.968), # 1  Village entrance
 	Vector2(0.54, 0.946), # 2  First wooden footbridge
-	Vector2(0.42, 0.924), # 3  Past footbridge toward well
+	Vector2(0.42, 0.926), # 3  Past footbridge toward well
 	Vector2(0.44, 0.905), # 4  Red-roof cottage & wishing well
 	Vector2(0.61, 0.888), # 5  Garden patch curve
 	Vector2(0.39, 0.862), # 6  Smoking thatch cottage bend
@@ -277,12 +277,12 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 			var stars := Label.new()
 			stars.text = "★".repeat(int(state.stars)) + "☆".repeat(3 - int(state.stars))
 			stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			stars.add_theme_font_size_override("font_size", 13)
+			stars.add_theme_font_size_override("font_size", 11)
 			stars.add_theme_color_override("font_color", Color("ffe66d"))
 			stars.add_theme_constant_override("outline_size", 3)
 			stars.add_theme_color_override("font_outline_color", Color("3b1a08"))
-			stars.position = pos + Vector2(-12, node_h - 4)
-			stars.size = Vector2(node_w + 24, 20)
+			stars.position = pos + Vector2(-10, node_h)
+			stars.size = Vector2(node_w + 20, 15)
 			stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_canvas.add_child(stars)
 			stars_lbl = stars
@@ -291,9 +291,9 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 		if bool(state.completed) and not bool(state.current):
 			var completion := Label.new()
 			completion.text = "MASTERED" if bool(state.mastered) else "CLEAR"
-			completion.position = pos + Vector2(-14, -18)
-			completion.size = Vector2(node_w + 28, 18)
-			completion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			completion.position = pos + Vector2(node_w + 4, (node_h - 16.0) * 0.5)
+			completion.size = Vector2(68, 16)
+			completion.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			completion.add_theme_font_override("font", STYLE.TITLE_FONT)
 			completion.add_theme_font_size_override("font_size", 10)
 			completion.add_theme_color_override("font_color", Color("c8ffda"))
@@ -312,9 +312,9 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 			IDLE_MOTION.attach(button, 0.0, 0.045, 0.0, 2.2, 0.0, false)
 			var flag := Label.new()
 			flag.text = "CURRENT" if is_real else "START"
-			flag.position = pos + Vector2(-14, -22)
-			flag.size = Vector2(node_w + 28, 20)
-			flag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			flag.position = pos + Vector2(node_w + 4, (node_h - 18.0) * 0.5)
+			flag.size = Vector2(68, 18)
+			flag.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			flag.add_theme_font_override("font", STYLE.TITLE_FONT)
 			flag.add_theme_font_size_override("font_size", 11)
 			flag.add_theme_color_override("font_color", Color("ffe7a0"))
@@ -375,8 +375,8 @@ func _relayout() -> void:
 		_atmosphere.size = Vector2(_map_width, _map_height)
 		_atmosphere.queue_redraw()
 	var node_scale := clampf(_map_width / 360.0, 0.80, 1.55)
-	var node_w := 44.0 * node_scale
-	var node_h := 40.0 * node_scale
+	var node_w := 42.0 * node_scale
+	var node_h := 38.0 * node_scale
 	var font_sz := int(round(15.0 * node_scale))
 	_node_centers.clear()
 	for entry in _node_items:
@@ -386,20 +386,30 @@ func _relayout() -> void:
 		var pos := center - Vector2(node_w * 0.5, node_h * 0.5)
 		var btn: Control = entry.button
 		if is_instance_valid(btn):
+			btn.custom_minimum_size = Vector2(node_w, node_h)
 			btn.position = pos
 			btn.size = Vector2(node_w, node_h)
 			var btn_lbl: Label = btn.get_node_or_null("Label")
 			if is_instance_valid(btn_lbl):
 				btn_lbl.add_theme_font_size_override("font_size", font_sz)
+		var place_left := anchor.x > 0.56
+		var side_w := 68.0 * node_scale
+		var side_gap := 5.0 * node_scale
 		if entry.stars != null and is_instance_valid(entry.stars):
-			entry.stars.position = pos + Vector2(-12.0 * node_scale, node_h - 4.0)
-			entry.stars.size = Vector2(node_w + 24.0 * node_scale, 20.0 * node_scale)
+			var stars_h := 13.0 * node_scale
+			entry.stars.add_theme_font_size_override("font_size", maxi(8, int(round(10.0 * node_scale))))
+			entry.stars.position = pos + Vector2(-10.0 * node_scale, node_h + 0.5)
+			entry.stars.size = Vector2(node_w + 20.0 * node_scale, stars_h)
 		if entry.badge != null and is_instance_valid(entry.badge):
-			entry.badge.position = pos + Vector2(-14.0 * node_scale, -18.0 * node_scale)
-			entry.badge.size = Vector2(node_w + 28.0 * node_scale, 18.0 * node_scale)
+			var bh := 16.0 * node_scale
+			entry.badge.size = Vector2(side_w, bh)
+			entry.badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if place_left else HORIZONTAL_ALIGNMENT_LEFT
+			entry.badge.position = Vector2(pos.x - side_w - side_gap if place_left else pos.x + node_w + side_gap, pos.y + (node_h - bh) * 0.5)
 		if entry.flag != null and is_instance_valid(entry.flag):
-			entry.flag.position = pos + Vector2(-14.0 * node_scale, -22.0 * node_scale)
-			entry.flag.size = Vector2(node_w + 28.0 * node_scale, 20.0 * node_scale)
+			var fh := 18.0 * node_scale
+			entry.flag.size = Vector2(side_w, fh)
+			entry.flag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if place_left else HORIZONTAL_ALIGNMENT_LEFT
+			entry.flag.position = Vector2(pos.x - side_w - side_gap if place_left else pos.x + node_w + side_gap, pos.y + (node_h - fh) * 0.5)
 		if bool(entry.is_current):
 			_current_ring_pos = center
 			_focus_y = center.y

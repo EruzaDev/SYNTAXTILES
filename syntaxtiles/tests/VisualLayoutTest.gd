@@ -13,7 +13,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var lesson: Dictionary = REPO.new().load_bundled("res://data/lessons/development_fixture.json").data
-	for dimensions in [Vector2i(320, 568), Vector2i(360, 800), Vector2i(390, 844), Vector2i(390, 884), Vector2i(412, 915)]:
+	for dimensions in [Vector2i(320, 568), Vector2i(360, 720), Vector2i(360, 800), Vector2i(390, 844), Vector2i(390, 884), Vector2i(412, 915)]:
 		root.size = dimensions
 		root.content_scale_size = dimensions
 		var bounds := Rect2(Vector2.ZERO, Vector2(dimensions))
