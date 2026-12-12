@@ -112,6 +112,7 @@ func start_lesson(lesson: Dictionary, level_id: String, exercise_id: String, att
 	_exercise = session.snapshot().exercise
 	_sentence.text = _exercise.sentence
 	if Engine.get_meta("syntaxtiles_large_text", false): _sentence.add_theme_font_size_override("font_size", 22)
+	call_deferred("_fit_sentence_view")
 	var scoring: Variant = lesson.settings.get("scoring", {})
 	if scoring is Dictionary:
 		if scoring.get("stage_points", 20) is int or scoring.get("stage_points", 20) is float: _stage_points = maxi(0, int(scoring.get("stage_points", 20)))
@@ -336,7 +337,6 @@ func _enter_stage_two() -> void:
 	_stage_index = 2
 	_stage_label.text = "STAGE 2 • IDENTIFY COMPONENTS"
 	_level_label.text = _level_label.text.replace("ROUND 1 / 3", "ROUND 2 / 3")
-	_progress_labels[0].set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_progress_labels[0].text = "1. CLAUSES\n" + str(session.snapshot().attempt.stages[0].correction).replace("_", " ").capitalize()
 	if get_viewport_rect().size.y < 820:
 		for slot in _tray.get_children(): slot.custom_minimum_size.y = 48
@@ -417,7 +417,7 @@ func _enter_stage_three() -> void:
 	# Match the wide structure artwork's aspect ratio inside the 8 px frame.
 	_socket.custom_minimum_size = Vector2(104, 72) if compact_s3 else Vector2(116, 80)
 	if compact_s3:
-		_board.custom_minimum_size.y = 126
+		_board.custom_minimum_size.y = 155
 		_stack.add_theme_constant_override("separation", 3)
 		for tile in _structure_tiles: tile.custom_minimum_size = Vector2(115, 50)
 	_slot_tile.visible = false
@@ -448,6 +448,19 @@ func _show_slot(id: String, state: String) -> void:
 	_slot_tile.artwork = ART.get(id, STRUCTURE_ART.get(id, ""))
 	_slot_tile.set_visual_state(state)
 	_slot_tile.visible = true
+
+
+func _fit_sentence_view() -> void:
+	if not is_instance_valid(_board) or not is_instance_valid(_sentence): return
+	var margin: Control = _board.get_node("Margin")
+	var available := maxf(0.0, _board.size.y - margin.offset_top - 35.0)
+	var line_height := _sentence.get_line_height()
+	if line_height <= 0: return
+	# Show whole lines at rest; longer sentences remain scrollable at full size.
+	var line_spacing := _sentence.get_theme_constant("line_spacing")
+	var visible_lines := maxf(1.0, floorf((available + line_spacing) / (line_height + line_spacing)))
+	var visible_height := minf(available, visible_lines * line_height + (visible_lines - 1.0) * line_spacing)
+	margin.offset_bottom = -(_board.size.y - margin.offset_top - visible_height)
 
 
 func _update_score() -> void:
@@ -739,14 +752,19 @@ func _build() -> void:
 		tray.get_child(i).custom_minimum_size.y = 48 if compact_view else 56
 		var badge := Label.new()
 		badge.text = ["1. CLAUSES\nACTIVE", "2. PARTS\nLOCKED", "3. STRUCTURE\nLOCKED"][i]
+		tray.get_child(i).add_child(badge)
 		badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		badge.offset_left = 5
+		badge.offset_top = 4
+		badge.offset_right = -5
+		badge.offset_bottom = -4
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		badge.clip_text = true
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		badge.add_theme_font_override("font", STYLE.TITLE_FONT)
-		badge.add_theme_font_size_override("font_size", 10 if compact_view else 11)
+		badge.add_theme_font_size_override("font_size", 9 if get_viewport_rect().size.x <= 360 else 11)
 		badge.add_theme_color_override("font_color", Color("fff6dc"))
-		tray.get_child(i).add_child(badge)
 		_progress_labels.append(badge)
 	tray.get_child(0).set_highlight(true)
 	_upper_space = Control.new()
@@ -755,13 +773,14 @@ func _build() -> void:
 	stack.add_child(_upper_space)
 	var board = BOARD.instantiate()
 	_board = board
-	board.custom_minimum_size.y = 128 if compact_view else 154
+	board.custom_minimum_size.y = 155 if compact_view else 176
 	var sentence_margin: Control = board.get_node("Margin")
 	sentence_margin.offset_top = 46 if compact_view else 50
-	sentence_margin.offset_bottom = -18 if compact_view else -24
+	sentence_margin.offset_bottom = -35
 	stack.add_child(board)
 	_sentence = board.get_node("Margin/Scroll/Sentence")
 	_sentence.add_theme_font_override("font", STYLE.body_font())
+	board.resized.connect(_fit_sentence_view)
 	# Tile-sized wooden dashed drop-guide box right below the sentence board (matches tile dimensions)
 	_socket = SOCKET.instantiate()
 	_socket.socket_id = "clause"
