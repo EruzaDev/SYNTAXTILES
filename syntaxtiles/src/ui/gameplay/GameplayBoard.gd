@@ -280,7 +280,7 @@ func _on_drop(tile: Control, target: Control) -> void:
 			await get_tree().create_timer(0.45).timeout
 			if expected_epoch != _epoch: return
 			_show_slot(str(result.feedback.correction), "correct")
-		_wait_for_continue("Tap anywhere to justify your answer →", open_justify)
+		_wait_for_continue("Tap anywhere to continue →", open_justify)
 	else:
 		open_justify.call()
 
@@ -382,7 +382,7 @@ func _submit_components(assignments: Array) -> void:
 			await get_tree().create_timer(0.5).timeout
 			if expected_epoch != _epoch: return
 			_component_stage.show_correction(result.feedback.correction)
-		_wait_for_continue("Review your labels • Tap anywhere to continue →", open_s2_justify)
+		_wait_for_continue("Tap anywhere to continue →", open_s2_justify)
 	else:
 		open_s2_justify.call()
 
@@ -790,6 +790,8 @@ func _build() -> void:
 	var cont_lbl := Label.new()
 	cont_lbl.name = "Label"
 	cont_lbl.text = "Tap anywhere to continue →"
+	cont_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cont_lbl.custom_minimum_size.x = 120
 	cont_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cont_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cont_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

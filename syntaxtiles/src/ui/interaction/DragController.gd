@@ -124,10 +124,22 @@ func _move(position: Vector2, touch: bool) -> void:
 		_tile.visible = false
 	if _dragging:
 		var preview_position := position + (finger_offset if touch else Vector2.ZERO)
-		_preview.position = preview_position - _preview.size / 2
-		_shadow.position = _preview.position + Vector2(0, 10)
 		var target := _find_socket(preview_position)
 		_set_socket(target)
+		if is_instance_valid(target):
+			# Magnetically snap preview cleanly into the drop frameholder
+			var rect := target.get_global_rect()
+			var inset := 8.0 if target.get("wooden_frame") else 2.0
+			var snap_size := Vector2(maxf(28.0, rect.size.x - inset * 2.0), maxf(28.0, rect.size.y - inset * 2.0))
+			_preview.size = snap_size
+			_preview.position = rect.position + (rect.size - snap_size) * 0.5
+			_shadow.size = snap_size
+			_shadow.position = _preview.position + Vector2(0, 4)
+		else:
+			_preview.size = _tile.size * 1.08
+			_preview.position = preview_position - _preview.size / 2
+			_shadow.size = _preview.size
+			_shadow.position = _preview.position + Vector2(0, 10)
 
 
 func _end(position: Vector2) -> void:
