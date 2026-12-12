@@ -171,6 +171,7 @@ func _mini_tile(path: String) -> TextureRect:
 func _add_component_chips(parent: Control, assignments: Variant, exercise: Dictionary, prefix: String = "") -> void:
 	var flow := HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.custom_minimum_size.x = 0
 	flow.add_theme_constant_override("h_separation", 4)
 	flow.add_theme_constant_override("v_separation", 4)
 	parent.add_child(flow)
@@ -196,7 +197,9 @@ func _add_component_chips(parent: Control, assignments: Variant, exercise: Dicti
 			continue
 		seen[key] = true
 		var col: Color = ROLE_COLORS.get(role, Color("6e3b12"))
-		flow.add_child(_pill("%s • %s" % [role, phrase], col, Color("ffffff")))
+		# Truncate very long phrases inside compact chips so they never widen the board past the screen
+		var display_phrase := phrase if phrase.length() <= 24 else (phrase.substr(0, 21).strip_edges() + "…")
+		flow.add_child(_pill("%s • %s" % [role, display_phrase], col, Color("ffffff")))
 
 
 func _choice_text(exercise: Dictionary, stage: int, id: String) -> String:
@@ -334,16 +337,21 @@ func _panel(title: String) -> VBoxContainer:
 	head.add_child(title_lbl)
 	var board := PanelContainer.new()
 	# Generous top/side padding so content never clips behind wooden corner nails
-	board.add_theme_stylebox_override("panel", STYLE.svg_plaque(24 if compact else 32, 22 if compact else 26))
-	board.custom_minimum_size.y = (160 if compact else 220) if title != "ROUND COMPLETE" else (165 if compact else 220)
+	board.add_theme_stylebox_override("panel", STYLE.svg_plaque(22 if compact else 28, 22 if compact else 26))
+	board.custom_minimum_size = Vector2(0, (160 if compact else 220) if title != "ROUND COMPLETE" else (165 if compact else 220))
+	board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board.size_flags_vertical = Control.SIZE_EXPAND_FILL if title != "ROUND COMPLETE" else Control.SIZE_SHRINK_CENTER
+	board.clip_contents = true
 	wrap.add_child(board)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.clip_contents = true
 	board.add_child(scroll)
 	var content := VBoxContainer.new()
 	content.set_meta("is_results", title == "ROUND COMPLETE")
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.custom_minimum_size.x = 0
 	content.add_theme_constant_override("separation", 8 if title == "ROUND COMPLETE" else 7)
 	scroll.add_child(content)
 	return content

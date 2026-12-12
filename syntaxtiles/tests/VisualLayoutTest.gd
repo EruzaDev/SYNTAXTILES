@@ -72,6 +72,7 @@ func run() -> void:
 		board._dialog._choice_nodes["d3-a3"].button_pressed = true
 		board._dialog._submit.emit_signal("pressed")
 		await _settle()
+		check(_inside(board._summary, bounds) and _inside(board._stage_label, bounds), "%s final review fits inside viewport without horizontal overflow" % dimensions)
 		for child in board._summary.get_children():
 			if child is TextureButton: check(_inside(child, bounds), "%s final review action visible" % dimensions)
 		board._summary_action("check")
