@@ -12,6 +12,7 @@ var _drag: CanvasLayer
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
+	_add_text("Master sentences in 3 stages: Clauses, Parts, and Structure!")
 	_add_section("TRY IT!", "Drag the tile upward into the dashed box (or tap the tile, then tap the box).")
 	_socket = SOCKET.instantiate()
 	_socket.wooden_frame = true
@@ -45,7 +46,7 @@ func _dropped(tile: Control, target: Control) -> void:
 	SFX.play(self, "correct")
 	_socket.set_feedback_state("correct")
 	tile.set_visual_state("correct")
-	_feedback.text = "Awesome! The tile snapped right in!"
+	_feedback.text = "Nice! The tile snapped right into the box!"
 	var display = TILE.instantiate()
 	display.artwork = tile.artwork
 	display.interaction_enabled = false

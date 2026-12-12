@@ -65,7 +65,7 @@ func _open_development_student() -> void:
 	if not OS.is_debug_build(): return
 	student = StudentService.new("user://student_demo")
 	student.load_all()
-	if student.enable_development_fixture():
+	if student.enable_development_fixture(DisplayServer.get_name() != "headless"):
 		screen_router.setup(student)
 		_on_route_requested(NavigationStateScript.Route.WELCOME)
 
