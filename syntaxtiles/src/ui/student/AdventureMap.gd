@@ -12,6 +12,14 @@ const MAP_TEXTURES := {
 	"golden-oasis": "res://assets/level_map/map_golden_oasis.webp",
 	"sugarshire": "res://assets/level_map/map_sugarshire.webp",
 }
+const MAP_NODE_THEMES := {
+	"emerald-meadows": {"node": Color.WHITE, "locked": Color(0.58, 0.56, 0.54, 0.92), "trail": Color(1.0, 0.92, 0.45, 0.95), "aura": Color(1.0, 0.88, 0.36, 1.0)},
+	"enchanted-forest": {"node": Color(0.68, 1.18, 0.80, 1.0), "locked": Color(0.36, 0.58, 0.44, 0.92), "trail": Color(0.65, 0.96, 0.80, 0.95), "aura": Color(0.32, 0.92, 0.55, 1.0)},
+	"tropical-ruins": {"node": Color(0.56, 1.12, 1.06, 1.0), "locked": Color(0.34, 0.56, 0.56, 0.92), "trail": Color(0.60, 0.96, 0.90, 0.95), "aura": Color(0.20, 0.88, 0.82, 1.0)},
+	"frostpeak-kingdom": {"node": Color(0.72, 0.98, 1.24, 1.0), "locked": Color(0.42, 0.52, 0.66, 0.92), "trail": Color(0.72, 0.90, 1.0, 0.95), "aura": Color(0.38, 0.78, 1.0, 1.0)},
+	"golden-oasis": {"node": Color(1.18, 0.98, 0.54, 1.0), "locked": Color(0.64, 0.52, 0.36, 0.92), "trail": Color(1.0, 0.92, 0.54, 0.95), "aura": Color(1.0, 0.78, 0.24, 1.0)},
+	"sugarshire": {"node": Color(1.20, 0.78, 0.98, 1.0), "locked": Color(0.66, 0.46, 0.58, 0.92), "trail": Color(1.0, 0.82, 0.92, 0.95), "aura": Color(0.96, 0.46, 0.72, 1.0)},
+}
 const MAP_SHADER := preload("res://src/ui/student/map_idle.gdshader")
 const STYLE := preload("res://src/ui/components/GameStyle.gd")
 const IDLE_MOTION := preload("res://src/ui/components/IdleMotion.gd")
@@ -257,6 +265,7 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 		lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
 		lbl.add_theme_font_size_override("font_size", 15)
 
+		var map_theme: Dictionary = MAP_NODE_THEMES.get(_active_map_id, MAP_NODE_THEMES["emerald-meadows"])
 		var stars_count := int(state.stars)
 		if stars_count >= 3:
 			# 3 Stars — Gleaming Gold podium
@@ -274,11 +283,11 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 			lbl.add_theme_color_override("font_color", Color("2b1205"))
 			lbl.add_theme_constant_override("outline_size", 0)
 		elif bool(state.unlocked) or bool(state.current):
-			button.modulate = Color.WHITE
+			button.modulate = map_theme["node"]
 			lbl.add_theme_color_override("font_color", Color("261005"))
 			lbl.add_theme_constant_override("outline_size", 0)
 		else:
-			button.modulate = Color(0.58, 0.56, 0.54, 0.92)
+			button.modulate = map_theme["locked"]
 			lbl.add_theme_color_override("font_color", Color("fff6dc"))
 			lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
 			lbl.add_theme_constant_override("outline_size", 3)
@@ -747,14 +756,16 @@ func _draw_atmosphere() -> void:
 			var sample := _sample_polyline_at(pts, dist)
 			var pt: Vector2 = sample.pos
 			var dot_r := (4.1 if is_next else (3.5 if is_unlocked else 3.1)) * s
+			var map_theme: Dictionary = MAP_NODE_THEMES.get(_active_map_id, MAP_NODE_THEMES["emerald-meadows"])
+			var t_col: Color = map_theme["trail"]
 			var fill_col: Color
 			if is_next:
 				var glow := 0.74 + 0.26 * sin(t * 5.0 - dist * 0.04)
-				fill_col = Color(1.0, 0.92, 0.45, glow)
+				fill_col = Color(t_col.r, t_col.g, t_col.b, glow)
 			elif is_unlocked:
-				fill_col = Color(1.0, 0.94, 0.62, 0.95)
+				fill_col = Color(t_col.r, t_col.g, t_col.b, 0.95)
 			else:
-				fill_col = Color(1.0, 0.97, 0.88, 0.80)
+				fill_col = Color(t_col.r, t_col.g, t_col.b, 0.72)
 			_atmosphere.draw_circle(pt + Vector2(0.0, 1.4 * s), dot_r + 1.2 * s, outline_col)
 			_atmosphere.draw_circle(pt, dot_r, fill_col)
 
