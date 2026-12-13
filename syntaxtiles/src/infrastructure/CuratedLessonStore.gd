@@ -29,12 +29,23 @@ const MAP_TEXTURES := {
 
 const MAP_ROADS := {
 	"emerald-meadows": [
-		[0.53, 0.968], [0.54, 0.946], [0.42, 0.926], [0.44, 0.905], [0.61, 0.888],
-		[0.39, 0.862], [0.56, 0.842], [0.65, 0.818], [0.52, 0.798], [0.40, 0.768],
-		[0.60, 0.742], [0.62, 0.714], [0.42, 0.688], [0.43, 0.658], [0.66, 0.638],
-		[0.79, 0.614], [0.44, 0.594], [0.27, 0.572], [0.45, 0.548], [0.61, 0.520],
-		[0.32, 0.484], [0.52, 0.456], [0.65, 0.428], [0.32, 0.402], [0.40, 0.376],
-		[0.68, 0.348], [0.60, 0.305], [0.29, 0.264], [0.70, 0.214], [0.34, 0.132],
+		[0.53, 0.968], [0.55, 0.958], [0.54, 0.946], [0.46, 0.936], [0.42, 0.926],
+		[0.39, 0.914], [0.44, 0.905], [0.55, 0.900], [0.62, 0.894], [0.61, 0.888],
+		[0.49, 0.882], [0.37, 0.872], [0.39, 0.862], [0.48, 0.854], [0.56, 0.842],
+		[0.64, 0.832], [0.65, 0.818], [0.60, 0.808], [0.52, 0.798], [0.43, 0.788],
+		[0.38, 0.778], [0.40, 0.768], [0.49, 0.758], [0.60, 0.742], [0.65, 0.728],
+		[0.62, 0.714], [0.51, 0.703], [0.42, 0.688], [0.39, 0.674], [0.43, 0.658],
+		[0.55, 0.649], [0.66, 0.638], [0.76, 0.630], [0.81, 0.622], [0.79, 0.614],
+		[0.68, 0.602], [0.56, 0.597], [0.44, 0.594], [0.33, 0.591], [0.26, 0.582],
+		[0.27, 0.572], [0.36, 0.558], [0.45, 0.548], [0.56, 0.538], [0.62, 0.529],
+		[0.61, 0.520], [0.51, 0.506], [0.39, 0.496], [0.32, 0.484], [0.36, 0.468],
+		[0.44, 0.461], [0.52, 0.456], [0.61, 0.446], [0.67, 0.436], [0.65, 0.428],
+		[0.52, 0.418], [0.40, 0.411], [0.32, 0.402], [0.26, 0.391], [0.31, 0.382],
+		[0.40, 0.376], [0.56, 0.367], [0.67, 0.358], [0.68, 0.348], [0.67, 0.334],
+		[0.62, 0.322], [0.63, 0.314], [0.60, 0.305], [0.49, 0.292], [0.35, 0.282],
+		[0.29, 0.264], [0.30, 0.248], [0.44, 0.237], [0.62, 0.227], [0.70, 0.214],
+		[0.74, 0.203], [0.67, 0.194], [0.60, 0.186], [0.44, 0.178], [0.24, 0.172],
+		[0.15, 0.163], [0.27, 0.154], [0.39, 0.145], [0.34, 0.132],
 	],
 	"enchanted-forest": [
 		[0.45, 0.975], [0.55, 0.948], [0.41, 0.912], [0.60, 0.885], [0.37, 0.855],
@@ -118,6 +129,30 @@ static func compute_anchors(map_id: String, level_count: int) -> Array:
 		var target := total * 0.5 if n == 1 else (float(i) / float(n - 1)) * total
 		out.append(_sample_road(road, dists, target))
 	return out
+
+
+## Returns the exact intermediate normalized road vertices between level seg_idx and seg_idx + 1
+## so the dotted cobblestone trail & walking avatar hug every road bend and bridge!
+static func road_subpath(map_id: String, level_count: int, seg_idx: int) -> Array[Vector2]:
+	var pts: Array[Vector2] = []
+	var n := clampi(level_count, 1, 30)
+	if n <= 1 or seg_idx < 0 or seg_idx >= n - 1:
+		return pts
+	var road: Array = MAP_ROADS.get(map_id, MAP_ROADS["emerald-meadows"])
+	var aspect := 8.0 if map_id == "emerald-meadows" else 6.0
+	var dists: Array[float] = [0.0]
+	var total := 0.0
+	for i in range(1, road.size()):
+		var dx := float(road[i][0]) - float(road[i - 1][0])
+		var dy := (float(road[i][1]) - float(road[i - 1][1])) * aspect
+		total += sqrt(dx * dx + dy * dy)
+		dists.append(total)
+	var d_start := (float(seg_idx) / float(n - 1)) * total
+	var d_end := (float(seg_idx + 1) / float(n - 1)) * total
+	for i in range(road.size()):
+		if dists[i] > d_start + 0.005 and dists[i] < d_end - 0.005:
+			pts.append(Vector2(float(road[i][0]), float(road[i][1])))
+	return pts
 
 
 static func _sample_road(road: Array, dists: Array[float], target: float) -> Array:

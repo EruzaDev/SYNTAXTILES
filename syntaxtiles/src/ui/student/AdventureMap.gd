@@ -18,6 +18,7 @@ const IDLE_MOTION := preload("res://src/ui/components/IdleMotion.gd")
 const MAP_AVATAR := preload("res://src/ui/components/MapAvatar.gd")
 const SFX := preload("res://src/ui/components/SfxPlayer.gd")
 const MUSIC := preload("res://src/ui/components/MusicPlayer.gd")
+const CURATED := preload("res://src/infrastructure/CuratedLessonStore.gd")
 
 const TOTAL_MAP_LEVELS := 30
 
@@ -152,6 +153,7 @@ var _travel_from: Vector2 = Vector2.ZERO
 var _travel_to: Vector2 = Vector2.ZERO
 var _zone_music: String = ""
 var _active_map_tex: Texture2D = MAP_TEXTURE
+var _active_map_id: String = "emerald-meadows"
 var _is_curated_map: bool = false
 var nodes := {}
 
@@ -177,6 +179,7 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 	_walk_path.clear()
 	_profile = profile.duplicate(true) if profile is Dictionary else {}
 	var map_id := str(lesson.get("settings", {}).get("map_id", lesson.get("mapId", "emerald-meadows"))) if lesson is Dictionary else "emerald-meadows"
+	_active_map_id = map_id
 	var map_path: String = str(MAP_TEXTURES.get(map_id, "res://assets/level_map/background_levels.jpeg"))
 	var loaded_tex: Variant = load(map_path) if ResourceLoader.exists(map_path) else MAP_TEXTURE
 	_active_map_tex = loaded_tex if loaded_tex is Texture2D else MAP_TEXTURE
@@ -472,8 +475,12 @@ func build_road_path(from_idx: int, to_idx: int) -> Array[Vector2]:
 	while cur != b:
 		var nxt := cur + step
 		var seg_key := cur if step > 0 else nxt
-		if not _is_curated_map and SEGMENT_WAYPOINTS.has(seg_key):
-			var wps: Array = SEGMENT_WAYPOINTS[seg_key]
+		var wps: Array = []
+		if _is_curated_map:
+			wps = CURATED.road_subpath(_active_map_id, _node_centers.size(), seg_key)
+		elif SEGMENT_WAYPOINTS.has(seg_key):
+			wps = SEGMENT_WAYPOINTS[seg_key]
+		if not wps.is_empty():
 			if step > 0:
 				for wp in wps:
 					pts.append(Vector2(wp.x * _map_width, wp.y * _map_height))
@@ -718,7 +725,10 @@ func _draw_atmosphere() -> void:
 	var dot_spacing := 12.0 * s
 	for i in range(count - 1):
 		var pts: Array[Vector2] = [_node_centers[i]]
-		if not _is_curated_map and SEGMENT_WAYPOINTS.has(i):
+		if _is_curated_map:
+			for wp in CURATED.road_subpath(_active_map_id, count, i):
+				pts.append(Vector2(wp.x * w, wp.y * h))
+		elif SEGMENT_WAYPOINTS.has(i):
 			for wp in SEGMENT_WAYPOINTS[i]:
 				pts.append(Vector2(wp.x * w, wp.y * h))
 		pts.append(_node_centers[i + 1])

@@ -67,9 +67,37 @@ func load_all() -> void:
 			if loaded.ok: _offer(loaded.data)
 	for curated in CURATED.list_downloaded():
 		_offer_curated(curated)
+	if DisplayServer.get_name() != "headless":
+		_load_bundled_docx_lessons()
 	lessons.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a.title).naturalnocasecmp_to(str(b.title)) < 0)
 	if active().is_empty() and not lessons.is_empty(): settings.active_lesson_id = lessons[0].lesson_id
 	_apply_preferences()
+
+
+func _load_bundled_docx_lessons() -> void:
+	# 1. Original 20-exercise lesson transcribed from docs/content/source/sentences.docx
+	var s_loaded: Dictionary = repo.load_bundled("res://data/lessons/sentences_draft.json")
+	if s_loaded.ok and s_loaded.data is Dictionary:
+		var s_data: Dictionary = s_loaded.data.duplicate(true)
+		if str(s_data.get("title", "")).strip_edges().is_empty():
+			s_data["title"] = "Grade 7 Sentences (Original)"
+		_offer_curated(s_data)
+	# 2. Combined 20-exercise Business Letters lesson
+	var combined: Dictionary = {}
+	for path in BUSINESS_DRAFTS:
+		var b_loaded: Dictionary = repo.load_bundled(path)
+		if not b_loaded.ok or not b_loaded.data is Dictionary:
+			combined = {}
+			break
+		if combined.is_empty():
+			combined = b_loaded.data.duplicate(true)
+			combined.lesson_id = BUSINESS_LESSON_ID
+			combined.title = "Business Letters"
+			combined.levels = []
+		combined.levels.append_array(b_loaded.data.levels.duplicate(true))
+	if not combined.is_empty() and combined.levels.size() == 20:
+		_migrate_business_progress(combined)
+		_offer_curated(combined)
 
 
 func _offer_curated(lesson: Dictionary) -> void:

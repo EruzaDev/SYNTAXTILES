@@ -13,6 +13,22 @@ const BUTTON := preload("res://src/ui/components/GameButton.tscn")
 const BG_TEX := preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
 const CURATED := preload("res://src/infrastructure/CuratedLessonStore.gd")
 
+const TILE_PNGS := {
+	"blue": "res://assets/tiles_blank/tile_blue.png",
+	"#2563eb": "res://assets/tiles_blank/tile_blue.png",
+	"gold": "res://assets/tiles_blank/tile_gold.png",
+	"#eab308": "res://assets/tiles_blank/tile_gold.png",
+	"purple": "res://assets/tiles_blank/tile_purple.png",
+	"#9333ea": "res://assets/tiles_blank/tile_purple.png",
+	"pink": "res://assets/tiles_blank/tile_pink.png",
+	"#db2777": "res://assets/tiles_blank/tile_pink.png",
+	"emerald": "res://assets/tiles_blank/tile_emerald.png",
+	"#15803d": "res://assets/tiles_blank/tile_emerald.png",
+	"teal": "res://assets/tiles_blank/tile_teal.png",
+	"#0d9488": "res://assets/tiles_blank/tile_teal.png",
+	"#0f766e": "res://assets/tiles_blank/tile_teal.png",
+}
+
 const COLOR_MAP := {
 	"blue": "#2563EB",
 	"gold": "#EAB308",
@@ -228,24 +244,47 @@ func _tile_button(text: String, tex_val: Variant, selected: bool = false) -> But
 	var btn := Button.new()
 	btn.text = text
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	btn.custom_minimum_size = Vector2(110, 52)
+	btn.custom_minimum_size = Vector2(116, 62)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var col := _resolve_color(str(tex_val))
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("fffbf0")
-	normal.border_color = Color("f59e0b") if selected else col
-	normal.border_width_left = 4
-	normal.border_width_right = 4
-	normal.border_width_top = 4
-	normal.border_width_bottom = 8
-	normal.set_corner_radius_all(14)
-	normal.set_content_margin_all(10)
-	btn.add_theme_stylebox_override("normal", normal)
-	btn.add_theme_stylebox_override("hover", normal)
-	btn.add_theme_stylebox_override("pressed", normal)
+	var key := str(tex_val).strip_edges().to_lower()
+	var png_path: String = str(TILE_PNGS.get(key, "res://assets/tiles_blank/tile_blue.png"))
+	var tex: Variant = load(png_path) if ResourceLoader.exists(png_path) else null
+	if tex is Texture2D:
+		var normal := StyleBoxTexture.new()
+		normal.texture = tex
+		normal.texture_margin_left = 26
+		normal.texture_margin_right = 26
+		normal.texture_margin_top = 20
+		normal.texture_margin_bottom = 26
+		normal.content_margin_left = 14
+		normal.content_margin_right = 14
+		normal.content_margin_top = 10
+		normal.content_margin_bottom = 14
+		normal.modulate_color = Color(1.08, 1.04, 0.85, 1.0) if selected else Color.WHITE
+		var hover := normal.duplicate()
+		hover.modulate_color = Color(1.06, 1.06, 1.02, 1.0)
+		btn.add_theme_stylebox_override("normal", normal)
+		btn.add_theme_stylebox_override("hover", hover)
+		btn.add_theme_stylebox_override("pressed", normal)
+	else:
+		var col := _resolve_color(str(tex_val))
+		var fallback := StyleBoxFlat.new()
+		fallback.bg_color = Color("fffbf0")
+		fallback.border_color = Color("f59e0b") if selected else col
+		fallback.border_width_left = 4
+		fallback.border_width_right = 4
+		fallback.border_width_top = 4
+		fallback.border_width_bottom = 8
+		fallback.set_corner_radius_all(14)
+		fallback.set_content_margin_all(10)
+		btn.add_theme_stylebox_override("normal", fallback)
+		btn.add_theme_stylebox_override("hover", fallback)
+		btn.add_theme_stylebox_override("pressed", fallback)
 	btn.add_theme_font_override("font", STYLE.TITLE_FONT)
 	btn.add_theme_font_size_override("font_size", 16)
 	btn.add_theme_color_override("font_color", Color("1e293b"))
+	btn.add_theme_color_override("font_hover_color", Color("0f172a"))
+	btn.add_theme_color_override("font_pressed_color", Color("0f172a"))
 	return btn
 
 
@@ -265,12 +304,14 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 
 	var redraw := func() -> void:
 		for i in range(buttons.size()):
-			var opt: Dictionary = options[i]
 			var is_sel: bool = state["selected"] == i
-			var col := Color("f59e0b") if is_sel else _resolve_color(str(opt.get("texture", "blue")))
-			var sb: StyleBoxFlat = buttons[i].get_theme_stylebox("normal").duplicate()
-			sb.border_color = col
-			sb.bg_color = Color("fef3c7") if is_sel else Color("fffbf0")
+			var sb: StyleBox = buttons[i].get_theme_stylebox("normal").duplicate()
+			if sb is StyleBoxTexture:
+				sb.modulate_color = Color(1.12, 1.05, 0.78, 1.0) if is_sel else Color.WHITE
+			elif sb is StyleBoxFlat:
+				var opt: Dictionary = options[i]
+				sb.border_color = Color("f59e0b") if is_sel else _resolve_color(str(opt.get("texture", "blue")))
+				sb.bg_color = Color("fef3c7") if is_sel else Color("fffbf0")
 			buttons[i].add_theme_stylebox_override("normal", sb)
 			buttons[i].add_theme_stylebox_override("hover", sb)
 
@@ -344,11 +385,13 @@ func _build_true_false(host: VBoxContainer, q: Dictionary) -> void:
 	row.add_child(btn_f)
 
 	var redraw := func() -> void:
-		var sbt: StyleBoxFlat = btn_t.get_theme_stylebox("normal").duplicate()
-		sbt.bg_color = Color("dcfce7") if state["choice"] == 1 else Color("fffbf0")
+		var sbt: StyleBox = btn_t.get_theme_stylebox("normal").duplicate()
+		if sbt is StyleBoxTexture: sbt.modulate_color = Color(1.12, 1.08, 0.80, 1.0) if state["choice"] == 1 else Color.WHITE
+		elif sbt is StyleBoxFlat: sbt.bg_color = Color("dcfce7") if state["choice"] == 1 else Color("fffbf0")
 		btn_t.add_theme_stylebox_override("normal", sbt)
-		var sbf: StyleBoxFlat = btn_f.get_theme_stylebox("normal").duplicate()
-		sbf.bg_color = Color("fce7f3") if state["choice"] == 0 else Color("fffbf0")
+		var sbf: StyleBox = btn_f.get_theme_stylebox("normal").duplicate()
+		if sbf is StyleBoxTexture: sbf.modulate_color = Color(1.12, 1.08, 0.80, 1.0) if state["choice"] == 0 else Color.WHITE
+		elif sbf is StyleBoxFlat: sbf.bg_color = Color("fce7f3") if state["choice"] == 0 else Color("fffbf0")
 		btn_f.add_theme_stylebox_override("normal", sbf)
 
 	btn_t.pressed.connect(func() -> void:
@@ -597,27 +640,9 @@ func _render_summary() -> void:
 	vbox.add_child(done_btn)
 
 
-func _wood_box_style() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color("6e4423")
-	sb.border_color = Color("4a2b13")
-	sb.border_width_top = 2
-	sb.border_width_left = 2
-	sb.border_width_right = 2
-	sb.border_width_bottom = 5
-	sb.set_corner_radius_all(14)
-	sb.set_content_margin_all(10)
-	return sb
+func _wood_box_style() -> StyleBox:
+	return STYLE.svg_frame("top", 10, 6)
 
 
-func _parchment_box_style() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color("faf3e0")
-	sb.border_color = Color("6e4423")
-	sb.border_width_top = 4
-	sb.border_width_left = 4
-	sb.border_width_right = 4
-	sb.border_width_bottom = 7
-	sb.set_corner_radius_all(18)
-	sb.set_content_margin_all(16)
-	return sb
+func _parchment_box_style() -> StyleBox:
+	return STYLE.svg_plaque(24, 18)
