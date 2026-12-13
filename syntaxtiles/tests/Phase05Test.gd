@@ -7,6 +7,7 @@ const STORE = preload("res://src/infrastructure/VersionedStore.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const OUTCOME = preload("res://src/domain/RoundOutcome.gd")
 const CONTENT = preload("res://src/domain/ContentValidator.gd")
+const SFX = preload("res://src/ui/components/SfxPlayer.gd")
 var failures: Array[String] = []
 var checks := 0
 var lesson: Dictionary
@@ -20,6 +21,9 @@ func _init() -> void:
 func run() -> void:
 	lesson = REPO.new().load_bundled("res://data/lessons/development_fixture.json").data
 	var board = _new_board("complete")
+	var complete_sounds: Array = []
+	board.result_sound_requested.connect(func(sound: String) -> void: complete_sounds.append(sound))
+	check(SFX.STREAMS.game_loss is AudioStreamMP3 and SFX.STREAMS.game_finish is AudioStreamMP3, "requested result sounds are imported MP3 streams")
 	var deadline: int = board._deadline
 	_step_to_three(board, false)
 	check(board._timer_running and board._deadline == deadline, "single countdown continues through both stages")
@@ -32,21 +36,33 @@ func run() -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.position = into
 	board._drag._input(motion)
+	var snap_rect: Rect2 = board._socket.get_global_transform_with_canvas() * board._socket.tile_content_rect()
+	check(board._drag._preview.get_rect().is_equal_approx(snap_rect), "structure drag preview aligns with socket content")
 	_mouse(board._drag, into, false)
 	check(board._dialog.visible and board.session.snapshot().attempt.stages[2].original == "complex", "structure answer recorded before mandatory justification")
 	board._on_drop(board._structure_tiles[0], board._socket)
 	check(board.session.snapshot().attempt.stages.size() == 3, "duplicate structure drop ignored")
+	board._deadline = Time.get_ticks_msec() + 200
 	_reason(board, "d3-a3")
-	check(board.session.snapshot().state == "review" and board._stage3_locked and board._timer_running, "third justification enters timed final review")
+	check(board.session.snapshot().state == "review" and board._stage3_locked and not board._timer_running, "third justification stops countdown on entry to final review")
+	var review_remaining: float = board._remaining()
+	var review_elapsed: float = board.session.snapshot().attempt.elapsed_seconds
+	await create_timer(0.35).timeout
+	board._process(0)
+	check(is_equal_approx(board._remaining(), review_remaining) and board.session.snapshot().state == "review", "time spent in review does not decrease remaining time or cause timeout")
+	check(is_equal_approx(board.session.snapshot().attempt.elapsed_seconds, review_elapsed), "review time does not increase recorded elapsed time")
 	board._summary_action("check")
 	check(board.session.snapshot().state == "completed" and board._outcome.points == 100 and board._outcome.stars == 3, "all-correct final result and completion bonus")
+	check(complete_sounds == ["game_finish"], "successful completion requests the finish sound")
 	var store = STORE.new(base)
 	var saved: Dictionary = store.read("attempts", "complete")
 	check(saved.ok and saved.data.attempt.status == "completed" and saved.data.attempt.stages.size() == 3, "completed attempt survives reload")
+	check(is_equal_approx(saved.data.attempt.elapsed_seconds, review_elapsed) and is_equal_approx(saved.data.attempt.remaining_seconds, review_remaining), "saved timing excludes time in final review")
 	var progress: Dictionary = store.read("progress", "dev-lesson")
 	check(progress.ok and progress.data.levels["dev-level-3"].best_points == 100 and progress.data.levels["dev-level-3"].rewards.size() == 3, "best score and rewards saved")
 	var generation: int = progress.generation
 	board._summary_action("check")
+	check(complete_sounds == ["game_finish"], "duplicate finalization cannot repeat the result sound")
 	check(STORE.new(base).read("progress", "dev-lesson").generation == generation, "duplicate check cannot grant rewards again")
 	check(ARCHIVE.new(base).save(board.session.snapshot().attempt, board._outcome, 70).ok, "replaying saved attempt is idempotent")
 	check(STORE.new(base).read("progress", "dev-lesson").generation == generation, "archive retry does not duplicate rewards")
@@ -57,6 +73,8 @@ func run() -> void:
 	board.queue_free()
 	await process_frame
 	var mixed = _new_board("mixed")
+	var replay_sounds: Array = []
+	mixed.result_sound_requested.connect(func(sound: String) -> void: replay_sounds.append(sound))
 	_step_to_three(mixed, true)
 	mixed._on_drop(mixed._structure_tiles[0], mixed._socket)
 	check(mixed.session.snapshot().attempt.stages[2].original == "simple" and mixed.session.snapshot().attempt.stages[2].correction == "complex", "incorrect structure and correction kept separately")
@@ -67,31 +85,57 @@ func run() -> void:
 	check(mixed._outcome.points == 20 and mixed._outcome.stars == 0 and mixed._outcome.correct_stages == 0, "mixed mistakes and retries never receive first-answer credit")
 	check(mixed.session.snapshot().attempt.stages[2].justification_attempts.size() == 2, "reason retry history retained")
 	check(mixed._next_level() == "dev-level-4", "previously unlocked level stays unlocked after a lower score")
+	check(replay_sounds == ["game_finish"], "replay with an already unlocked next level requests finish sound")
 	var low_archive = ARCHIVE.new(base + "-low")
 	check(low_archive.save(mixed.session.snapshot().attempt, mixed._outcome, 70).ok and not low_archive.is_next_unlocked("dev-lesson", "dev-level-3"), "low score alone does not unlock next level")
 	check(STORE.new(base).read("progress", "dev-lesson").data.levels["dev-level-3"].best_points == 100, "lower retry cannot overwrite best score")
 	mixed.queue_free()
 	await process_frame
+	var failed = _new_board("failed")
+	failed._archive = ARCHIVE.new(base + "-no-unlock")
+	var fail_sounds: Array = []
+	failed.result_sound_requested.connect(func(sound: String) -> void: fail_sounds.append(sound))
+	_step_to_three(failed, true)
+	failed._on_drop(failed._structure_tiles[0], failed._socket)
+	_reason(failed, "d3-a3")
+	failed._summary_action("check")
+	check(failed._next_level().is_empty() and fail_sounds == ["game_loss"], "below-threshold result without an unlocked next level requests loss sound")
+	failed.queue_free()
+	await process_frame
 	var timeout = _new_board("timeout")
+	var timeout_sounds: Array = []
+	timeout.result_sound_requested.connect(func(sound: String) -> void: timeout_sounds.append(sound))
 	timeout._deadline = Time.get_ticks_msec() - 1
 	timeout._on_drop(timeout._tiles[2], timeout._socket)
 	var timed: Dictionary = STORE.new(base).read("attempts", "timeout")
 	check(timeout.session.snapshot().state == "timed_out" and timed.ok and timed.data.attempt.status == "timed_out", "late answer loses race to recorded timeout")
 	check(timeout.session.snapshot().attempt.stages.is_empty() and timeout._summary != null, "timeout offers learning review without recording late answer")
+	timeout._timeout()
+	check(timeout_sounds == ["game_loss"], "timeout requests loss sound exactly once")
 	var retried := []
 	timeout.restart_requested.connect(func(id: String) -> void: retried.append(id))
 	timeout._summary_action("retry")
 	check(retried == ["dev-level-3"], "timeout offers retry of same level")
 	timeout.queue_free()
 	await process_frame
-	var timed_review = _new_board("review-timeout")
-	_step_to_three(timed_review, false)
-	timed_review._on_drop(timed_review._structure_tiles[2], timed_review._socket)
-	_reason(timed_review, "d3-a3")
-	timed_review._deadline = Time.get_ticks_msec() - 1
-	timed_review._summary_action("check")
-	check(timed_review.session.snapshot().state == "timed_out" and not timed_review._outcome.complete, "timeout wins over final review submission")
-	timed_review.queue_free()
+	var late_reason = _new_board("reason-timeout")
+	_step_to_three(late_reason, false)
+	late_reason._on_drop(late_reason._structure_tiles[2], late_reason._socket)
+	late_reason._deadline = Time.get_ticks_msec() - 1
+	_reason(late_reason, "d3-a3")
+	check(late_reason.session.snapshot().state == "timed_out" and not late_reason._outcome.complete, "timeout wins if final justification is submitted after expiry")
+	late_reason.queue_free()
+	await process_frame
+	var feedback = _new_board("review-feedback")
+	_step_to_three(feedback, false)
+	feedback._on_drop(feedback._structure_tiles[2], feedback._socket)
+	feedback.feedback_delay = 0.2
+	feedback._deadline = Time.get_ticks_msec() + 100
+	_reason(feedback, "d3-a3")
+	check(feedback.session.snapshot().state == "review" and not feedback._timer_running, "timer freezes immediately before success feedback delay")
+	await create_timer(0.3).timeout
+	check(feedback._stage3_locked and feedback.session.snapshot().state == "review", "feedback delay cannot time out an accepted final justification")
+	feedback.queue_free()
 	await process_frame
 	var pause = _new_board("pause")
 	var before: float = pause._remaining()

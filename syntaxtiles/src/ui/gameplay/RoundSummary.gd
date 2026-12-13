@@ -47,7 +47,8 @@ func show_review(exercise: Dictionary, attempt: Dictionary, remaining: float, in
 	sentence_lbl.add_theme_font_size_override("font_size", 13)
 	sentence_lbl.add_theme_color_override("font_color", Color("261005"))
 	top_bar.add_child(sentence_lbl)
-	top_bar.add_child(_pill("⏱ %02d:%02d" % [int(remaining) / 60, int(remaining) % 60], Color("3b1e0a"), Color("ffe7a0")))
+	var displayed_remaining := maxi(0, ceili(remaining))
+	top_bar.add_child(_pill("⏱ %02d:%02d" % [displayed_remaining / 60, displayed_remaining % 60], Color("3b1e0a"), Color("ffe7a0")))
 
 	var stages: Array = attempt.get("stages", [])
 	var titles := ["1. CLAUSES", "2. PARTS", "3. STRUCTURE"]

@@ -80,8 +80,12 @@
       "implementation": "syntaxtiles/src/ui/components/GameStyle.gd"
     }
   ],
+  "requested_result_audio": [
+    {"path": "syntaxtiles/assets/audio/sfx/game-loss_retry.mp3", "format": "MP3", "source": "user-supplied local project file", "purpose": "timeout and failed level result", "license_status": "rights and provenance not yet documented"},
+    {"path": "syntaxtiles/assets/audio/sfx/game_finish.mp3", "format": "MP3", "source": "user-supplied local project file", "purpose": "passing or next-level-eligible result", "license_status": "rights and provenance not yet documented"}
+  ],
   "missing_or_unresolved": [
-    "audio files",
+    "audio provenance and license records",
     "local Boogaloo, Capriola, and Sometype Mono font files plus licenses",
     "individually exported UI sprites referenced by the Stitch system",
     "dynamic map path/node overlay assets",

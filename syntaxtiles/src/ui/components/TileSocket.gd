@@ -7,6 +7,11 @@ var highlighted := false
 var feedback_state := ""
 
 
+func tile_content_rect() -> Rect2:
+	var inset := 8.0 if wooden_frame else 2.0
+	return Rect2(Vector2(inset, inset), (size - Vector2.ONE * inset * 2.0).max(Vector2.ZERO))
+
+
 func _ready() -> void:
 	add_to_group("tile_sockets")
 

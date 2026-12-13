@@ -28,6 +28,8 @@ func run() -> void:
 	check(board.session.snapshot().attempt.stages.is_empty(), "invalid drop does not submit")
 	_mouse(board._drag, from, true)
 	_motion(board._drag, into)
+	var snap_rect: Rect2 = board._socket.get_global_transform_with_canvas() * board._socket.tile_content_rect()
+	check(board._drag._preview.get_rect().is_equal_approx(snap_rect), "clause drag preview aligns with socket content")
 	_mouse(board._drag, into, false)
 	check(board._dialog.visible and board.session.snapshot().state == "justification", "mouse drag submits and opens mandatory modal")
 	var attempt: Dictionary = board.session.snapshot().attempt.stages[0]

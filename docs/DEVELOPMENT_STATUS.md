@@ -1,5 +1,23 @@
 # Development Status
 
+## Stage 1 and Stage 3 sentence containment
+
+On `fix/stage-text-containment`, the shared sentence board keeps its scrollable text within the parchment at both stages, displays whole lines at rest, and wraps long unbroken words. The board adapts to the large-text setting; long sentences retain a scrollbar and can be read through the last line. Stage-progress captions and drop prompts also fit their frames at tested sizes. No sentence wording or answer keys were changed.
+
+Verification on Windows with Godot 4.6: `syntaxtiles/scripts/run-tests.ps1` passed smoke, Phase 01 (38), Phase 02 (44), Phase 03 (21), Phase 04 (54), Phase 05 (54), Phase 06 (46), and visual layout (339) checks. Four Python tests passed with `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Actual OpenGL renders using unapproved source draft sentences were inspected for both stages at 320×568 and 390×844; desktop and physical Android touch scrolling remain to be checked manually.
+
+## Result sounds and tile socket alignment
+
+On `fix/results-sfx-tile-alignment`, the user-supplied loss/retry and finish MP3s are requested once for timeout/failed and passing/next-level-eligible outcomes respectively, through the existing SFX settings. Stage 1 and Stage 3 placed tiles and magnetic previews share the socket inset; Stage 3's frame matches the structure tiles' proportions. The two supplied audio files are copied unchanged and their release provenance remains undocumented.
+
+Verification on Windows with Godot 4.6: `syntaxtiles/scripts/run-tests.ps1` passed smoke, Phase 01 (38), Phase 02 (44), Phase 03 (21), Phase 04 (54), Phase 05 (54), Phase 06 (46), and visual layout (252) checks. The expanded `VisualLayoutTest.gd` was then rerun separately with all seven Stage 1/3 tile artworks: 282 checks passed. Four Python tests passed with `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Actual OpenGL captures of placed Stage 1 and Stage 3 tiles at 320×568 and 390×844 were inspected. Sound playback/mute behavior requires listening on desktop and physical Android; physical touch and audio testing were not performed.
+
+## Final Review countdown
+
+On `fix/stop-timer-final-review`, a correctly submitted Stage 3 justification freezes the authoritative countdown before success feedback and Final Review. The displayed remaining time and saved attempt duration exclude review time; expiry still takes precedence if the justification arrives too late. Check Answers remains responsible for finalizing the attempt once.
+
+Verification on Windows with Godot 4.6: `syntaxtiles/scripts/run-tests.ps1` passed the boot smoke test, Phase 01 (38), Phase 02 (44), Phase 03 (20), Phase 04 (54), Phase 05 (46), Phase 06 (46), and visual layout (240) checks. `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v` passed four tests. The timer checks use automated events; hands-on desktop and physical Android verification remain outstanding.
+
 ## UI Overlap Fixes, Strict Mobile Desktop Window & Multi-Platform Exports (Android APK, Windows EXE, Linux)
 
 Audited every screen, modal, and gameplay stage across `320×568`, `360×640`, `360×720`, `360×740`, `360×800`, `390×760`, `390×844`, `390×884`, and `412×915` (including normal and large sentence text modes):
