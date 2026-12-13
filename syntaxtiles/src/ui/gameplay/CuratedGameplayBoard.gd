@@ -15,8 +15,10 @@ signal restart_requested(level_id: String)
 const STYLE := preload("res://src/ui/components/GameStyle.gd")
 const DEV_FONTS := preload("res://src/ui/components/DevFontCatalog.gd")
 const SFX := preload("res://src/ui/components/SfxPlayer.gd")
-const BG_TEX := preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
-const BOARD_TEX := preload("res://assets/boards/board.png")
+const ANIMATED_BG := preload("res://src/ui/components/AnimatedMeadowBackground.tscn")
+const ICON := preload("res://src/ui/components/IconButton.tscn")
+const BOARD := preload("res://src/ui/components/SentenceBoard.tscn")
+const SOCKET := preload("res://src/ui/components/TileSocket.tscn")
 const STAR_TEX := preload("res://assets/rewards/star_yellow1.png")
 const MENU_FONT := preload("res://assets/fonts/MatchaBlock.otf")
 const CURATED := preload("res://src/infrastructure/CuratedLessonStore.gd")
@@ -75,20 +77,18 @@ func _build_shell() -> void:
 	for c in get_children():
 		c.queue_free()
 
-	# Bright sunlit Emerald Meadows backdrop (matching original GameplayBoard.tscn)
-	var bg := TextureRect.new()
-	bg.texture = BG_TEX
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	# Official Animated Emerald Meadows backdrop (butterflies & sunlight, identical to GameplayBoard.gd)
+	var background = ANIMATED_BG.instantiate()
+	background.name = "AnimatedBackground"
+	background.motion_intensity = 0.75
+	add_child(background)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 14)
-	margin.add_theme_constant_override("margin_right", 14)
+	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_right", 16)
 	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_bottom", 12)
 	add_child(margin)
 
 	var scroll := ScrollContainer.new()
@@ -100,21 +100,20 @@ func _build_shell() -> void:
 	_root_box = VBoxContainer.new()
 	_root_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_root_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_root_box.add_theme_constant_override("separation", 10)
+	_root_box.add_theme_constant_override("separation", 8)
 	scroll.add_child(_root_box)
 
-	# 1. Authentic Wooden Top HUD Bar (Back square + Level/Round + ★ Score)
+	# 1. Official Wooden Top HUD Bar (identical to GameplayBoard.gd)
 	var hud_panel := PanelContainer.new()
-	hud_panel.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 10, 6))
+	hud_panel.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 6, 5))
 	_root_box.add_child(hud_panel)
 
 	var hud := HBoxContainer.new()
-	hud.add_theme_constant_override("separation", 10)
+	hud.add_theme_constant_override("separation", 6)
 	hud_panel.add_child(hud)
 
-	var back := _oval_button("<", "parchment", true)
-	back.custom_minimum_size = Vector2(44, 42)
-	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var back = ICON.instantiate()
+	back.label = "‹"
 	back.pressed.connect(func() -> void: exit_requested.emit())
 	hud.add_child(back)
 
@@ -171,30 +170,24 @@ func _render_question() -> void:
 		"true_false": "TRUE OR FALSE",
 		"tile_order": "BUILD THE SENTENCE",
 	}
+	# 2. Official Wooden Stage Banner (STYLE.svg_plaque_header, identical to GameplayBoard.gd)
 	var stage_pill := PanelContainer.new()
 	stage_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	stage_pill.add_theme_stylebox_override("panel", STYLE.svg_button("wood", "normal"))
+	stage_pill.add_theme_stylebox_override("panel", STYLE.svg_plaque_header(18, 7))
 	_stage_host.add_child(stage_pill)
 	var stage_lbl := Label.new()
-	stage_lbl.text = "  QUESTION %d • %s  " % [_q_idx + 1, str(type_names.get(q_type, "CHALLENGE"))]
+	stage_lbl.text = "QUESTION %d • %s" % [_q_idx + 1, str(type_names.get(q_type, "CHALLENGE"))]
 	stage_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stage_lbl.add_theme_font_override("font", MENU_FONT)
-	stage_lbl.add_theme_font_size_override("font_size", 13)
-	stage_lbl.add_theme_color_override("font_color", Color("fff6dc"))
+	stage_lbl.add_theme_font_override("font", STYLE.TITLE_FONT)
+	stage_lbl.add_theme_font_size_override("font_size", 14)
+	stage_lbl.add_theme_color_override("font_color", Color("ffe7a0"))
 	stage_lbl.add_theme_constant_override("outline_size", 4)
-	stage_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	stage_lbl.add_theme_color_override("font_outline_color", Color("2b1207"))
 	stage_pill.add_child(stage_lbl)
 
-	# 3. Recessed Dark-Slate Progress Tray (matching 1. CLAUSES / 2. PARTS / 3. STRUCTURE)
+	# 3. Official Wooden Frame + Recessed Dark-Slate Progress Tray (STYLE.wood(4))
 	var tray_wood := PanelContainer.new()
-	var tw_sb := StyleBoxFlat.new()
-	tw_sb.bg_color = Color("6e4423")
-	tw_sb.border_color = Color("4a2b13")
-	tw_sb.set_border_width_all(2)
-	tw_sb.border_width_bottom = 5
-	tw_sb.set_corner_radius_all(16)
-	tw_sb.set_content_margin_all(8)
-	tray_wood.add_theme_stylebox_override("panel", tw_sb)
+	tray_wood.add_theme_stylebox_override("panel", STYLE.wood(4))
 	_stage_host.add_child(tray_wood)
 
 	var tray_row := HBoxContainer.new()
@@ -221,46 +214,21 @@ func _render_question() -> void:
 		slot.add_child(slbl)
 		tray_row.add_child(slot)
 
-	# 4. Authentic Carved Wooden Sentence Board (board.png with leaves & stones!)
-	var board_panel := PanelContainer.new()
-	board_panel.custom_minimum_size = Vector2(0, 128)
-	var board_sb := StyleBoxTexture.new()
-	board_sb.texture = BOARD_TEX
-	board_sb.texture_margin_left = 42
-	board_sb.texture_margin_right = 42
-	board_sb.texture_margin_top = 34
-	board_sb.texture_margin_bottom = 36
-	board_sb.content_margin_left = 26
-	board_sb.content_margin_right = 26
-	board_sb.content_margin_top = 20
-	board_sb.content_margin_bottom = 22
-	board_panel.add_theme_stylebox_override("panel", board_sb)
-	_stage_host.add_child(board_panel)
+	# 4. Official SentenceBoard.tscn (exact carved wooden board with leaves & stones!)
+	var board = BOARD.instantiate()
+	board.custom_minimum_size.y = 180
+	var sentence_margin: Control = board.get_node("Margin")
+	sentence_margin.offset_left = 54
+	sentence_margin.offset_right = -54
+	sentence_margin.offset_top = 50
+	sentence_margin.offset_bottom = -42
+	_stage_host.add_child(board)
 
-	var board_vbox := VBoxContainer.new()
-	board_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	board_vbox.add_theme_constant_override("separation", 6)
-	board_panel.add_child(board_vbox)
-
-	var prompt := Label.new()
-	prompt.text = str(q.get("prompt", "Solve this tile challenge!"))
-	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.add_theme_font_override("font", DEV_FONTS.current_body_font())
-	prompt.add_theme_font_size_override("font_size", 15)
-	prompt.add_theme_color_override("font_color", Color("3b1d0b"))
-	board_vbox.add_child(prompt)
-
+	var sentence_lbl: Label = board.get_node("Margin/Scroll/Sentence")
+	sentence_lbl.add_theme_font_override("font", STYLE.body_font())
+	var prompt_str := str(q.get("prompt", "Solve this tile challenge!"))
 	var sentence := str(q.get("sentence", "")).strip_edges()
-	if not sentence.is_empty():
-		var sl := Label.new()
-		sl.text = "\"%s\"" % sentence
-		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		sl.add_theme_font_override("font", DEV_FONTS.current_body_font())
-		sl.add_theme_font_size_override("font_size", 17)
-		sl.add_theme_color_override("font_color", Color("1e293b"))
-		board_vbox.add_child(sl)
+	sentence_lbl.text = prompt_str if sentence.is_empty() else ("%s\n\n\"%s\"" % [prompt_str, sentence])
 
 	# 5. Open Meadow Interactive Area (Drop slots / Tile bank)
 	var interact_host := VBoxContainer.new()
