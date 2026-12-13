@@ -6,6 +6,14 @@ const VALIDATOR = preload("res://src/domain/ContentValidator.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const BADGES = preload("res://src/domain/BadgeProgression.gd")
+const BUSINESS_DRAFTS := [
+	"res://data/lessons/business_letters/lesson-request.json",
+	"res://data/lessons/business_letters/lesson-inquiry.json",
+	"res://data/lessons/business_letters/lesson-complaint.json",
+	"res://data/lessons/business_letters/lesson-application.json",
+]
+const BUSINESS_LESSON_ID := "lesson-business-letters"
+const LEGACY_BUSINESS_IDS := ["lesson-request", "lesson-inquiry", "lesson-complaint", "lesson-application"]
 var base: String
 var store
 var repo
@@ -74,17 +82,67 @@ func _offer(lesson: Dictionary) -> void:
 
 func enable_development_fixture(use_sentences: bool = false) -> bool:
 	if not OS.is_debug_build(): return false
-	var primary_path := "res://data/lessons/sentences_draft.json" if use_sentences else "res://data/lessons/development_fixture.json"
-	var loaded: Dictionary = repo.load_bundled(primary_path)
+	if use_sentences: return enable_business_letter_drafts()
+	var loaded: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
 	if not loaded.ok or not loaded.diagnostics.is_empty(): return false
 	lessons = [loaded.data]
-	if use_sentences:
-		var dev_fix: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
-		if dev_fix.ok and dev_fix.diagnostics.is_empty():
-			lessons.append(dev_fix.data)
 	settings.active_lesson_id = loaded.data.lesson_id
 	development = true
 	return true
+
+
+func enable_business_letter_drafts() -> bool:
+	if not OS.is_debug_build(): return false
+	var combined: Dictionary = {}
+	for path in BUSINESS_DRAFTS:
+		var loaded: Dictionary = repo.load_bundled(path)
+		if not loaded.ok or not loaded.diagnostics.is_empty(): return false
+		if combined.is_empty():
+			combined = loaded.data.duplicate(true)
+			combined.lesson_id = BUSINESS_LESSON_ID
+			combined.title = "Business Letters (Draft)"
+			combined.levels = []
+		combined.levels.append_array(loaded.data.levels.duplicate(true))
+	if combined.levels.size() != 20 or not VALIDATOR.new().validate(combined, false).is_empty(): return false
+	var migrated := _migrate_business_progress(combined)
+	if not migrated.ok:
+		error = "Business-letter progress could not be migrated: " + str(migrated.error)
+		return false
+	lessons = [combined]
+	settings.active_lesson_id = BUSINESS_LESSON_ID
+	development = true
+	return true
+
+
+## Copy old topic progress once; retain the original saves and attempt history.
+## The new lesson uses its own ID, so legacy attempt reconciliation stays separate.
+func _migrate_business_progress(lesson: Dictionary) -> Dictionary:
+	var current: Dictionary = store.read("progress", BUSINESS_LESSON_ID)
+	if not current.ok and current.error != "not found": return current
+	var data: Dictionary = current.get("data", {"schema_version": 1, "levels": {}, "processed_attempts": []}).duplicate(true)
+	if data.get("schema_version") != 1 or not data.get("levels") is Dictionary or not data.get("processed_attempts") is Array:
+		return {"ok": false, "error": "invalid combined progress"}
+	if data.get("business_topics_migrated", false) == true: return {"ok": true}
+	var valid_ids := {}
+	for level in lesson.levels: valid_ids[level.level_id] = true
+	for legacy_id in LEGACY_BUSINESS_IDS:
+		var previous: Dictionary = store.read("progress", legacy_id)
+		if not previous.ok:
+			if previous.error == "not found": continue
+			return previous
+		var old: Dictionary = previous.data
+		if old.get("schema_version") != 1 or not old.get("levels") is Dictionary or not old.get("processed_attempts") is Array:
+			return {"ok": false, "error": "invalid legacy progress"}
+		for level_id in old.levels:
+			if valid_ids.has(level_id) and not data.levels.has(level_id):
+				if not old.levels[level_id] is Dictionary: return {"ok": false, "error": "invalid legacy level"}
+				data.levels[level_id] = old.levels[level_id].duplicate(true)
+		for id in old.processed_attempts:
+			if id not in data.processed_attempts: data.processed_attempts.append(id)
+	# Lesson-complete awards for five-level topics must not imply completion of 20 levels.
+	# Original award records remain intact in the old saves; other awards are derived.
+	data.business_topics_migrated = true
+	return store.write("progress", BUSINESS_LESSON_ID, data)
 
 
 func active() -> Dictionary:

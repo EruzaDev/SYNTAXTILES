@@ -13,7 +13,7 @@ Checklist mapped directly from the **SYNTAXTILES: Digital Game Mechanics** requi
   > *"Master sentence construction by dissecting clauses, syntactic components, and sentence structures—and prove your grammar skills through interactive justifications."*
 - [x] Provide **Start Game** and **How to Play** actions on the Welcome screen.
 - [ ] **Main Menu / Welcome visual polish** (Issue `#6`): align layout, spacing, and typography (`Boogaloo` / `Capriola`) with the Stitch reference (`Design/stitch/html/syntaxtiles_welcome/`) so primary actions fit cleanly without awkward scrolling on portrait screens.
-- [ ] **Enable normal Start Game flow** (Issue `#7`): bundle adviser-approved lessons so tapping **Start Game** enters the main digital board directly at Stage 1 without needing debug preview/draft modes.
+- [ ] **Enable published Start Game flow** (Issue `#7`): adviser-approved lessons are still required for release. Debug builds without approved content now enter clearly marked business-letter drafts directly through Start Game.
 - [ ] Polish the **How to Play** interactive tutorial to full Stitch visual fidelity (Issue `#9`).
 
 ---

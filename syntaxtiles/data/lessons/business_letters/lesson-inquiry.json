@@ -1,0 +1,1743 @@
+{
+  "schema_version": 1,
+  "lesson_id": "lesson-inquiry",
+  "lesson_version": 1,
+  "title": "Letter of Inquiry (Draft)",
+  "status": "draft",
+  "source_sha256": "a9dbc420df85af84c18e8cba40feb1871b39687acc2de090ae6b1316e2c3940c",
+  "settings": {
+    "round_seconds": 150
+  },
+  "levels": [
+    {
+      "level_id": "sent-level-6",
+      "exercises": [
+        {
+          "exercise_id": "ex-06",
+          "sentence": "I am interested in learning more about your institution's scholarship program.",
+          "tokens": [
+            {
+              "id": "ex-06-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-06-t-002",
+              "text": "am",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "id": "ex-06-t-003",
+              "text": "interested",
+              "start": 5,
+              "end": 15
+            },
+            {
+              "id": "ex-06-t-004",
+              "text": "in",
+              "start": 16,
+              "end": 18
+            },
+            {
+              "id": "ex-06-t-005",
+              "text": "learning",
+              "start": 19,
+              "end": 27
+            },
+            {
+              "id": "ex-06-t-006",
+              "text": "more",
+              "start": 28,
+              "end": 32
+            },
+            {
+              "id": "ex-06-t-007",
+              "text": "about",
+              "start": 33,
+              "end": 38
+            },
+            {
+              "id": "ex-06-t-008",
+              "text": "your",
+              "start": 39,
+              "end": 43
+            },
+            {
+              "id": "ex-06-t-009",
+              "text": "institution's",
+              "start": 44,
+              "end": 57
+            },
+            {
+              "id": "ex-06-t-010",
+              "text": "scholarship",
+              "start": 58,
+              "end": 69
+            },
+            {
+              "id": "ex-06-t-011",
+              "text": "program",
+              "start": 70,
+              "end": 77
+            },
+            {
+              "id": "ex-06-t-012",
+              "text": ".",
+              "start": 77,
+              "end": 78
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-06-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  11
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-06-c1",
+              "scope_id": "ex-06-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-06-c2",
+              "scope_id": "ex-06-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-06-c3",
+              "scope_id": "ex-06-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-06-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-06-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-06-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-06-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-06-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) — awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-06-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-06-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-06-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-06-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-06-a2",
+              "explanation": "Draft from sentences.docx — awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-06-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-06-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-06-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-06-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-06-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) — awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ],
+          "source_sentence_line": "I am interested in learning more about your institution's scholarship program.",
+          "source_analysis_paragraphs": [
+            "a. Clause Recognition",
+            "- Independent Clause: \"I am interested in learning more about your institution's scholarship program.\"",
+            "- \"In learning more about your institution's scholarship program\" is a non-finite phrase, not an independent clause.",
+            "b. Syntactic Components",
+            "- S: I",
+            "- V: am",
+            "- C: interested",
+            "- Complement of the adjective \"interested\": in learning more about your institution's scholarship program",
+            "c. Structural Sentence Type: Simple Sentence"
+          ],
+          "source_structure": "Simple Sentence",
+          "review_issues": [
+            "Adviser review of source analysis and all justification content is required.",
+            "The source records a complement of the adjective that needs scope and scoring review."
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-7",
+      "exercises": [
+        {
+          "exercise_id": "ex-07",
+          "sentence": "Could you please provide information about the admission requirements and application deadlines?",
+          "tokens": [
+            {
+              "id": "ex-07-t-001",
+              "text": "Could",
+              "start": 0,
+              "end": 5
+            },
+            {
+              "id": "ex-07-t-002",
+              "text": "you",
+              "start": 6,
+              "end": 9
+            },
+            {
+              "id": "ex-07-t-003",
+              "text": "please",
+              "start": 10,
+              "end": 16
+            },
+            {
+              "id": "ex-07-t-004",
+              "text": "provide",
+              "start": 17,
+              "end": 24
+            },
+            {
+              "id": "ex-07-t-005",
+              "text": "information",
+              "start": 25,
+              "end": 36
+            },
+            {
+              "id": "ex-07-t-006",
+              "text": "about",
+              "start": 37,
+              "end": 42
+            },
+            {
+              "id": "ex-07-t-007",
+              "text": "the",
+              "start": 43,
+              "end": 46
+            },
+            {
+              "id": "ex-07-t-008",
+              "text": "admission",
+              "start": 47,
+              "end": 56
+            },
+            {
+              "id": "ex-07-t-009",
+              "text": "requirements",
+              "start": 57,
+              "end": 69
+            },
+            {
+              "id": "ex-07-t-010",
+              "text": "and",
+              "start": 70,
+              "end": 73
+            },
+            {
+              "id": "ex-07-t-011",
+              "text": "application",
+              "start": 74,
+              "end": 85
+            },
+            {
+              "id": "ex-07-t-012",
+              "text": "deadlines",
+              "start": 86,
+              "end": 95
+            },
+            {
+              "id": "ex-07-t-013",
+              "text": "?",
+              "start": 95,
+              "end": 96
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-07-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  12
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "independent",
+          "structure": "simple",
+          "components": [
+            {
+              "id": "ex-07-c1",
+              "scope_id": "ex-07-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-07-c4",
+              "scope_id": "ex-07-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-07-c2",
+              "scope_id": "ex-07-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-07-c3",
+              "scope_id": "ex-07-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-07-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-07-a1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                },
+                {
+                  "id": "ex-07-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-07-x1",
+                  "text": "The sentence includes a dependent clause that cannot stand alone."
+                }
+              ],
+              "correct_choice_id": "ex-07-a1",
+              "explanation": "Draft from sentences.docx (Simple Sentence) — awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-07-q2",
+              "stage": 2,
+              "question": "Why is \"you\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-07-a2",
+                  "text": "\"you\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-07-b2",
+                  "text": "\"you\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-07-x2",
+                  "text": "\"you\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-07-a2",
+              "explanation": "Draft from sentences.docx — awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-07-q3",
+              "stage": 3,
+              "question": "Why is this a Simple Sentence?",
+              "choices": [
+                {
+                  "id": "ex-07-a3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-07-b3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                },
+                {
+                  "id": "ex-07-x3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                }
+              ],
+              "correct_choice_id": "ex-07-a3",
+              "explanation": "Draft from sentences.docx (Simple Sentence) — awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ],
+          "source_sentence_line": "7.  Could you please provide information about the admission requirements and application deadlines?",
+          "source_analysis_paragraphs": [
+            "a. Clause Recognition",
+            "- Independent Clause: \"Could you please provide information about the admission requirements and application deadlines?\"",
+            "b. Syntactic Components",
+            "- S: you",
+            "- V: could provide",
+            "- O: information",
+            "- A: please",
+            "- Modifier of \"information\": about the admission requirements and application deadlines",
+            "c. Structural Sentence Type: Simple Sentence"
+          ],
+          "source_structure": "Simple Sentence",
+          "review_issues": [
+            "Adviser review of source analysis and all justification content is required.",
+            "Review the source's modifier of information and the restored discontinuous verb."
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-8",
+      "exercises": [
+        {
+          "exercise_id": "ex-08",
+          "sentence": "I would like to know whether the program offers financial assistance because I am interested in pursuing my studies at your institution.",
+          "tokens": [
+            {
+              "id": "ex-08-t-001",
+              "text": "I",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "id": "ex-08-t-002",
+              "text": "would",
+              "start": 2,
+              "end": 7
+            },
+            {
+              "id": "ex-08-t-003",
+              "text": "like",
+              "start": 8,
+              "end": 12
+            },
+            {
+              "id": "ex-08-t-004",
+              "text": "to",
+              "start": 13,
+              "end": 15
+            },
+            {
+              "id": "ex-08-t-005",
+              "text": "know",
+              "start": 16,
+              "end": 20
+            },
+            {
+              "id": "ex-08-t-006",
+              "text": "whether",
+              "start": 21,
+              "end": 28
+            },
+            {
+              "id": "ex-08-t-007",
+              "text": "the",
+              "start": 29,
+              "end": 32
+            },
+            {
+              "id": "ex-08-t-008",
+              "text": "program",
+              "start": 33,
+              "end": 40
+            },
+            {
+              "id": "ex-08-t-009",
+              "text": "offers",
+              "start": 41,
+              "end": 47
+            },
+            {
+              "id": "ex-08-t-010",
+              "text": "financial",
+              "start": 48,
+              "end": 57
+            },
+            {
+              "id": "ex-08-t-011",
+              "text": "assistance",
+              "start": 58,
+              "end": 68
+            },
+            {
+              "id": "ex-08-t-012",
+              "text": "because",
+              "start": 69,
+              "end": 76
+            },
+            {
+              "id": "ex-08-t-013",
+              "text": "I",
+              "start": 77,
+              "end": 78
+            },
+            {
+              "id": "ex-08-t-014",
+              "text": "am",
+              "start": 79,
+              "end": 81
+            },
+            {
+              "id": "ex-08-t-015",
+              "text": "interested",
+              "start": 82,
+              "end": 92
+            },
+            {
+              "id": "ex-08-t-016",
+              "text": "in",
+              "start": 93,
+              "end": 95
+            },
+            {
+              "id": "ex-08-t-017",
+              "text": "pursuing",
+              "start": 96,
+              "end": 104
+            },
+            {
+              "id": "ex-08-t-018",
+              "text": "my",
+              "start": 105,
+              "end": 107
+            },
+            {
+              "id": "ex-08-t-019",
+              "text": "studies",
+              "start": 108,
+              "end": 115
+            },
+            {
+              "id": "ex-08-t-020",
+              "text": "at",
+              "start": 116,
+              "end": 118
+            },
+            {
+              "id": "ex-08-t-021",
+              "text": "your",
+              "start": 119,
+              "end": 123
+            },
+            {
+              "id": "ex-08-t-022",
+              "text": "institution",
+              "start": 124,
+              "end": 135
+            },
+            {
+              "id": "ex-08-t-023",
+              "text": ".",
+              "start": 135,
+              "end": 136
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-08-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-s2",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  5,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-s3",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  11,
+                  22
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "complex",
+          "components": [
+            {
+              "id": "ex-08-c1",
+              "scope_id": "ex-08-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c2",
+              "scope_id": "ex-08-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c3",
+              "scope_id": "ex-08-s1",
+              "role": "C",
+              "ranges": [
+                [
+                  3,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c4",
+              "scope_id": "ex-08-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  6,
+                  8
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c5",
+              "scope_id": "ex-08-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c6",
+              "scope_id": "ex-08-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  9,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c7",
+              "scope_id": "ex-08-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  12,
+                  13
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c8",
+              "scope_id": "ex-08-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  13,
+                  14
+                ]
+              ]
+            },
+            {
+              "id": "ex-08-c9",
+              "scope_id": "ex-08-s3",
+              "role": "C",
+              "ranges": [
+                [
+                  14,
+                  15
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-08-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-08-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-08-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-08-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-08-a1",
+              "explanation": "Draft from sentences.docx (Complex Sentence) — awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-08-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-08-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-08-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-08-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-08-a2",
+              "explanation": "Draft from sentences.docx — awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-08-q3",
+              "stage": 3,
+              "question": "Why is this a Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-08-a3",
+                  "text": "It combines one independent clause with at least one dependent clause."
+                },
+                {
+                  "id": "ex-08-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-08-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-08-a3",
+              "explanation": "Draft from sentences.docx (Complex Sentence) — awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ],
+          "source_sentence_line": "8.I would like to know whether the program offers financial assistance because I am interested in pursuing my studies at your institution.",
+          "source_analysis_paragraphs": [
+            "a. Clause Recognition",
+            "- Independent Clause: \"I would like to know whether the program offers financial assistance.\"",
+            "- Noun Clause: \"whether the program offers financial assistance.\"",
+            "- Dependent Adverbial Clause: \"because I am interested in pursuing my studies at your institution.\"",
+            "b. Syntactic Components",
+            "- Independent Clause:",
+            "  - S: I",
+            "  - V: would like",
+            "  - Complement: to know whether the program offers financial assistance",
+            "- Noun Clause:",
+            "  - S: the program",
+            "  - V: offers",
+            "  - O: financial assistance",
+            "- Dependent Adverbial Clause:",
+            "  - S: I",
+            "  - V: am",
+            "  - C: interested",
+            "  - Complement of the adjective \"interested\": in pursuing my studies at your institution",
+            "  - Within the phrase:",
+            "    - V: pursuing",
+            "    - O: my studies",
+            "    - A: at your institution",
+            "c. Structural Sentence Type: Complex Sentence"
+          ],
+          "source_structure": "Complex Sentence",
+          "review_issues": [
+            "Adviser review of source analysis and all justification content is required.",
+            "The source also analyzes an adjective complement and components inside a non-finite phrase."
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-9",
+      "exercises": [
+        {
+          "exercise_id": "ex-09",
+          "sentence": "Your organization offers several training programs, but I would like to know which courses are available for senior high school graduates.",
+          "tokens": [
+            {
+              "id": "ex-09-t-001",
+              "text": "Your",
+              "start": 0,
+              "end": 4
+            },
+            {
+              "id": "ex-09-t-002",
+              "text": "organization",
+              "start": 5,
+              "end": 17
+            },
+            {
+              "id": "ex-09-t-003",
+              "text": "offers",
+              "start": 18,
+              "end": 24
+            },
+            {
+              "id": "ex-09-t-004",
+              "text": "several",
+              "start": 25,
+              "end": 32
+            },
+            {
+              "id": "ex-09-t-005",
+              "text": "training",
+              "start": 33,
+              "end": 41
+            },
+            {
+              "id": "ex-09-t-006",
+              "text": "programs",
+              "start": 42,
+              "end": 50
+            },
+            {
+              "id": "ex-09-t-007",
+              "text": ",",
+              "start": 50,
+              "end": 51
+            },
+            {
+              "id": "ex-09-t-008",
+              "text": "but",
+              "start": 52,
+              "end": 55
+            },
+            {
+              "id": "ex-09-t-009",
+              "text": "I",
+              "start": 56,
+              "end": 57
+            },
+            {
+              "id": "ex-09-t-010",
+              "text": "would",
+              "start": 58,
+              "end": 63
+            },
+            {
+              "id": "ex-09-t-011",
+              "text": "like",
+              "start": 64,
+              "end": 68
+            },
+            {
+              "id": "ex-09-t-012",
+              "text": "to",
+              "start": 69,
+              "end": 71
+            },
+            {
+              "id": "ex-09-t-013",
+              "text": "know",
+              "start": 72,
+              "end": 76
+            },
+            {
+              "id": "ex-09-t-014",
+              "text": "which",
+              "start": 77,
+              "end": 82
+            },
+            {
+              "id": "ex-09-t-015",
+              "text": "courses",
+              "start": 83,
+              "end": 90
+            },
+            {
+              "id": "ex-09-t-016",
+              "text": "are",
+              "start": 91,
+              "end": 94
+            },
+            {
+              "id": "ex-09-t-017",
+              "text": "available",
+              "start": 95,
+              "end": 104
+            },
+            {
+              "id": "ex-09-t-018",
+              "text": "for",
+              "start": 105,
+              "end": 108
+            },
+            {
+              "id": "ex-09-t-019",
+              "text": "senior",
+              "start": 109,
+              "end": 115
+            },
+            {
+              "id": "ex-09-t-020",
+              "text": "high",
+              "start": 116,
+              "end": 120
+            },
+            {
+              "id": "ex-09-t-021",
+              "text": "school",
+              "start": 121,
+              "end": 127
+            },
+            {
+              "id": "ex-09-t-022",
+              "text": "graduates",
+              "start": 128,
+              "end": 137
+            },
+            {
+              "id": "ex-09-t-023",
+              "text": ".",
+              "start": 137,
+              "end": 138
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-09-s1",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-s3",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  13,
+                  22
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-09-c1",
+              "scope_id": "ex-09-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c2",
+              "scope_id": "ex-09-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c3",
+              "scope_id": "ex-09-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  3,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c4",
+              "scope_id": "ex-09-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c5",
+              "scope_id": "ex-09-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  9,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c6",
+              "scope_id": "ex-09-s2",
+              "role": "C",
+              "ranges": [
+                [
+                  11,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c7",
+              "scope_id": "ex-09-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  13,
+                  15
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c8",
+              "scope_id": "ex-09-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  15,
+                  16
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c9",
+              "scope_id": "ex-09-s3",
+              "role": "C",
+              "ranges": [
+                [
+                  16,
+                  17
+                ]
+              ]
+            },
+            {
+              "id": "ex-09-c10",
+              "scope_id": "ex-09-s3",
+              "role": "A",
+              "ranges": [
+                [
+                  17,
+                  22
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-09-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-09-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-09-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-09-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-09-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) — awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-09-q2",
+              "stage": 2,
+              "question": "Why is \"Your organization\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-09-a2",
+                  "text": "\"Your organization\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-09-b2",
+                  "text": "\"Your organization\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-09-x2",
+                  "text": "\"Your organization\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-09-a2",
+              "explanation": "Draft from sentences.docx — awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-09-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-09-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-09-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-09-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-09-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) — awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ],
+          "source_sentence_line": "9. Your organization offers several training programs, but I would like to know which courses are available for senior high school graduates.",
+          "source_analysis_paragraphs": [
+            "a. Clause Recognition",
+            "- Independent Clause 1: \"Your organization offers several training programs.\"",
+            "- Independent Clause 2: \"I would like to know which courses are available for senior high school graduates.\"",
+            "- Noun Clause: \"which courses are available for senior high school graduates.\"",
+            "b. Syntactic Components",
+            "- Independent Clause 1:",
+            "  - S: Your organization",
+            "  - V: offers",
+            "  - O: several training programs",
+            "- Independent Clause 2:",
+            "  - S: I",
+            "  - V: would like",
+            "  - Complement: to know which courses are available for senior high school graduates",
+            "- Noun Clause:",
+            "  - S: which courses",
+            "  - V: are",
+            "  - C: available",
+            "  - A: for senior high school graduates",
+            "c. Structural Sentence Type: Compound-Complex Sentence"
+          ],
+          "source_structure": "Compound-Complex Sentence",
+          "review_issues": [
+            "Adviser review of source analysis and all justification content is required."
+          ]
+        }
+      ]
+    },
+    {
+      "level_id": "sent-level-10",
+      "exercises": [
+        {
+          "exercise_id": "ex-10",
+          "sentence": "Although I have already visited your website, I still have questions about the enrollment process, and I would appreciate it if you could provide further clarification.",
+          "tokens": [
+            {
+              "id": "ex-10-t-001",
+              "text": "Although",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "id": "ex-10-t-002",
+              "text": "I",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "ex-10-t-003",
+              "text": "have",
+              "start": 11,
+              "end": 15
+            },
+            {
+              "id": "ex-10-t-004",
+              "text": "already",
+              "start": 16,
+              "end": 23
+            },
+            {
+              "id": "ex-10-t-005",
+              "text": "visited",
+              "start": 24,
+              "end": 31
+            },
+            {
+              "id": "ex-10-t-006",
+              "text": "your",
+              "start": 32,
+              "end": 36
+            },
+            {
+              "id": "ex-10-t-007",
+              "text": "website",
+              "start": 37,
+              "end": 44
+            },
+            {
+              "id": "ex-10-t-008",
+              "text": ",",
+              "start": 44,
+              "end": 45
+            },
+            {
+              "id": "ex-10-t-009",
+              "text": "I",
+              "start": 46,
+              "end": 47
+            },
+            {
+              "id": "ex-10-t-010",
+              "text": "still",
+              "start": 48,
+              "end": 53
+            },
+            {
+              "id": "ex-10-t-011",
+              "text": "have",
+              "start": 54,
+              "end": 58
+            },
+            {
+              "id": "ex-10-t-012",
+              "text": "questions",
+              "start": 59,
+              "end": 68
+            },
+            {
+              "id": "ex-10-t-013",
+              "text": "about",
+              "start": 69,
+              "end": 74
+            },
+            {
+              "id": "ex-10-t-014",
+              "text": "the",
+              "start": 75,
+              "end": 78
+            },
+            {
+              "id": "ex-10-t-015",
+              "text": "enrollment",
+              "start": 79,
+              "end": 89
+            },
+            {
+              "id": "ex-10-t-016",
+              "text": "process",
+              "start": 90,
+              "end": 97
+            },
+            {
+              "id": "ex-10-t-017",
+              "text": ",",
+              "start": 97,
+              "end": 98
+            },
+            {
+              "id": "ex-10-t-018",
+              "text": "and",
+              "start": 99,
+              "end": 102
+            },
+            {
+              "id": "ex-10-t-019",
+              "text": "I",
+              "start": 103,
+              "end": 104
+            },
+            {
+              "id": "ex-10-t-020",
+              "text": "would",
+              "start": 105,
+              "end": 110
+            },
+            {
+              "id": "ex-10-t-021",
+              "text": "appreciate",
+              "start": 111,
+              "end": 121
+            },
+            {
+              "id": "ex-10-t-022",
+              "text": "it",
+              "start": 122,
+              "end": 124
+            },
+            {
+              "id": "ex-10-t-023",
+              "text": "if",
+              "start": 125,
+              "end": 127
+            },
+            {
+              "id": "ex-10-t-024",
+              "text": "you",
+              "start": 128,
+              "end": 131
+            },
+            {
+              "id": "ex-10-t-025",
+              "text": "could",
+              "start": 132,
+              "end": 137
+            },
+            {
+              "id": "ex-10-t-026",
+              "text": "provide",
+              "start": 138,
+              "end": 145
+            },
+            {
+              "id": "ex-10-t-027",
+              "text": "further",
+              "start": 146,
+              "end": 153
+            },
+            {
+              "id": "ex-10-t-028",
+              "text": "clarification",
+              "start": 154,
+              "end": 167
+            },
+            {
+              "id": "ex-10-t-029",
+              "text": ".",
+              "start": 167,
+              "end": 168
+            }
+          ],
+          "scopes": [
+            {
+              "id": "ex-10-s1",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-s2",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  8,
+                  16
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-s3",
+              "kind": "independent",
+              "finite": true,
+              "ranges": [
+                [
+                  18,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-s4",
+              "kind": "dependent",
+              "finite": true,
+              "ranges": [
+                [
+                  22,
+                  28
+                ]
+              ]
+            }
+          ],
+          "clause_answer": "both",
+          "structure": "compound_complex",
+          "components": [
+            {
+              "id": "ex-10-c1",
+              "scope_id": "ex-10-s1",
+              "role": "S",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c2",
+              "scope_id": "ex-10-s1",
+              "role": "V",
+              "ranges": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c3",
+              "scope_id": "ex-10-s1",
+              "role": "O",
+              "ranges": [
+                [
+                  5,
+                  7
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c4",
+              "scope_id": "ex-10-s1",
+              "role": "A",
+              "ranges": [
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c5",
+              "scope_id": "ex-10-s2",
+              "role": "S",
+              "ranges": [
+                [
+                  8,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c6",
+              "scope_id": "ex-10-s2",
+              "role": "V",
+              "ranges": [
+                [
+                  10,
+                  11
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c7",
+              "scope_id": "ex-10-s2",
+              "role": "O",
+              "ranges": [
+                [
+                  11,
+                  12
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c8",
+              "scope_id": "ex-10-s2",
+              "role": "A",
+              "ranges": [
+                [
+                  9,
+                  10
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c9",
+              "scope_id": "ex-10-s3",
+              "role": "S",
+              "ranges": [
+                [
+                  18,
+                  19
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c10",
+              "scope_id": "ex-10-s3",
+              "role": "V",
+              "ranges": [
+                [
+                  19,
+                  21
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c11",
+              "scope_id": "ex-10-s3",
+              "role": "O",
+              "ranges": [
+                [
+                  21,
+                  22
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c12",
+              "scope_id": "ex-10-s4",
+              "role": "S",
+              "ranges": [
+                [
+                  23,
+                  24
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c13",
+              "scope_id": "ex-10-s4",
+              "role": "V",
+              "ranges": [
+                [
+                  24,
+                  26
+                ]
+              ]
+            },
+            {
+              "id": "ex-10-c14",
+              "scope_id": "ex-10-s4",
+              "role": "O",
+              "ranges": [
+                [
+                  26,
+                  28
+                ]
+              ]
+            }
+          ],
+          "justifications": [
+            {
+              "id": "ex-10-q1",
+              "stage": 1,
+              "question": "Why does this clause classification fit the sentence?",
+              "choices": [
+                {
+                  "id": "ex-10-a1",
+                  "text": "Both independent and dependent clauses are present."
+                },
+                {
+                  "id": "ex-10-b1",
+                  "text": "Only a dependent fragment is present without a main clause."
+                },
+                {
+                  "id": "ex-10-x1",
+                  "text": "All clauses in this sentence can stand alone as independent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-10-a1",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) — awaiting adviser review.",
+              "hint": "Check whether each clause can stand alone as a complete thought."
+            },
+            {
+              "id": "ex-10-q2",
+              "stage": 2,
+              "question": "Why is \"I\" labeled as the Subject?",
+              "choices": [
+                {
+                  "id": "ex-10-a2",
+                  "text": "\"I\" identifies who or what performs the main action or state."
+                },
+                {
+                  "id": "ex-10-b2",
+                  "text": "\"I\" shows when or where the action happens."
+                },
+                {
+                  "id": "ex-10-x2",
+                  "text": "\"I\" links two clauses as a conjunction."
+                }
+              ],
+              "correct_choice_id": "ex-10-a2",
+              "explanation": "Draft from sentences.docx — awaiting adviser review.",
+              "hint": "Ask who or what the verb is talking about."
+            },
+            {
+              "id": "ex-10-q3",
+              "stage": 3,
+              "question": "Why is this a Compound-Complex Sentence?",
+              "choices": [
+                {
+                  "id": "ex-10-a3",
+                  "text": "It has at least two independent clauses and at least one dependent clause."
+                },
+                {
+                  "id": "ex-10-b3",
+                  "text": "It contains one independent clause and no dependent clauses."
+                },
+                {
+                  "id": "ex-10-x3",
+                  "text": "It joins two or more independent clauses with no dependent clauses."
+                }
+              ],
+              "correct_choice_id": "ex-10-a3",
+              "explanation": "Draft from sentences.docx (Compound-Complex Sentence) — awaiting adviser review.",
+              "hint": "Count the independent and dependent clauses in the sentence."
+            }
+          ],
+          "source_sentence_line": "10.Although I have already visited your website, I still have questions about the enrollment process, and I would appreciate it if you could provide further clarification.",
+          "source_analysis_paragraphs": [
+            "a. Clause Recognition",
+            "- Dependent Clause 1: \"Although I have already visited your website.\"",
+            "- Independent Clause 1: \"I still have questions about the enrollment process.\"",
+            "- Independent Clause 2: \"I would appreciate it.\"",
+            "- Dependent Clause 2: \"if you could provide further clarification.\"",
+            "b. Syntactic Components",
+            "- Dependent Clause 1:",
+            "  - S: I",
+            "  - V: have visited",
+            "  - O: your website",
+            "  - A: already",
+            "- Independent Clause 1:",
+            "  - S: I",
+            "  - V: have",
+            "  - O: questions",
+            "  - A: still",
+            "  - Modifier of \"questions\": about the enrollment process",
+            "- Independent Clause 2:",
+            "  - S: I",
+            "  - V: would appreciate",
+            "  - O: it",
+            "- Dependent Clause 2:",
+            "  - S: you",
+            "  - V: could provide",
+            "  - O: further clarification",
+            "c. Structural Sentence Type: Compound-Complex Sentence"
+          ],
+          "source_structure": "Compound-Complex Sentence",
+          "review_issues": [
+            "Adviser review of source analysis and all justification content is required.",
+            "Review the source's modifier of questions and discontinuous verb boundaries."
+          ]
+        }
+      ]
+    }
+  ]
+}

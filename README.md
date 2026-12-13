@@ -4,7 +4,7 @@ Offline Android portrait educational tile-puzzle adventure for Grade 7 sentence 
 
 ## Current status
 
-The student shell includes a welcome screen, tutorial, lesson selection, adventure map, progress and settings. Its normal gameplay route accepts approved lessons only; none are supplied yet. A debug-only synthetic lesson can exercise the student flow through all three stages, review and results. Teacher Mode and an Android build remain incomplete.
+The student shell includes a welcome screen, tutorial, lesson selection, adventure map, progress and settings. No business-letter lesson has been approved for publication. In a debug build with no approved lesson, Start Game opens a visibly unapproved draft of the client's sentences. Release gameplay accepts approved lessons only. Teacher Mode remains incomplete.
 
 Read [DESIGN.md](DESIGN.md), then the documents in [`docs/`](docs/), before changing the project. Persistent contributor instructions are in [AGENTS.md](AGENTS.md).
 
@@ -23,9 +23,7 @@ Set `GODOT_BIN` or pass `-GodotPath` to the smoke script on another machine.
 
 To regenerate the Phase 02 derivatives (requires Pillow): `python syntaxtiles/tools/process_assets.py`. Source art is retained in `Assets/` and mirrored to `assets_raw/`. Inspect `docs/asset_audit/processed_manifest.json` and its warnings. For a development-only gallery, run Godot with `--path syntaxtiles res://tools/gallery/ComponentGallery.tscn`; it is not linked from the student shell.
 
-In a debug build, run the project and choose **Development Preview (Stages 1–3)** from the menu, or launch `Godot --path syntaxtiles res://tools/preview/Stage1Preview.tscn`. The preview uses a clearly labeled, unapproved synthetic fixture, stores its attempts separately in `user://development_rounds`, and is disabled in release builds. The normal Start Game route remains blocked until an approved lesson and active-lesson selection exist. In Stage 2, select a word, or tap the first and last words of a phrase, and drag a role tile above a selected word. For discontinuous groups, select one segment, choose **Add part**, then select another segment before dropping the tile. Tap a placed label before choosing Remove; drag it onto a new selection to reposition it. Stage 3 uses a wider structure tile. After all three reasons, review your work and choose Check Answers to save results.
-
-To inspect the student screens with unapproved test data, dismiss the splash, scroll down the welcome screen, and choose **Explore Student Mode (draft)**. This debug-only mode stores its data under `user://student_demo`; it is not published content. Approved bundled lessons and approved local custom lessons are discovered separately in normal Student Mode.
+In a debug build with no approved lesson, dismiss the splash and choose **Start Game**. One draft Business Letters lesson combines the client's 20 sentences in order: Request (1–5), Inquiry (6–10), Complaint (11–15), and Application (16–20). Map positions 21–30 are future levels without sentences. Draft saves use isolated `user://business_letter_draft` storage and display an unapproved-development label. Existing separate-topic draft progress is copied once to the combined lesson without deleting its original records; earlier `user://student_demo` progress is not migrated. The proposed answers and questions still need adviser review; release builds do not load them. A synthetic development fixture remains available to developers at `Godot --path syntaxtiles res://tools/preview/Stage1Preview.tscn`, not as a Settings button. In Stage 2, select a word, or tap the first and last words of a phrase, and drag a role tile above it. For discontinuous groups, select one segment, choose **Add part**, then select another segment before dropping the tile. Tap a placed label before choosing Remove; drag it onto a new selection to reposition it. After all three reasons, review your work and choose Check Answers to save results.
 
 ## Verified environment - 2026-12-11
 
@@ -58,5 +56,5 @@ syntaxtiles/            Godot project root
 ## Important limitations
 
 - The original art is outside the Godot resource root. Phase 00 keeps it untouched; the next art-integration milestone must use a reviewed, non-destructive ingestion plan.
-- `docs/content/source/sentences.docx` is a byte-identical registered copy of the supplied master in `docs/sentences/`. All 20 exercises are transcribed into non-playable JSON drafts; structured academic annotations, justifications and adviser approval remain outstanding.
+- `docs/content/source/sentences.docx` is a byte-identical registered copy of the supplied master in `docs/sentences/`. All 20 exercises and 60 draft justifications are available in debug-only lesson packages; missing/ambiguous annotations and all questions still require adviser review before publication.
 - No Android export is configured because its JDK, SDK, platform tools, and matching Godot export templates are absent.

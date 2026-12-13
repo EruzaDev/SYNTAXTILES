@@ -270,7 +270,7 @@ func _welcome() -> void:
 	_header_button(navigation, "Progress", func() -> void: route_requested.emit(NAV.Route.PROGRESS), "parchment", true, true)
 	if OS.is_debug_build():
 		# Keep hidden node for automated Phase04Test hook while keeping Welcome screen uncluttered;
-		# interactive access to Dev Preview & Student Draft lives cleanly in Settings -> Dev Tools.
+		# The explicit preview remains a hidden automated test hook.
 		var preview := _button("Dev Preview (Stages 1–3)", func() -> void: development_preview_requested.emit(), "wood")
 		preview.name = "DevelopmentPreview"
 		preview.visible = false
@@ -726,7 +726,7 @@ func _preview_level(id: String) -> void:
 		if not service or service.active().is_empty():
 			show_message(
 				"Level %s" % num,
-				"No approved lesson is active yet. Open Settings -> Dev Tools to play the Draft Lesson, or walk your character here to preview the path!",
+				"No approved lesson is active yet. You can walk your character here to preview the path.",
 				"Walk Here",
 				func() -> void:
 					if service:
@@ -735,7 +735,7 @@ func _preview_level(id: String) -> void:
 						_map.walk_to_level(target_idx)
 			)
 		else:
-			show_message("Level %s Locked" % num, "Complete earlier levels along the path to unlock Level %s." % num)
+			show_message("Level %s Coming Soon" % num, "This level does not have a sentence yet.")
 		return
 	var choice: Dictionary = service.playable(id)
 	if not choice.ok:
@@ -1073,12 +1073,6 @@ func _add_dev_font_lab() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	panel.add_child(box)
-	var dev_preview := _button_in(box, "Dev Preview (Stages 1–3)", func() -> void: development_preview_requested.emit(), "wood")
-	dev_preview.custom_minimum_size = Vector2(0, 42)
-	dev_preview.get_node("Label").add_theme_font_size_override("font_size", 12)
-	var dev_student := _button_in(box, "Explore Student Mode (Draft)", func() -> void: development_student_requested.emit(), "wood")
-	dev_student.custom_minimum_size = Vector2(0, 42)
-	dev_student.get_node("Label").add_theme_font_size_override("font_size", 12)
 	var picker := OptionButton.new()
 	picker.name = "DevFontPicker"
 	picker.custom_minimum_size = Vector2(0, 44)
