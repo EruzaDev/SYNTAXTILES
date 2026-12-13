@@ -309,36 +309,27 @@ func _build_svg_tile_texture(col: Color) -> Texture2D:
 	var svg := """<svg viewBox="0 0 220 224" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="skirt" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{dark}" />
-      <stop offset="16%" stop-color="{light}" />
-      <stop offset="35%" stop-color="{base}" />
-      <stop offset="82%" stop-color="{dark}" />
+      <stop offset="0%" stop-color="{deep}" />
+      <stop offset="22%" stop-color="{base}" />
+      <stop offset="50%" stop-color="{dark}" />
+      <stop offset="82%" stop-color="{deep}" />
       <stop offset="100%" stop-color="{deep}" />
     </linearGradient>
-    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="body" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{bright}" />
-      <stop offset="35%" stop-color="{base}" />
+      <stop offset="42%" stop-color="{base}" />
       <stop offset="100%" stop-color="{dark}" />
     </linearGradient>
-    <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF8" />
-      <stop offset="55%" stop-color="#FBF3E4" />
-      <stop offset="88%" stop-color="#F2E4CC" />
-      <stop offset="100%" stop-color="#DFCEB0" />
-    </linearGradient>
-    <linearGradient id="gloss" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
-      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
     </linearGradient>
   </defs>
-  <rect x="6" y="34" width="208" height="182" rx="46" fill="url(#skirt)" stroke="{deep}" stroke-width="2" />
-  <path d="M 14 156 Q 16 196 52 204" fill="none" stroke="{bright}" stroke-width="4" stroke-linecap="round" opacity="0.55" />
-  <rect x="6" y="6" width="208" height="182" rx="44" fill="url(#rim)" />
-  <rect x="15" y="13" width="190" height="166" rx="36" fill="url(#ivory)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2" />
-  <rect x="20" y="18" width="180" height="154" rx="31" fill="none" stroke="#CBB692" stroke-opacity="0.45" stroke-width="3" />
-  <path d="M 30 62 C 30 34, 46 24, 84 23 C 62 32, 46 46, 36 74 C 31 74, 30 68, 30 62 Z" fill="url(#gloss)" />
-  <rect x="46" y="17" width="128" height="7" rx="3.5" fill="#FFFFFF" opacity="0.55" />
+  <rect x="8" y="34" width="204" height="182" rx="44" fill="url(#skirt)" stroke="{deep}" stroke-width="3" />
+  <rect x="8" y="8" width="204" height="186" rx="44" fill="url(#body)" stroke="{bright}" stroke-width="4" />
+  <rect x="18" y="16" width="184" height="78" rx="34" fill="url(#shine)" />
+  <path d="M 28 62 C 28 34, 44 24, 82 22 C 58 32, 42 46, 34 74 C 29 74, 28 68, 28 62 Z" fill="#FFFFFF" opacity="0.78" />
+  <rect x="20" y="162" width="180" height="18" rx="9" fill="{deep}" opacity="0.28" />
 </svg>""".format({"base": base, "dark": dark, "deep": deep, "light": light, "bright": bright})
 	var img := Image.new()
 	if img.load_svg_from_string(svg, 1.0) == OK:
@@ -352,32 +343,30 @@ func _tile_button(text: String, tex_val: Variant, selected: bool = false, compac
 	var btn := Button.new()
 	btn.text = text
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	btn.custom_minimum_size = Vector2(146, 74) if compact else Vector2(140, 72)
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not compact else Control.SIZE_SHRINK_CENTER
+	btn.custom_minimum_size = Vector2(104, 104) if not compact else Vector2(96, 96)
+	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var col := _resolve_color(str(tex_val))
 	var tex: Texture2D = _build_svg_tile_texture(col)
 	if tex != null:
 		var normal := StyleBoxTexture.new()
 		normal.texture = tex
-		normal.texture_margin_left = 24
-		normal.texture_margin_right = 24
-		normal.texture_margin_top = 18
-		normal.texture_margin_bottom = 26
-		normal.content_margin_left = 16
-		normal.content_margin_right = 16
-		normal.content_margin_top = 10
-		normal.content_margin_bottom = 16
-		normal.modulate_color = Color(1.12, 1.06, 0.78, 1.0) if selected else Color.WHITE
+		normal.content_margin_left = 10
+		normal.content_margin_right = 10
+		normal.content_margin_top = 8
+		normal.content_margin_bottom = 14
+		normal.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if selected else Color.WHITE
 		var hover := normal.duplicate()
-		hover.modulate_color = Color(1.06, 1.06, 1.02, 1.0)
+		hover.modulate_color = Color(1.08, 1.08, 1.04, 1.0)
 		btn.add_theme_stylebox_override("normal", normal)
 		btn.add_theme_stylebox_override("hover", hover)
 		btn.add_theme_stylebox_override("pressed", normal)
-	btn.add_theme_font_override("font", DEV_FONTS.current_body_font())
-	btn.add_theme_font_size_override("font_size", 14)
-	btn.add_theme_color_override("font_color", Color("1e293b"))
-	btn.add_theme_color_override("font_hover_color", Color("0f172a"))
-	btn.add_theme_color_override("font_pressed_color", Color("0f172a"))
+	btn.add_theme_font_override("font", MENU_FONT)
+	btn.add_theme_font_size_override("font_size", 12 if text.length() > 14 else 14)
+	btn.add_theme_color_override("font_color", Color("ffffff"))
+	btn.add_theme_color_override("font_hover_color", Color("fff6dc"))
+	btn.add_theme_color_override("font_pressed_color", Color("ffe88a"))
+	btn.add_theme_constant_override("outline_size", 4)
+	btn.add_theme_color_override("font_outline_color", Color("1f0b03"))
 	btn.pressed.connect(func() -> void: SFX.play(self, "click", 0.06))
 	return btn
 
@@ -406,24 +395,50 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 	var state := {"selected": -1}
 	var buttons: Array[Button] = []
 
+	# Official square wooden dashed DROP TILE socket right below the sentence board (identical to Stage 1!)
+	var socket = SOCKET.instantiate()
+	socket.wooden_frame = true
+	socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	socket.custom_minimum_size = Vector2(104, 104)
+	host.add_child(socket)
+
+	var slot_lbl := Label.new()
+	slot_lbl.text = "DROP\nTILE"
+	slot_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	slot_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	slot_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	slot_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	slot_lbl.offset_left = 8
+	slot_lbl.offset_right = -8
+	slot_lbl.add_theme_font_override("font", MENU_FONT)
+	slot_lbl.add_theme_font_size_override("font_size", 13)
+	slot_lbl.add_theme_color_override("font_color", Color("ffe88a"))
+	socket.add_child(slot_lbl)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	host.add_child(spacer)
+
+	var bank := HFlowContainer.new()
+	bank.alignment = FlowContainer.ALIGNMENT_CENTER
+	bank.add_theme_constant_override("h_separation", 10)
+	bank.add_theme_constant_override("v_separation", 10)
+	host.add_child(bank)
+
 	var redraw := func() -> void:
 		for i in range(buttons.size()):
 			var is_sel: bool = state["selected"] == i
 			var sb: StyleBox = buttons[i].get_theme_stylebox("normal").duplicate()
 			if sb is StyleBoxTexture:
-				sb.modulate_color = Color(1.12, 1.05, 0.78, 1.0) if is_sel else Color.WHITE
+				sb.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if is_sel else Color.WHITE
 			buttons[i].add_theme_stylebox_override("normal", sb)
 			buttons[i].add_theme_stylebox_override("hover", sb)
-
-	var hint_lbl := Label.new()
-	hint_lbl.text = "Tap a ceramic tile to choose your answer:"
-	hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint_lbl.add_theme_font_override("font", DEV_FONTS.current_body_font())
-	hint_lbl.add_theme_font_size_override("font_size", 14)
-	hint_lbl.add_theme_color_override("font_color", Color("fff6dc"))
-	hint_lbl.add_theme_constant_override("outline_size", 4)
-	hint_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
-	host.add_child(hint_lbl)
+		if state["selected"] >= 0:
+			slot_lbl.text = str(options[state["selected"]].get("text", ""))
+			socket.set_highlight(true)
+		else:
+			slot_lbl.text = "DROP\nTILE"
+			socket.set_highlight(false)
 
 	for i in range(options.size()):
 		var opt: Dictionary = options[i]
@@ -434,7 +449,7 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 			state["selected"] = idx
 			redraw.call()
 		)
-		host.add_child(btn)
+		bank.add_child(btn)
 		buttons.append(btn)
 
 	_evaluate_fn = func() -> Dictionary:
@@ -491,24 +506,62 @@ func _build_identification(host: VBoxContainer, q: Dictionary) -> void:
 
 func _build_true_false(host: VBoxContainer, q: Dictionary) -> void:
 	var state := {"choice": -1}
+
+	var socket = SOCKET.instantiate()
+	socket.wooden_frame = true
+	socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	socket.custom_minimum_size = Vector2(104, 104)
+	host.add_child(socket)
+
+	var slot_lbl := Label.new()
+	slot_lbl.text = "DROP\nTILE"
+	slot_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	slot_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	slot_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	slot_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	slot_lbl.offset_left = 8
+	slot_lbl.offset_right = -8
+	slot_lbl.add_theme_font_override("font", MENU_FONT)
+	slot_lbl.add_theme_font_size_override("font_size", 13)
+	slot_lbl.add_theme_color_override("font_color", Color("ffe88a"))
+	socket.add_child(slot_lbl)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	host.add_child(spacer)
+
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 18)
 	host.add_child(row)
 
 	var t_tile: Dictionary = q.get("trueTile", {"text": "TRUE", "texture": "emerald"})
 	var f_tile: Dictionary = q.get("falseTile", {"text": "FALSE", "texture": "pink"})
-	var btn_t := _tile_button(str(t_tile.get("text", "TRUE")), t_tile.get("texture", "emerald"))
-	var btn_f := _tile_button(str(f_tile.get("text", "FALSE")), f_tile.get("texture", "pink"))
+	var t_text := str(t_tile.get("text", "TRUE"))
+	var f_text := str(f_tile.get("text", "FALSE"))
+	var btn_t := _tile_button(t_text, t_tile.get("texture", "emerald"))
+	var btn_f := _tile_button(f_text, f_tile.get("texture", "pink"))
 	row.add_child(btn_t)
 	row.add_child(btn_f)
 
 	var redraw := func() -> void:
 		var sbt: StyleBox = btn_t.get_theme_stylebox("normal").duplicate()
-		if sbt is StyleBoxTexture: sbt.modulate_color = Color(1.12, 1.08, 0.80, 1.0) if state["choice"] == 1 else Color.WHITE
+		if sbt is StyleBoxTexture: sbt.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if state["choice"] == 1 else Color.WHITE
 		btn_t.add_theme_stylebox_override("normal", sbt)
+		btn_t.add_theme_stylebox_override("hover", sbt)
 		var sbf: StyleBox = btn_f.get_theme_stylebox("normal").duplicate()
-		if sbf is StyleBoxTexture: sbf.modulate_color = Color(1.12, 1.08, 0.80, 1.0) if state["choice"] == 0 else Color.WHITE
+		if sbf is StyleBoxTexture: sbf.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if state["choice"] == 0 else Color.WHITE
 		btn_f.add_theme_stylebox_override("normal", sbf)
+		btn_f.add_theme_stylebox_override("hover", sbf)
+		if state["choice"] == 1:
+			slot_lbl.text = t_text
+			socket.set_highlight(true)
+		elif state["choice"] == 0:
+			slot_lbl.text = f_text
+			socket.set_highlight(true)
+		else:
+			slot_lbl.text = "DROP\nTILE"
+			socket.set_highlight(false)
 
 	btn_t.pressed.connect(func() -> void:
 		if _locked: return
@@ -549,8 +602,8 @@ func _build_drag_drop(host: VBoxContainer, q: Dictionary) -> void:
 	bank_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
 	host.add_child(bank_lbl)
 
-	var bank_box := GridContainer.new()
-	bank_box.columns = 2
+	var bank_box := HFlowContainer.new()
+	bank_box.alignment = FlowContainer.ALIGNMENT_CENTER
 	bank_box.add_theme_constant_override("h_separation", 10)
 	bank_box.add_theme_constant_override("v_separation", 10)
 	host.add_child(bank_box)
@@ -588,7 +641,7 @@ func _build_drag_drop(host: VBoxContainer, q: Dictionary) -> void:
 		for t_idx in range(tiles.size()):
 			if used.has(t_idx): continue
 			var t: Dictionary = tiles[t_idx]
-			var tbtn := _tile_button(str(t.get("text", "Tile")), t.get("texture", "blue"), picked["tile"] == t_idx)
+			var tbtn := _tile_button(str(t.get("text", "Tile")), t.get("texture", "blue"), picked["tile"] == t_idx, true)
 			var ti := t_idx
 			tbtn.pressed.connect(func() -> void:
 				if _locked: return
@@ -634,14 +687,18 @@ func _build_tile_order(host: VBoxContainer, q: Dictionary) -> void:
 	tray_lbl.add_theme_color_override("font_color", Color("ffe88a"))
 	drop_v.add_child(tray_lbl)
 
-	var tray := GridContainer.new()
-	tray.columns = 2
+	var tray := HFlowContainer.new()
+	tray.alignment = FlowContainer.ALIGNMENT_CENTER
 	tray.add_theme_constant_override("h_separation", 8)
 	tray.add_theme_constant_override("v_separation", 8)
 	drop_v.add_child(tray)
 
-	var bank := GridContainer.new()
-	bank.columns = 2
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	host.add_child(spacer)
+
+	var bank := HFlowContainer.new()
+	bank.alignment = FlowContainer.ALIGNMENT_CENTER
 	bank.add_theme_constant_override("h_separation", 10)
 	bank.add_theme_constant_override("v_separation", 10)
 	host.add_child(bank)
@@ -652,7 +709,7 @@ func _build_tile_order(host: VBoxContainer, q: Dictionary) -> void:
 		for c in bank.get_children(): c.queue_free()
 		for pos in range(chosen.size()):
 			var t: Dictionary = tiles[chosen[pos]]
-			var b := _tile_button(str(t.get("text", "")), t.get("texture", "blue"))
+			var b := _tile_button(str(t.get("text", "")), t.get("texture", "blue"), false, true)
 			var p := pos
 			b.pressed.connect(func() -> void:
 				if _locked: return
@@ -663,7 +720,7 @@ func _build_tile_order(host: VBoxContainer, q: Dictionary) -> void:
 		for idx in shuffled:
 			if chosen.has(idx): continue
 			var t: Dictionary = tiles[idx]
-			var b := _tile_button(str(t.get("text", "")), t.get("texture", "gold"))
+			var b := _tile_button(str(t.get("text", "")), t.get("texture", "gold"), false, true)
 			var ti := idx
 			b.pressed.connect(func() -> void:
 				if _locked: return
