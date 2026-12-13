@@ -106,26 +106,31 @@ func _load_bundled_docx_lessons() -> void:
 					if merged_levels.size() >= 30:
 						break
 					if lvl is Dictionary:
-						var copy: Dictionary = lvl.duplicate(true)
-						var lid := str(copy.get("level_id", ""))
-						if lid.is_empty() or seen_ids.has(lid):
-							lid = "classic-lvl-%d" % (merged_levels.size() + 1)
-							copy["level_id"] = lid
-						seen_ids[lid] = true
-						var ex_list: Array = copy.get("exercises", [])
-						for ei in range(ex_list.size()):
-							if ex_list[ei] is Dictionary:
-								var eid := str(ex_list[ei].get("exercise_id", ""))
-								if eid.is_empty() or seen_ex.has(eid):
-									eid = "classic-ex-%d-%d" % [merged_levels.size() + 1, ei + 1]
-									ex_list[ei]["exercise_id"] = eid
-								seen_ex[eid] = true
+						var copy: Dictionary = _prefix_nested_ids(lvl.duplicate(true), "bl-%d-" % (merged_levels.size() + 1))
 						merged_levels.append(copy)
 		classic.levels = merged_levels
 		_migrate_business_progress(classic)
 		_offer_curated(classic)
 		if CURATED.list_downloaded().is_empty():
 			settings.active_lesson_id = BUSINESS_LESSON_ID
+
+
+func _prefix_nested_ids(val: Variant, prefix: String) -> Variant:
+	if val is Dictionary:
+		var out := {}
+		for k in val:
+			var v = val[k]
+			if k in ["level_id", "exercise_id", "token_id", "clause_id", "component_id", "question_id", "choice_id", "correct_choice_id", "id", "scope_id"] and v is String and not v.is_empty():
+				out[k] = prefix + v
+			else:
+				out[k] = _prefix_nested_ids(v, prefix)
+		return out
+	if val is Array:
+		var arr := []
+		for item in val:
+			arr.append(_prefix_nested_ids(item, prefix))
+		return arr
+	return val
 
 
 func _offer_curated(lesson: Dictionary) -> void:
