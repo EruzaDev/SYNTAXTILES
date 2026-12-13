@@ -198,6 +198,17 @@ static func _sample_road(road: Array, dists: Array[float], target: float) -> Arr
 	return [float(road[last][0]), float(road[last][1])]
 
 
+static func is_classic_lesson(raw: Dictionary) -> bool:
+	if str(raw.get("format", "")) == "syntaxtiles_classic_lesson":
+		return true
+	var levels_arr: Variant = raw.get("levels", [])
+	if levels_arr is Array and not levels_arr.is_empty() and levels_arr[0] is Dictionary:
+		var first_lvl: Dictionary = levels_arr[0]
+		if first_lvl.get("exercises") is Array and not first_lvl.get("exercises").is_empty():
+			return true
+	return false
+
+
 static func normalize_lesson(raw: Dictionary) -> Dictionary:
 	var lid := str(raw.get("lesson_id", raw.get("id", ""))).strip_edges()
 	if lid.is_empty():
@@ -206,14 +217,50 @@ static func normalize_lesson(raw: Dictionary) -> Dictionary:
 	var settings_in: Dictionary = raw.get("settings", {}) if raw.get("settings") is Dictionary else {}
 	var map_id := str(settings_in.get("map_id", raw.get("mapId", "emerald-meadows")))
 	var level_count := int(settings_in.get("level_count", raw.get("levelCount", maxi(1, levels_arr.size()))))
-	var anchors: Array = settings_in.get("map_anchor_points", []) if settings_in.get("map_anchor_points") is Array else []
-	if anchors.size() != maxi(1, levels_arr.size()):
-		anchors = compute_anchors(map_id, maxi(1, levels_arr.size()))
 
 	var media_in: Dictionary = raw.get("media", {}) if raw.get("media") is Dictionary else {}
 	var media_url := str(media_in.get("url", raw.get("mediaUrl", ""))).strip_edges()
 	var media_type := str(media_in.get("type", raw.get("mediaType", "none")))
 	var media_title := str(media_in.get("title", raw.get("mediaTitle", "")))
+
+	if is_classic_lesson(raw):
+		var classic_settings: Dictionary = settings_in.duplicate(true)
+		if not classic_settings.has("round_seconds"):
+			classic_settings["round_seconds"] = 150
+		classic_settings["map_id"] = map_id if not map_id.is_empty() else "emerald-meadows"
+		classic_settings["level_count"] = maxi(1, levels_arr.size())
+		var classic_out := {
+			"schema_version": int(raw.get("schema_version", 1)),
+			"format": "syntaxtiles_classic_lesson",
+			"lesson_id": lid,
+			"lesson_version": maxi(1, int(raw.get("lesson_version", 1))),
+			"status": str(raw.get("status", "draft")),
+			"title": str(raw.get("title", "Business Letters")),
+			"subject": str(raw.get("subject", "Grade 7 English")),
+			"grade_level": str(raw.get("grade_level", raw.get("gradeLevel", "Grade 7"))),
+			"teacher_name": str(raw.get("teacher_name", raw.get("teacherName", "Teacher"))),
+			"description": str(raw.get("description", "")),
+			"visibility": str(raw.get("visibility", "public")),
+			"access_code": str(raw.get("access_code", raw.get("accessCode", ""))),
+			"media": {
+				"type": media_type,
+				"title": media_title,
+				"url": media_url,
+			},
+			"settings": classic_settings,
+			"levels": levels_arr.duplicate(true),
+		}
+		if raw.has("source_sha256"):
+			classic_out["source_sha256"] = str(raw.get("source_sha256", ""))
+		if raw.has("review") and raw.get("review") is Dictionary:
+			classic_out["review"] = raw.get("review").duplicate(true)
+		if raw.has("reviewed_content_sha256"):
+			classic_out["reviewed_content_sha256"] = str(raw.get("reviewed_content_sha256", ""))
+		return classic_out
+
+	var anchors: Array = settings_in.get("map_anchor_points", []) if settings_in.get("map_anchor_points") is Array else []
+	if anchors.size() != maxi(1, levels_arr.size()):
+		anchors = compute_anchors(map_id, maxi(1, levels_arr.size()))
 
 	return {
 		"format": "syntaxtiles_curated_lesson",

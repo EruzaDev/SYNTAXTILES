@@ -143,7 +143,7 @@ func _start_level(level_id: String) -> void:
 		add_child(_gameplay)
 		var attempt_id := "round-" + Crypto.new().generate_random_bytes(16).hex_encode()
 		var active_lesson: Dictionary = student.active()
-		var allow_bundled_classic: bool = bool(student.development) or str(active_lesson.get("lesson_id", "")) == StudentService.BUSINESS_LESSON_ID
+		var allow_bundled_classic: bool = bool(student.development) or str(active_lesson.get("lesson_id", "")) == StudentService.BUSINESS_LESSON_ID or str(active_lesson.get("format", "")) == "syntaxtiles_classic_lesson"
 		var result: Dictionary = _gameplay.start_lesson(active_lesson, choice.level_id, choice.exercise_id, attempt_id, allow_bundled_classic)
 		if not result.ok:
 			_gameplay.queue_free()

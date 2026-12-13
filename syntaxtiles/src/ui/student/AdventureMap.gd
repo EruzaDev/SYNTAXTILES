@@ -191,7 +191,8 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 	var map_path: String = str(MAP_TEXTURES.get(map_id, "res://assets/level_map/background_levels.jpeg"))
 	var loaded_tex: Variant = load(map_path) if ResourceLoader.exists(map_path) else MAP_TEXTURE
 	_active_map_tex = loaded_tex if loaded_tex is Texture2D else MAP_TEXTURE
-	_is_curated_map = lesson is Dictionary and (str(lesson.get("format", "")) == "syntaxtiles_curated_lesson" or lesson.has("mapId"))
+	var is_classic_fmt := lesson is Dictionary and str(lesson.get("format", "")) == "syntaxtiles_classic_lesson"
+	_is_curated_map = lesson is Dictionary and not is_classic_fmt and (str(lesson.get("format", "")) == "syntaxtiles_curated_lesson" or lesson.has("mapId"))
 
 	_scroll = ScrollContainer.new()
 	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
