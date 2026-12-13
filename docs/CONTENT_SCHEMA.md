@@ -16,7 +16,7 @@ Structures are `simple`, `compound`, `complex`, `compound_complex`; clause class
 
 Source drafts keep `source_sentence_line`, `sentence`, source tokens, `source_analysis_paragraphs`, `source_structure`, `source_sha256`, review status and empty justifications. Literal labels and ambiguities remain intact. Mapping annotations into scoped executable keys and documenting individual decisions are outstanding; do not infer approved alternatives or silently reinterpret source content.
 
-The separate `business_letters/` packages contain debug-playable candidate keys and 60 unapproved draft questions. Each exercise includes its original source analysis paragraphs and a nonempty review queue. The Object candidates for `ex-02` and `ex-15` retain `source_label: O/Complement` and `candidate_only: true`; those labels do not represent a reviewed decision. `ex-07` retains the source verb in two token ranges. Packages remain `draft` and cannot pass publication validation without actual adviser decisions and review records.
+The separate `business_letters/` topic packages contain debug-playable candidate keys and 60 unapproved draft questions. The debug catalog combines them in source order as one `lesson-business-letters` lesson with 20 unchanged level and exercise IDs. Each exercise includes its original source analysis paragraphs and a nonempty review queue. The Object candidates for `ex-02` and `ex-15` retain `source_label: O/Complement` and `candidate_only: true`; those labels do not represent a reviewed decision. `ex-07` retains the source verb in two token ranges. Packages remain `draft` and cannot pass publication validation without actual adviser decisions and review records.
 
 ## Persistence and migration
 

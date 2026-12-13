@@ -1,5 +1,11 @@
 # Development Status
 
+## Continuous business-letter draft lesson
+
+The debug catalog now combines the four existing topic packages into a single 20-level Business Letters choice, ordered Request (1–5), Inquiry (6–10), Complaint (11–15), and Application (16–20). The existing map renders all 20 real levels; positions 21–30 report that their content is coming soon. The results screen can advance across topic boundaries, and level 20 has no nonexistent next level. Original sentence, level, and exercise IDs and draft review flags are retained. The one-time migration copies legacy per-topic progress into the new lesson ID while keeping old saves and immutable attempt history. Topic-completion awards are not presented as completion of the combined lesson. Approved custom lessons are unaffected.
+
+Verification on Windows with Godot 4.6: `syntaxtiles/scripts/run-tests.ps1` passed smoke, Phase 01 (38), Phase 02 (44), Phase 03 (21), Phase 04 (54), Phase 05 (57), Phase 06 (61), justification shuffle (124), business drafts (96), and visual layout (356) checks. The business-draft checks include the lesson selector, 30 map positions, future-level message, progression and next-level behavior at each topic boundary, migration, and reload. `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v` passed five tests. These are automated checks; hands-on desktop and physical Android verification of the updated map are still needed. The 20 exercises and 60 questions remain unapproved drafts, and positions 21–30 have no exercises.
+
 ## Business-letter draft Start Game and randomized justification choices
 
 On `feat/business-lessons-justification`, every justification shuffles its choice order on opening while preserving the authored choice IDs, correct key, and retry order. Four five-level packages preserve all 20 client sentences and original analysis paragraphs; they contain 60 existing draft justification questions. The `ex-07` verb is restored as the discontinuous source ranges for “Could … provide.” The `ex-02` and `ex-15` `O/Complement` labels remain flagged as unresolved draft candidates, and every exercise retains an adviser review issue. Other omitted nested and modifier annotations are explicitly listed in the affected drafts.

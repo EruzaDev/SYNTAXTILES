@@ -735,7 +735,7 @@ func _preview_level(id: String) -> void:
 						_map.walk_to_level(target_idx)
 			)
 		else:
-			show_message("Level %s Locked" % num, "Complete earlier levels along the path to unlock Level %s." % num)
+			show_message("Level %s Coming Soon" % num, "This level does not have a sentence yet.")
 		return
 	var choice: Dictionary = service.playable(id)
 	if not choice.ok:
