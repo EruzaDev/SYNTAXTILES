@@ -230,6 +230,18 @@ func _render_question() -> void:
 	var sentence := str(q.get("sentence", "")).strip_edges()
 	sentence_lbl.text = prompt_str if sentence.is_empty() else ("%s\n\n\"%s\"" % [prompt_str, sentence])
 
+	var q_img_url := str(q.get("imageUrl", "")).strip_edges()
+	if q_img_url.begins_with("data:image/"):
+		var q_tex := _decode_data_url_texture(q_img_url)
+		if q_tex != null:
+			var pic := TextureRect.new()
+			pic.texture = q_tex
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			pic.custom_minimum_size = Vector2(0, 110)
+			pic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_stage_host.add_child(pic)
+
 	# 5. Open Meadow Interactive Area (Drop slots / Tile bank)
 	var interact_host := VBoxContainer.new()
 	interact_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -302,35 +314,51 @@ func _build_svg_tile_texture(col: Color) -> Texture2D:
 	if _svg_tex_cache.has(key):
 		return _svg_tex_cache[key]
 	var base := "#" + key
-	var dark := "#" + col.darkened(0.36).to_html(false)
-	var deep := "#" + col.darkened(0.50).to_html(false)
-	var light := "#" + col.lightened(0.36).to_html(false)
-	var bright := "#" + col.lightened(0.58).to_html(false)
-	var svg := """<svg viewBox="0 0 220 224" xmlns="http://www.w3.org/2000/svg">
+	var dark := "#" + col.darkened(0.32).to_html(false)
+	var deep := "#" + col.darkened(0.54).to_html(false)
+	var mid := "#" + col.lightened(0.18).to_html(false)
+	var glow := "#" + col.lightened(0.46).to_html(false)
+	var neon := "#" + col.lightened(0.72).to_html(false)
+	var svg := """<svg viewBox="0 0 220 232" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="skirt" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{deep}" />
-      <stop offset="22%" stop-color="{base}" />
-      <stop offset="50%" stop-color="{dark}" />
-      <stop offset="82%" stop-color="{deep}" />
+      <stop offset="18%" stop-color="{dark}" />
+      <stop offset="50%" stop-color="{base}" />
+      <stop offset="82%" stop-color="{dark}" />
       <stop offset="100%" stop-color="{deep}" />
     </linearGradient>
-    <linearGradient id="body" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{bright}" />
-      <stop offset="42%" stop-color="{base}" />
+    <linearGradient id="face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{glow}" />
+      <stop offset="32%" stop-color="{mid}" />
+      <stop offset="76%" stop-color="{base}" />
       <stop offset="100%" stop-color="{dark}" />
     </linearGradient>
-    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+    <radialGradient id="core" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="{neon}" stop-opacity="0.48" />
+      <stop offset="65%" stop-color="{base}" stop-opacity="0.0" />
+      <stop offset="100%" stop-color="{deep}" stop-opacity="0.34" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="48%" stop-color="{neon}" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="topglass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
     </linearGradient>
   </defs>
-  <rect x="8" y="34" width="204" height="182" rx="44" fill="url(#skirt)" stroke="{deep}" stroke-width="3" />
-  <rect x="8" y="8" width="204" height="186" rx="44" fill="url(#body)" stroke="{bright}" stroke-width="4" />
-  <rect x="18" y="16" width="184" height="78" rx="34" fill="url(#shine)" />
-  <path d="M 28 62 C 28 34, 44 24, 82 22 C 58 32, 42 46, 34 74 C 29 74, 28 68, 28 62 Z" fill="#FFFFFF" opacity="0.78" />
-  <rect x="20" y="162" width="180" height="18" rx="9" fill="{deep}" opacity="0.28" />
-</svg>""".format({"base": base, "dark": dark, "deep": deep, "light": light, "bright": bright})
+  <rect x="6" y="34" width="208" height="190" rx="50" fill="url(#skirt)" stroke="{deep}" stroke-width="5" />
+  <rect x="6" y="6" width="208" height="192" rx="48" fill="url(#face)" stroke="{deep}" stroke-width="5" />
+  <rect x="11" y="11" width="198" height="182" rx="44" fill="url(#core)" />
+  <rect x="16" y="16" width="188" height="172" rx="39" fill="none" stroke="url(#rim)" stroke-width="5" />
+  <path d="M 24 88 C 24 34, 46 20, 110 20 C 174 20, 196 34, 196 88 C 166 72, 138 66, 110 66 C 82 66, 54 72, 24 88 Z" fill="url(#topglass)" />
+  <path d="M 33 66 C 35 38, 52 28, 76 28 C 82 28, 84 35, 76 41 C 59 50, 48 61, 43 74 C 39 81, 32 76, 33 66 Z" fill="#FFFFFF" opacity="0.94" />
+  <ellipse cx="33" cy="91" rx="6" ry="9" transform="rotate(14 33 91)" fill="#FFFFFF" opacity="0.88" />
+  <path d="M 34 156 C 42 174, 60 182, 88 184" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.72" />
+  <path d="M 186 156 C 178 174, 160 182, 132 184" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.58" />
+</svg>""".format({"base": base, "dark": dark, "deep": deep, "mid": mid, "glow": glow, "neon": neon})
 	var img := Image.new()
 	if img.load_svg_from_string(svg, 1.0) == OK:
 		var tex := ImageTexture.create_from_image(img)
@@ -343,9 +371,10 @@ func _tile_button(text: String, tex_val: Variant, selected: bool = false, compac
 	var btn := Button.new()
 	btn.text = text
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	btn.custom_minimum_size = Vector2(104, 104) if not compact else Vector2(96, 96)
+	btn.custom_minimum_size = Vector2(106, 110) if not compact else Vector2(96, 100)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var col := _resolve_color(str(tex_val))
+	var outline_col := col.darkened(0.62)
 	var tex: Texture2D = _build_svg_tile_texture(col)
 	if tex != null:
 		var normal := StyleBoxTexture.new()
@@ -353,7 +382,7 @@ func _tile_button(text: String, tex_val: Variant, selected: bool = false, compac
 		normal.content_margin_left = 10
 		normal.content_margin_right = 10
 		normal.content_margin_top = 8
-		normal.content_margin_bottom = 14
+		normal.content_margin_bottom = 16
 		normal.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if selected else Color.WHITE
 		var hover := normal.duplicate()
 		hover.modulate_color = Color(1.08, 1.08, 1.04, 1.0)
@@ -361,12 +390,12 @@ func _tile_button(text: String, tex_val: Variant, selected: bool = false, compac
 		btn.add_theme_stylebox_override("hover", hover)
 		btn.add_theme_stylebox_override("pressed", normal)
 	btn.add_theme_font_override("font", MENU_FONT)
-	btn.add_theme_font_size_override("font_size", 12 if text.length() > 14 else 14)
+	btn.add_theme_font_size_override("font_size", 12 if text.length() > 14 else 15)
 	btn.add_theme_color_override("font_color", Color("ffffff"))
 	btn.add_theme_color_override("font_hover_color", Color("fff6dc"))
 	btn.add_theme_color_override("font_pressed_color", Color("ffe88a"))
-	btn.add_theme_constant_override("outline_size", 4)
-	btn.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	btn.add_theme_constant_override("outline_size", 6)
+	btn.add_theme_color_override("font_outline_color", outline_col)
 	btn.pressed.connect(func() -> void: SFX.play(self, "click", 0.06))
 	return btn
 
@@ -379,6 +408,28 @@ func _drop_box_style() -> StyleBoxFlat:
 	sb.set_corner_radius_all(16)
 	sb.set_content_margin_all(12)
 	return sb
+
+
+func _decode_data_url_texture(data_url: String) -> Texture2D:
+	var comma := data_url.find(",")
+	if comma < 0:
+		return null
+	var header := data_url.substr(0, comma).to_lower()
+	var b64 := data_url.substr(comma + 1)
+	var bytes := Marshalls.base64_to_raw(b64)
+	if bytes.is_empty():
+		return null
+	var img := Image.new()
+	var err := ERR_INVALID_DATA
+	if "image/png" in header:
+		err = img.load_png_from_buffer(bytes)
+	elif "image/jpeg" in header or "image/jpg" in header:
+		err = img.load_jpg_from_buffer(bytes)
+	elif "image/webp" in header:
+		err = img.load_webp_from_buffer(bytes)
+	if err == OK:
+		return ImageTexture.create_from_image(img)
+	return null
 
 
 func _resolve_color(raw: String) -> Color:

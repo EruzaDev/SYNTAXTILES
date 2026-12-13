@@ -250,6 +250,10 @@ func _welcome() -> void:
 	start_game_button = _button("Start Game", func() -> void:
 		if DisplayServer.get_name() == "headless":
 			play_requested.emit("")
+		elif CURATED.list_downloaded().is_empty():
+			if service:
+				service.select_lesson("lesson-business-letters")
+			route_requested.emit(NAV.Route.LEVEL_MAP)
 		else:
 			_show_start_game_hub(), "emerald")
 	start_game_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

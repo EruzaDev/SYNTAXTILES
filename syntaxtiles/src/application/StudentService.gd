@@ -75,29 +75,42 @@ func load_all() -> void:
 
 
 func _load_bundled_docx_lessons() -> void:
-	# 1. Original 20-exercise lesson transcribed from docs/content/source/sentences.docx
+	# Single default Classic 0.1.0 30-Level SYNTAXTILES Adventure (20 sentences.docx + 10 Business Letters = 30 playable levels)
+	var classic: Dictionary = {}
+	var seen_ids := {}
 	var s_loaded: Dictionary = repo.load_bundled("res://data/lessons/sentences_draft.json")
 	if s_loaded.ok and s_loaded.data is Dictionary:
-		var s_data: Dictionary = s_loaded.data.duplicate(true)
-		if str(s_data.get("title", "")).strip_edges().is_empty():
-			s_data["title"] = "Grade 7 Sentences (Original)"
-		_offer_curated(s_data)
-	# 2. Combined 20-exercise Business Letters lesson
-	var combined: Dictionary = {}
-	for path in BUSINESS_DRAFTS:
-		var b_loaded: Dictionary = repo.load_bundled(path)
-		if not b_loaded.ok or not b_loaded.data is Dictionary:
-			combined = {}
-			break
-		if combined.is_empty():
-			combined = b_loaded.data.duplicate(true)
-			combined.lesson_id = BUSINESS_LESSON_ID
-			combined.title = "Business Letters"
-			combined.levels = []
-		combined.levels.append_array(b_loaded.data.levels.duplicate(true))
-	if not combined.is_empty() and combined.levels.size() == 20:
-		_migrate_business_progress(combined)
-		_offer_curated(combined)
+		classic = s_loaded.data.duplicate(true)
+		classic.lesson_id = BUSINESS_LESSON_ID
+		classic.title = "SYNTAXTILES Classic (30 Levels)"
+		var merged_levels: Array = []
+		for lvl in classic.get("levels", []):
+			if lvl is Dictionary:
+				var lid := str(lvl.get("level_id", ""))
+				if not lid.is_empty():
+					seen_ids[lid] = true
+				merged_levels.append(lvl.duplicate(true))
+		for path in BUSINESS_DRAFTS:
+			if merged_levels.size() >= 30:
+				break
+			var b_loaded: Dictionary = repo.load_bundled(path)
+			if b_loaded.ok and b_loaded.data is Dictionary:
+				for lvl in b_loaded.data.get("levels", []):
+					if merged_levels.size() >= 30:
+						break
+					if lvl is Dictionary:
+						var copy: Dictionary = lvl.duplicate(true)
+						var lid := str(copy.get("level_id", ""))
+						if seen_ids.has(lid):
+							lid = "classic-lvl-%d" % (merged_levels.size() + 1)
+							copy["level_id"] = lid
+						seen_ids[lid] = true
+						merged_levels.append(copy)
+		classic.levels = merged_levels
+		_migrate_business_progress(classic)
+		_offer_curated(classic)
+		if CURATED.list_downloaded().is_empty():
+			settings.active_lesson_id = BUSINESS_LESSON_ID
 
 
 func _offer_curated(lesson: Dictionary) -> void:
