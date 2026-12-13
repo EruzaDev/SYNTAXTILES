@@ -54,6 +54,7 @@ func run() -> void:
 	board._summary_action("check")
 	check(board.session.snapshot().state == "completed" and board._outcome.points == 100 and board._outcome.stars == 3, "all-correct final result and completion bonus")
 	check(complete_sounds == ["game_finish"], "successful completion requests the finish sound")
+	check(board._new_badges.size() == 2 and is_instance_valid(board._summary.find_child("NewBadges", true, false)), "first completion and mastery display newly earned badges")
 	var store = STORE.new(base)
 	var saved: Dictionary = store.read("attempts", "complete")
 	check(saved.ok and saved.data.attempt.status == "completed" and saved.data.attempt.stages.size() == 3, "completed attempt survives reload")
@@ -63,12 +64,14 @@ func run() -> void:
 	var generation: int = progress.generation
 	board._summary_action("check")
 	check(complete_sounds == ["game_finish"], "duplicate finalization cannot repeat the result sound")
+	check(board._new_badges.size() == 2, "duplicate finalization does not duplicate badges")
 	check(STORE.new(base).read("progress", "dev-lesson").generation == generation, "duplicate check cannot grant rewards again")
 	check(ARCHIVE.new(base).save(board.session.snapshot().attempt, board._outcome, 70).ok, "replaying saved attempt is idempotent")
 	check(STORE.new(base).read("progress", "dev-lesson").generation == generation, "archive retry does not duplicate rewards")
 	var crash_base := base + "-interrupted"
 	check(STORE.new(crash_base).write("attempts", "complete", saved.data).ok, "simulate interrupted progress update")
 	check(ARCHIVE.new(crash_base).reconcile().ok and STORE.new(crash_base).read("progress", "dev-lesson").data.levels["dev-level-3"].best_points == 100, "restart reconciles a saved attempt without duplicate rewards")
+	check(STORE.new(crash_base).read("progress", "dev-lesson").data.earned_badges.size() == 2, "recovery restores earned badges from the archived lesson context")
 	check(board._next_level() == "dev-level-4", "passing score unlocks configured next level")
 	board.queue_free()
 	await process_frame

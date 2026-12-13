@@ -240,7 +240,7 @@ func _add_muted(parent: Control, text: String) -> void:
 	parent.add_child(l)
 
 
-func show_results(outcome: Dictionary, can_next: bool, message: String = "") -> void:
+func show_results(outcome: Dictionary, can_next: bool, message: String = "", new_badges: Array = []) -> void:
 	_clear()
 	var content := _panel("ROUND COMPLETE")
 	var earned_stars := int(outcome.stars)
@@ -303,6 +303,26 @@ func show_results(outcome: Dictionary, can_next: bool, message: String = "") -> 
 		var msg_center := CenterContainer.new()
 		content.add_child(msg_center)
 		msg_center.add_child(_pill(message, Color("7c3aed"), Color("ffffff")))
+	if not new_badges.is_empty():
+		var badge_row := HBoxContainer.new()
+		badge_row.name = "NewBadges"
+		badge_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		badge_row.add_theme_constant_override("separation", 5)
+		content.add_child(badge_row)
+		var badge_label := Label.new()
+		badge_label.text = "NEW BADGES!"
+		badge_label.add_theme_font_override("font", STYLE.TITLE_FONT)
+		badge_label.add_theme_font_size_override("font_size", 11)
+		badge_label.add_theme_color_override("font_color", Color("6e3b12"))
+		badge_row.add_child(badge_label)
+		for badge in new_badges:
+			var icon := TextureRect.new()
+			icon.texture = load(str(badge.icon)) as Texture2D
+			icon.custom_minimum_size = Vector2(30, 30)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.tooltip_text = str(badge.title) + ": " + str(badge.description)
+			badge_row.add_child(icon)
 
 	var bottom_space := Control.new()
 	bottom_space.size_flags_vertical = Control.SIZE_EXPAND_FILL

@@ -1,6 +1,7 @@
 extends RefCounted
 
 const STORE = preload("res://src/infrastructure/VersionedStore.gd")
+const BADGES = preload("res://src/domain/BadgeProgression.gd")
 var _store
 
 func _init(base: String = "user://store") -> void:
@@ -9,16 +10,21 @@ func _init(base: String = "user://store") -> void:
 
 ## The attempt is written before the idempotent progress index. A failed index
 ## write can be retried with the same immutable record without granting twice.
-func save(attempt: Dictionary, outcome: Dictionary, unlock_at: int) -> Dictionary:
+func save(attempt: Dictionary, outcome: Dictionary, unlock_at: int, lesson: Dictionary = {}) -> Dictionary:
 	var id: String = attempt.get("attempt_id", "")
+	var badge_context := _badge_context(lesson, str(attempt.get("lesson_id", "")))
 	var existing: Dictionary = _store.read("attempts", id)
 	if existing.ok:
 		var normalized: Variant = JSON.parse_string(JSON.stringify({"attempt": attempt, "outcome": outcome, "unlock_at": unlock_at}))
-		if JSON.stringify(existing.data, "", true) != JSON.stringify(normalized, "", true):
+		var stored_core := {"attempt": existing.data.get("attempt"), "outcome": existing.data.get("outcome"), "unlock_at": existing.data.get("unlock_at")}
+		if JSON.stringify(stored_core, "", true) != JSON.stringify(normalized, "", true):
 			return {"ok": false, "error": "attempt ID already used"}
+		if existing.data.get("badge_context") is Dictionary: badge_context = _badge_context(existing.data.badge_context, str(attempt.get("lesson_id", "")))
 	elif existing.get("error") != "not found": return existing
 	else:
-		var written: Dictionary = _store.write("attempts", id, {"attempt": attempt, "outcome": outcome, "unlock_at": unlock_at})
+		var record := {"attempt": attempt, "outcome": outcome, "unlock_at": unlock_at}
+		if not badge_context.is_empty(): record.badge_context = badge_context
+		var written: Dictionary = _store.write("attempts", id, record)
 		if not written.ok: return written
 	if attempt.get("status") != "completed": return {"ok": true}
 	var progress: Dictionary = _store.read("progress", attempt.lesson_id)
@@ -50,8 +56,27 @@ func save(attempt: Dictionary, outcome: Dictionary, unlock_at: int) -> Dictionar
 		var reward := "star-%d" % star
 		if reward not in level.rewards: level.rewards.append(reward)
 	data.levels[attempt.level_id] = level
+	if not data.get("earned_badges", []) is Array: return {"ok": false, "error": "invalid badge progress"}
+	var earned: Array = data.get("earned_badges", []).duplicate()
+	if not badge_context.is_empty():
+		for badge in BADGES.evaluate(badge_context, data):
+			if badge.earned and badge.id not in earned: earned.append(badge.id)
+	data.earned_badges = earned
 	data.processed_attempts.append(id)
 	return _store.write("progress", attempt.lesson_id, data)
+
+
+func _badge_context(lesson: Dictionary, lesson_id: String) -> Dictionary:
+	if lesson.get("lesson_id") != lesson_id or not lesson.get("levels") is Array: return {}
+	var levels := []
+	for level in lesson.levels:
+		if not level is Dictionary or not level.get("level_id") is String or not level.get("exercises") is Array: return {}
+		var exercises := []
+		for exercise in level.exercises:
+			if not exercise is Dictionary or not exercise.get("exercise_id") is String: return {}
+			exercises.append({"exercise_id": exercise.exercise_id})
+		levels.append({"level_id": level.level_id, "exercises": exercises})
+	return {"lesson_id": lesson_id, "levels": levels}
 
 
 func is_next_unlocked(lesson_id: String, level_id: String) -> bool:
@@ -81,6 +106,7 @@ func reconcile() -> Dictionary:
 		if not (data.outcome.get("points") is int or data.outcome.get("points") is float) or not (data.outcome.get("stars") is int or data.outcome.get("stars") is float):
 			return {"ok": false, "error": "invalid outcome data"}
 		if data.attempt.get("status") == "completed":
-			var result := save(data.attempt, data.outcome, int(data.unlock_at))
+			var context: Dictionary = data.get("badge_context", {}) if data.get("badge_context", {}) is Dictionary else {}
+			var result := save(data.attempt, data.outcome, int(data.unlock_at), context)
 			if not result.ok: return result
 	return {"ok": true}

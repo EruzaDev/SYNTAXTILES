@@ -21,6 +21,7 @@ const OUTCOME = preload("res://src/domain/RoundOutcome.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const OVERLAY = preload("res://src/ui/gameplay/GameOverlay.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
+const BADGES = preload("res://src/domain/BadgeProgression.gd")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
 const SFX = preload("res://src/ui/components/SfxPlayer.gd")
 const MUSIC = preload("res://src/ui/components/MusicPlayer.gd")
@@ -80,6 +81,7 @@ var _pause_button: TextureButton
 var _manual_paused := false
 var _overlay: CanvasLayer
 var _new_unlock := false
+var _new_badges: Array = []
 var _result_sound_played := false
 var _tray: Control
 var _upper_space: Control
@@ -417,7 +419,7 @@ func _enter_stage_three() -> void:
 	# Match the wide structure artwork's aspect ratio inside the 8 px frame.
 	_socket.custom_minimum_size = Vector2(104, 72) if compact_s3 else Vector2(116, 80)
 	if compact_s3:
-		_board.custom_minimum_size.y = 155
+		_board.custom_minimum_size.y = 160
 		_stack.add_theme_constant_override("separation", 3)
 		for tile in _structure_tiles: tile.custom_minimum_size = Vector2(115, 50)
 	_slot_tile.visible = false
@@ -453,14 +455,33 @@ func _show_slot(id: String, state: String) -> void:
 func _fit_sentence_view() -> void:
 	if not is_instance_valid(_board) or not is_instance_valid(_sentence): return
 	var margin: Control = _board.get_node("Margin")
-	var available := maxf(0.0, _board.size.y - margin.offset_top - 35.0)
-	var line_height := _sentence.get_line_height()
-	if line_height <= 0: return
-	# Show whole lines at rest; longer sentences remain scrollable at full size.
-	var line_spacing := _sentence.get_theme_constant("line_spacing")
-	var visible_lines := maxf(1.0, floorf((available + line_spacing) / (line_height + line_spacing)))
-	var visible_height := minf(available, visible_lines * line_height + (visible_lines - 1.0) * line_spacing)
-	margin.offset_bottom = -(_board.size.y - margin.offset_top - visible_height)
+	margin.offset_bottom = -45
+	var available_height := maxf(1.0, _board.size.y - margin.offset_top - 45.0)
+	var available_width := maxf(1.0, _board.size.x + margin.offset_right - margin.offset_left)
+	var font: Font = _sentence.get_theme_font("font")
+	if font == null: return
+	_sentence.add_theme_constant_override("line_spacing", 0)
+	var maximum := 22 if Engine.get_meta("syntaxtiles_large_text", false) else 17
+	var word_break := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND
+	var smart_break := word_break | TextServer.BREAK_GRAPHEME_BOUND
+	for font_size in range(maximum, 0, -1):
+		var words := font.get_multiline_string_size(_sentence.text, HORIZONTAL_ALIGNMENT_CENTER, available_width, font_size, -1, word_break)
+		var smart := font.get_multiline_string_size(_sentence.text, HORIZONTAL_ALIGNMENT_CENTER, available_width, font_size, -1, smart_break)
+		if maxf(words.y, smart.y) <= available_height - 2.0 or font_size == 1:
+			_sentence.add_theme_font_size_override("font_size", font_size)
+			break
+	call_deferred("_verify_sentence_fit")
+
+
+func _verify_sentence_fit() -> void:
+	if not is_instance_valid(_sentence): return
+	var viewport: Control = _sentence.get_parent()
+	var lines := _sentence.get_line_count()
+	var actual_height := lines * _sentence.get_line_height() + maxi(0, lines - 1) * _sentence.get_theme_constant("line_spacing")
+	var font_size := _sentence.get_theme_font_size("font_size")
+	if actual_height > viewport.size.y and font_size > 1:
+		_sentence.add_theme_font_size_override("font_size", font_size - 1)
+		call_deferred("_verify_sentence_fit")
 
 
 func _update_score() -> void:
@@ -579,7 +600,7 @@ func _finalize() -> void:
 	var next := _next_level()
 	var passed := int(_outcome.points) >= int(_scoring.get("unlock_points", 70))
 	_play_result_sound("game_finish" if passed or not next.is_empty() else "game_loss")
-	_summary.show_results(_outcome, not next.is_empty(), "Next level unlocked!" if _new_unlock and not next.is_empty() and next != _level_id else "")
+	_summary.show_results(_outcome, not next.is_empty(), "Next level unlocked!" if _new_unlock and not next.is_empty() and next != _level_id else "", _new_badges)
 
 
 func _play_result_sound(sound_name: String) -> void:
@@ -592,9 +613,20 @@ func _play_result_sound(sound_name: String) -> void:
 func _save_attempt() -> bool:
 	var attempt: Dictionary = session.snapshot().attempt
 	_outcome = OUTCOME.calculate(attempt, _scoring)
+	var prior: Dictionary = _archive._store.read("progress", attempt.lesson_id)
+	var previous_badges: Array = BADGES.evaluate(_lesson, prior.data if prior.ok else {})
 	var before: bool = _archive.is_next_unlocked(attempt.lesson_id, attempt.level_id)
-	var result: Dictionary = _archive.save(attempt, _outcome, int(_scoring.get("unlock_points", 70)))
+	var result: Dictionary = _archive.save(attempt, _outcome, int(_scoring.get("unlock_points", 70)), _lesson)
 	if result.ok and not before and _archive.is_next_unlocked(attempt.lesson_id, attempt.level_id): _new_unlock = true
+	if result.ok and attempt.status == "completed":
+		var saved: Dictionary = _archive._store.read("progress", attempt.lesson_id)
+		if saved.ok:
+			var already := {}
+			for badge in previous_badges:
+				if badge.earned: already[badge.id] = true
+			for badge in _new_badges: already[badge.id] = true
+			for badge in BADGES.evaluate(_lesson, saved.data):
+				if badge.earned and not already.has(badge.id): _new_badges.append(badge)
 	_save_error = "" if result.ok else str(result.get("error", "unknown error"))
 	return result.ok
 
@@ -773,10 +805,12 @@ func _build() -> void:
 	stack.add_child(_upper_space)
 	var board = BOARD.instantiate()
 	_board = board
-	board.custom_minimum_size.y = 155 if compact_view else 176
+	board.custom_minimum_size.y = 160 if compact_view else 190
 	var sentence_margin: Control = board.get_node("Margin")
-	sentence_margin.offset_top = 46 if compact_view else 50
-	sentence_margin.offset_bottom = -35
+	sentence_margin.offset_left = 54
+	sentence_margin.offset_right = -54
+	sentence_margin.offset_top = 50 if compact_view else 54
+	sentence_margin.offset_bottom = -45
 	stack.add_child(board)
 	_sentence = board.get_node("Margin/Scroll/Sentence")
 	_sentence.add_theme_font_override("font", STYLE.body_font())
