@@ -21,6 +21,7 @@ var _stage_dots: Array[Panel] = []
 var _summary_card: PanelContainer
 var _submit: TextureButton
 var _choice_nodes := {}
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -119,7 +120,13 @@ func present(question: Dictionary, initially_correct: bool, context: Dictionary 
 
 	# A / B / C Ceramic Multiple-Choice Tiles
 	var group := ButtonGroup.new()
-	var choices_arr: Array = question.get("choices", [])
+	var choices_arr: Array = _question.get("choices", []).duplicate(true)
+	# Shuffle the presentation, never the authored IDs or correct answer key.
+	for i in range(choices_arr.size() - 1, 0, -1):
+		var j := _rng.randi_range(0, i)
+		var item = choices_arr[i]
+		choices_arr[i] = choices_arr[j]
+		choices_arr[j] = item
 	for idx in range(choices_arr.size()):
 		var entry: Dictionary = choices_arr[idx]
 		var tile = CHOICE.instantiate()
