@@ -535,6 +535,20 @@ func _nearest_blank_tile_key(col: Color) -> String:
 	return best_key
 
 
+func _tile_texture_for(tex_val: Variant) -> Texture2D:
+	var raw_tex := str(tex_val).strip_edges().to_lower()
+	if OFFICIAL_TILE_PNGS.has(raw_tex):
+		var path: String = OFFICIAL_TILE_PNGS[raw_tex]
+		if ResourceLoader.exists(path):
+			return load(path)
+	var col := _resolve_color(raw_tex)
+	var key := raw_tex if BLANK_TILE_PNGS.has(raw_tex) else _nearest_blank_tile_key(col)
+	var bpath: String = BLANK_TILE_PNGS.get(key, BLANK_TILE_PNGS["blue"])
+	if ResourceLoader.exists(bpath):
+		return load(bpath)
+	return null
+
+
 func _tile_button(text: String, tex_val: Variant, selected: bool = false, compact: bool = false, icon_val: Variant = "none") -> Button:
 	var btn := Button.new()
 	var raw_tex := str(tex_val).strip_edges().to_lower()
@@ -641,6 +655,8 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 	socket.wooden_frame = true
 	socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	socket.custom_minimum_size = Vector2(110, 110)
+	if not options.is_empty():
+		socket.set_guide_texture(_tile_texture_for(options[0].get("texture", "blue")))
 	host.add_child(socket)
 	_active_socket = socket
 
@@ -800,6 +816,7 @@ func _build_true_false(host: VBoxContainer, q: Dictionary) -> void:
 
 	var t_tile: Dictionary = q.get("trueTile", {"text": "TRUE", "texture": "emerald"})
 	var f_tile: Dictionary = q.get("falseTile", {"text": "FALSE", "texture": "pink"})
+	socket.set_guide_texture(_tile_texture_for(t_tile.get("texture", "emerald")))
 	var t_text := str(t_tile.get("text", "TRUE"))
 	var f_text := str(f_tile.get("text", "FALSE"))
 	var btn_t := _tile_button(t_text, t_tile.get("texture", "emerald"), false, false, t_tile.get("icon", "none"))

@@ -821,6 +821,7 @@ func _build() -> void:
 	_socket.wooden_frame = true
 	_socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_socket.custom_minimum_size = Vector2(76, 76) if compact_view else Vector2(100, 100)
+	_socket.set_guide_texture(load("res://assets/clauses/glossy_independent_clause_tile.png"))
 	stack.add_child(_socket)
 	_slot_hint = Label.new()
 	_slot_hint.text = "Drop\nTile"
