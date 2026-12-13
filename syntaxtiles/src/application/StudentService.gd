@@ -84,12 +84,19 @@ func _load_bundled_docx_lessons() -> void:
 		classic.lesson_id = BUSINESS_LESSON_ID
 		classic.title = "SYNTAXTILES Classic (30 Levels)"
 		var merged_levels: Array = []
+		var seen_ex := {}
 		for lvl in classic.get("levels", []):
 			if lvl is Dictionary:
-				var lid := str(lvl.get("level_id", ""))
+				var copy: Dictionary = lvl.duplicate(true)
+				var lid := str(copy.get("level_id", ""))
 				if not lid.is_empty():
 					seen_ids[lid] = true
-				merged_levels.append(lvl.duplicate(true))
+				for ex in copy.get("exercises", []):
+					if ex is Dictionary:
+						var eid := str(ex.get("exercise_id", ""))
+						if not eid.is_empty():
+							seen_ex[eid] = true
+				merged_levels.append(copy)
 		for path in BUSINESS_DRAFTS:
 			if merged_levels.size() >= 30:
 				break
@@ -101,10 +108,18 @@ func _load_bundled_docx_lessons() -> void:
 					if lvl is Dictionary:
 						var copy: Dictionary = lvl.duplicate(true)
 						var lid := str(copy.get("level_id", ""))
-						if seen_ids.has(lid):
+						if lid.is_empty() or seen_ids.has(lid):
 							lid = "classic-lvl-%d" % (merged_levels.size() + 1)
 							copy["level_id"] = lid
 						seen_ids[lid] = true
+						var ex_list: Array = copy.get("exercises", [])
+						for ei in range(ex_list.size()):
+							if ex_list[ei] is Dictionary:
+								var eid := str(ex_list[ei].get("exercise_id", ""))
+								if eid.is_empty() or seen_ex.has(eid):
+									eid = "classic-ex-%d-%d" % [merged_levels.size() + 1, ei + 1]
+									ex_list[ei]["exercise_id"] = eid
+								seen_ex[eid] = true
 						merged_levels.append(copy)
 		classic.levels = merged_levels
 		_migrate_business_progress(classic)

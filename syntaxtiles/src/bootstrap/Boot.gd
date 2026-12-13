@@ -142,7 +142,9 @@ func _start_level(level_id: String) -> void:
 		_gameplay.restart_requested.connect(_restart_level)
 		add_child(_gameplay)
 		var attempt_id := "round-" + Crypto.new().generate_random_bytes(16).hex_encode()
-		var result: Dictionary = _gameplay.start_lesson(student.active(), choice.level_id, choice.exercise_id, attempt_id, student.development)
+		var active_lesson: Dictionary = student.active()
+		var allow_bundled_classic: bool = bool(student.development) or str(active_lesson.get("lesson_id", "")) == StudentService.BUSINESS_LESSON_ID
+		var result: Dictionary = _gameplay.start_lesson(active_lesson, choice.level_id, choice.exercise_id, attempt_id, allow_bundled_classic)
 		if not result.ok:
 			_gameplay.queue_free()
 			_gameplay = null
