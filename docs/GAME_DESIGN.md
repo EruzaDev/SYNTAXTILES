@@ -11,6 +11,8 @@ Welcome -> active Stage 1 -> required Justification 1
 
 An incorrect justification remains in the same justification state, records the retry, and displays the authored hint. A timeout, exit, duplicate event, or background transition must not finalize twice or award completion rewards.
 
+Each justification shuffles its displayed choices when opened and assigns A/B/C to the shuffled order. The original choice IDs and correct-answer key remain unchanged; the order stays fixed during retries for that question.
+
 Timeouts and results below the unlock threshold with no available next level request the loss/retry sound. A passing result or a result with an already accessible next level requests the finish sound. Each attempt requests its result sound once, honoring the existing SFX settings.
 
 ## Input and feedback

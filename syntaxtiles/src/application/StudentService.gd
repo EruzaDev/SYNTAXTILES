@@ -6,6 +6,12 @@ const VALIDATOR = preload("res://src/domain/ContentValidator.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const BADGES = preload("res://src/domain/BadgeProgression.gd")
+const BUSINESS_DRAFTS := [
+	"res://data/lessons/business_letters/lesson-request.json",
+	"res://data/lessons/business_letters/lesson-inquiry.json",
+	"res://data/lessons/business_letters/lesson-complaint.json",
+	"res://data/lessons/business_letters/lesson-application.json",
+]
 var base: String
 var store
 var repo
@@ -74,15 +80,24 @@ func _offer(lesson: Dictionary) -> void:
 
 func enable_development_fixture(use_sentences: bool = false) -> bool:
 	if not OS.is_debug_build(): return false
-	var primary_path := "res://data/lessons/sentences_draft.json" if use_sentences else "res://data/lessons/development_fixture.json"
-	var loaded: Dictionary = repo.load_bundled(primary_path)
+	if use_sentences: return enable_business_letter_drafts()
+	var loaded: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
 	if not loaded.ok or not loaded.diagnostics.is_empty(): return false
 	lessons = [loaded.data]
-	if use_sentences:
-		var dev_fix: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
-		if dev_fix.ok and dev_fix.diagnostics.is_empty():
-			lessons.append(dev_fix.data)
 	settings.active_lesson_id = loaded.data.lesson_id
+	development = true
+	return true
+
+
+func enable_business_letter_drafts() -> bool:
+	if not OS.is_debug_build(): return false
+	var drafts: Array = []
+	for path in BUSINESS_DRAFTS:
+		var loaded: Dictionary = repo.load_bundled(path)
+		if not loaded.ok or not loaded.diagnostics.is_empty(): return false
+		drafts.append(loaded.data)
+	lessons = drafts
+	if active().is_empty(): settings.active_lesson_id = lessons[0].lesson_id
 	development = true
 	return true
 

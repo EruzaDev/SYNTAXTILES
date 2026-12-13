@@ -56,8 +56,6 @@ func handle_drop(tile: Control, target: Control) -> bool:
 
 
 func _auto_switch_scope_for_token(token_id: String) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
 	var idx := -1
 	for i in range(_exercise.tokens.size()):
 		if _exercise.tokens[i].id == token_id:
@@ -172,10 +170,16 @@ func _build() -> void:
 	for i in range(_exercise.scopes.size()):
 		var scope: Dictionary = _exercise.scopes[i]
 		_scope_ids.append(scope.id)
-		_scope_picker.add_item("Scope %d: %s" % [i + 1, str(scope.kind).capitalize()])
+		var words: Array[String] = []
+		for range_entry in scope.ranges:
+			for token_index in range(int(range_entry[0]), int(range_entry[1])):
+				words.append(str(_exercise.tokens[token_index].text))
+		var excerpt := " ".join(words)
+		if excerpt.length() > 36: excerpt = excerpt.substr(0, 33) + "…"
+		_scope_picker.add_item("%d. %s: %s" % [i + 1, str(scope.kind).capitalize(), excerpt])
 	_scope_picker.item_selected.connect(_scope_changed)
-	# Hide the Scope dropdown box in interactive play (auto-scope handles multi-clause sentences seamlessly)
-	_scope_picker.visible = DisplayServer.get_name() == "headless"
+	_scope_picker.tooltip_text = "Choose the clause or phrase you are labeling."
+	_scope_picker.visible = _scope_ids.size() > 1
 	scope_row.add_child(_scope_picker)
 	if not _scope_picker.visible:
 		var spacer := Control.new()

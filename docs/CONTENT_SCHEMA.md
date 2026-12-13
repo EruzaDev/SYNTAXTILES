@@ -16,6 +16,8 @@ Structures are `simple`, `compound`, `complex`, `compound_complex`; clause class
 
 Source drafts keep `source_sentence_line`, `sentence`, source tokens, `source_analysis_paragraphs`, `source_structure`, `source_sha256`, review status and empty justifications. Literal labels and ambiguities remain intact. Mapping annotations into scoped executable keys and documenting individual decisions are outstanding; do not infer approved alternatives or silently reinterpret source content.
 
+The separate `business_letters/` packages contain debug-playable candidate keys and 60 unapproved draft questions. Each exercise includes its original source analysis paragraphs and a nonempty review queue. The Object candidates for `ex-02` and `ex-15` retain `source_label: O/Complement` and `candidate_only: true`; those labels do not represent a reviewed decision. `ex-07` retains the source verb in two token ranges. Packages remain `draft` and cannot pass publication validation without actual adviser decisions and review records.
+
 ## Persistence and migration
 
 Optional lesson `settings.scoring` keys are nonnegative integer `stage_points`, `justification_points`, `completion_bonus`, `unlock_points`, and three strictly increasing nonnegative `star_thresholds`. Defaults are 20, 10, 10, 70 and `[50, 70, 90]`, respectively. Optional `settings.timer_policy` boolean keys `pause_on_pause` (default true) and `pause_in_background` (default false) configure the provisional timer behavior. These defaults are not client-approved.

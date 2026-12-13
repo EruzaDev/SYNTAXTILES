@@ -48,6 +48,33 @@ class SourceDraftTests(unittest.TestCase):
                                  paragraphs[start:start + len(exercise['source_analysis_paragraphs'])])
                 self.assertEqual(exercise['justifications'], [])
 
+    def test_business_lesson_packages_keep_source_and_flag_review(self):
+        topic_names = ['request', 'inquiry', 'complaint', 'application']
+        total_questions = 0
+        for topic in topic_names:
+            source = json.loads((DRAFTS / f'lesson-{topic}.json').read_text(encoding='utf-8'))
+            package = json.loads((ROOT / f'syntaxtiles/data/lessons/business_letters/lesson-{topic}.json').read_text(encoding='utf-8'))
+            self.assertEqual(package['lesson_id'], source['lesson_id'])
+            self.assertEqual(package['status'], 'draft')
+            self.assertEqual(package['source_sha256'], source['source_sha256'])
+            self.assertEqual(len(package['levels']), 5)
+            for level, reference in zip(package['levels'], source['exercises'], strict=True):
+                exercise = level['exercises'][0]
+                self.assertEqual(exercise['exercise_id'], reference['exercise_id'])
+                self.assertEqual(exercise['sentence'], reference['sentence'])
+                self.assertEqual(exercise['source_analysis_paragraphs'], reference['source_analysis_paragraphs'])
+                self.assertTrue(exercise['review_issues'])
+                self.assertEqual({q['stage'] for q in exercise['justifications']}, {1, 2, 3})
+                self.assertTrue(all(q.get('approved') is not True for q in exercise['justifications']))
+                total_questions += len(exercise['justifications'])
+                if exercise['exercise_id'] == 'ex-07':
+                    verbs = [c for c in exercise['components'] if c['role'] == 'V']
+                    self.assertEqual(len(verbs), 1)
+                    self.assertEqual(verbs[0]['ranges'], [[0, 1], [3, 4]])
+                if exercise['exercise_id'] in {'ex-02', 'ex-15'}:
+                    self.assertTrue(any(c.get('source_label') == 'O/Complement' and c.get('candidate_only') for c in exercise['components']))
+        self.assertEqual(total_questions, 60)
+
 
 if __name__ == '__main__':
     unittest.main()

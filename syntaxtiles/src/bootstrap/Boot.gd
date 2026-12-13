@@ -17,17 +17,30 @@ var navigation_state = NavigationStateScript.new()
 var _development_preview: Node
 var student = StudentService.new()
 var _gameplay: Control
+var draft_storage_base := "user://business_letter_draft"
 
 
 func _ready() -> void:
 	_enforce_mobile_desktop_window()
 	student.load_all()
+	# Draft content is usable only in a debug build and isolated from real saves.
+	if DisplayServer.get_name() != "headless":
+		_activate_business_drafts(draft_storage_base)
 	screen_router.setup(student)
 	screen_router.route_requested.connect(_on_route_requested)
 	screen_router.development_preview_requested.connect(_open_development_preview)
 	screen_router.development_student_requested.connect(_open_development_student)
 	screen_router.play_requested.connect(_start_level)
 	screen_router.present(navigation_state.current_route)
+
+
+func _activate_business_drafts(base: String) -> bool:
+	if not OS.is_debug_build() or not student.lessons.is_empty() or not student.error.is_empty(): return false
+	var draft_student = StudentService.new(base)
+	draft_student.load_all()
+	if not draft_student.error.is_empty() or not draft_student.enable_business_letter_drafts(): return false
+	student = draft_student
+	return true
 
 
 func _enforce_mobile_desktop_window() -> void:
