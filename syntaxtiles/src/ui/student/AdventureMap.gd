@@ -4,6 +4,14 @@ signal level_selected(level_id: String)
 
 const NODE := preload("res://src/ui/components/LevelNode.tscn")
 const MAP_TEXTURE := preload("res://assets/level_map/background_levels.jpeg")
+const MAP_TEXTURES := {
+	"emerald-meadows": "res://assets/level_map/background_levels.jpeg",
+	"enchanted-forest": "res://assets/level_map/map_enchanted_forest.webp",
+	"tropical-ruins": "res://assets/level_map/map_tropical_ruins.webp",
+	"frostpeak-kingdom": "res://assets/level_map/map_frostpeak_kingdom.webp",
+	"golden-oasis": "res://assets/level_map/map_golden_oasis.webp",
+	"sugarshire": "res://assets/level_map/map_sugarshire.webp",
+}
 const MAP_SHADER := preload("res://src/ui/student/map_idle.gdshader")
 const STYLE := preload("res://src/ui/components/GameStyle.gd")
 const IDLE_MOTION := preload("res://src/ui/components/IdleMotion.gd")
@@ -143,6 +151,8 @@ var _travel_dur: float = 1.45
 var _travel_from: Vector2 = Vector2.ZERO
 var _travel_to: Vector2 = Vector2.ZERO
 var _zone_music: String = ""
+var _active_map_tex: Texture2D = MAP_TEXTURE
+var _is_curated_map: bool = false
 var nodes := {}
 
 
@@ -166,6 +176,11 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 	_zone_music = ""
 	_walk_path.clear()
 	_profile = profile.duplicate(true) if profile is Dictionary else {}
+	var map_id := str(lesson.get("settings", {}).get("map_id", lesson.get("mapId", "emerald-meadows"))) if lesson is Dictionary else "emerald-meadows"
+	var map_path: String = str(MAP_TEXTURES.get(map_id, "res://assets/level_map/background_levels.jpeg"))
+	var loaded_tex: Variant = load(map_path) if ResourceLoader.exists(map_path) else MAP_TEXTURE
+	_active_map_tex = loaded_tex if loaded_tex is Texture2D else MAP_TEXTURE
+	_is_curated_map = lesson is Dictionary and (str(lesson.get("format", "")) == "syntaxtiles_curated_lesson" or lesson.has("mapId"))
 
 	_scroll = ScrollContainer.new()
 	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -176,7 +191,7 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 	_canvas = Control.new()
 	var view_w := size.x if size.x > 1.0 else maxf(280.0, get_viewport_rect().size.x - 32.0)
 	_map_width = maxf(280.0, view_w)
-	var tex_size := MAP_TEXTURE.get_size()
+	var tex_size := _active_map_tex.get_size()
 	var aspect := tex_size.y / maxf(tex_size.x, 1.0)
 	_map_height = _map_width * aspect
 	_canvas.custom_minimum_size = Vector2(_map_width, _map_height)
@@ -185,7 +200,7 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 
 	_backdrop = TextureRect.new()
 	_backdrop.name = "MapBackdrop"
-	_backdrop.texture = MAP_TEXTURE
+	_backdrop.texture = _active_map_tex
 	_backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_backdrop.stretch_mode = TextureRect.STRETCH_SCALE
@@ -205,7 +220,7 @@ func setup(lesson: Dictionary, states: Array, profile: Dictionary = {}) -> void:
 	_canvas.add_child(_atmosphere)
 
 	var authored: Variant = lesson.get("settings", {}).get("map_anchor_points", []) if lesson is Dictionary else []
-	var total_nodes := maxi(TOTAL_MAP_LEVELS, states.size())
+	var total_nodes := maxi(1, states.size()) if (_is_curated_map and not states.is_empty()) else maxi(TOTAL_MAP_LEVELS, states.size())
 	var node_w := 44.0
 	var node_h := 40.0
 	_focus_y = _map_height * 0.94
@@ -363,7 +378,7 @@ func _relayout() -> void:
 		target_w = _scroll.size.x
 	if target_w <= 1.0:
 		return
-	var tex_size := MAP_TEXTURE.get_size()
+	var tex_size := _active_map_tex.get_size()
 	var aspect := tex_size.y / maxf(tex_size.x, 1.0)
 	_map_width = target_w
 	_map_height = _map_width * aspect
@@ -457,7 +472,7 @@ func build_road_path(from_idx: int, to_idx: int) -> Array[Vector2]:
 	while cur != b:
 		var nxt := cur + step
 		var seg_key := cur if step > 0 else nxt
-		if SEGMENT_WAYPOINTS.has(seg_key):
+		if not _is_curated_map and SEGMENT_WAYPOINTS.has(seg_key):
 			var wps: Array = SEGMENT_WAYPOINTS[seg_key]
 			if step > 0:
 				for wp in wps:
@@ -703,7 +718,7 @@ func _draw_atmosphere() -> void:
 	var dot_spacing := 12.0 * s
 	for i in range(count - 1):
 		var pts: Array[Vector2] = [_node_centers[i]]
-		if SEGMENT_WAYPOINTS.has(i):
+		if not _is_curated_map and SEGMENT_WAYPOINTS.has(i):
 			for wp in SEGMENT_WAYPOINTS[i]:
 				pts.append(Vector2(wp.x * w, wp.y * h))
 		pts.append(_node_centers[i + 1])

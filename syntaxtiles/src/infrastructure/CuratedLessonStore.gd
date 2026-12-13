@@ -1,0 +1,272 @@
+extends RefCounted
+
+## Manages teacher-curated lessons fetched from SYNTAXTILES Lesson Maker
+## (public Lessons Corner & secret code + password private lessons),
+## offline caching, 6-map road anchors, and per-level star progress.
+
+const DEFAULT_SERVER_URL := "https://syntaxtiles-lesson-maker.onrender.com"
+const CONFIG_PATH := "user://curated_config.json"
+const LESSONS_DIR := "user://curated_lessons"
+const PROGRESS_DIR := "user://curated_progress"
+
+const MAP_ROADS := {
+	"emerald-meadows": [
+		[0.53, 0.968], [0.54, 0.946], [0.42, 0.926], [0.44, 0.905], [0.61, 0.888],
+		[0.39, 0.862], [0.56, 0.842], [0.65, 0.818], [0.52, 0.798], [0.40, 0.768],
+		[0.60, 0.742], [0.62, 0.714], [0.42, 0.688], [0.43, 0.658], [0.66, 0.638],
+		[0.79, 0.614], [0.44, 0.594], [0.27, 0.572], [0.45, 0.548], [0.61, 0.520],
+		[0.32, 0.484], [0.52, 0.456], [0.65, 0.428], [0.32, 0.402], [0.40, 0.376],
+		[0.68, 0.348], [0.60, 0.305], [0.29, 0.264], [0.70, 0.214], [0.34, 0.132],
+	],
+	"enchanted-forest": [
+		[0.45, 0.975], [0.55, 0.948], [0.41, 0.912], [0.60, 0.885], [0.37, 0.855],
+		[0.63, 0.828], [0.55, 0.798], [0.40, 0.768], [0.64, 0.735], [0.42, 0.700],
+		[0.45, 0.664], [0.80, 0.618], [0.37, 0.596], [0.31, 0.568], [0.63, 0.530],
+		[0.33, 0.486], [0.64, 0.440], [0.27, 0.398], [0.67, 0.360], [0.60, 0.328],
+		[0.76, 0.292], [0.50, 0.274], [0.27, 0.256], [0.64, 0.228], [0.68, 0.194],
+		[0.33, 0.180], [0.18, 0.168], [0.40, 0.140], [0.38, 0.112],
+	],
+	"tropical-ruins": [
+		[0.38, 0.942], [0.52, 0.916], [0.62, 0.892], [0.55, 0.846], [0.62, 0.822],
+		[0.42, 0.782], [0.48, 0.746], [0.67, 0.714], [0.30, 0.684], [0.49, 0.654],
+		[0.78, 0.624], [0.46, 0.600], [0.32, 0.568], [0.60, 0.538], [0.32, 0.492],
+		[0.64, 0.444], [0.27, 0.396], [0.68, 0.350], [0.57, 0.316], [0.74, 0.275],
+		[0.52, 0.238], [0.74, 0.204], [0.60, 0.186], [0.18, 0.168], [0.38, 0.138],
+		[0.37, 0.106],
+	],
+	"frostpeak-kingdom": [
+		[0.46, 0.976], [0.54, 0.954], [0.42, 0.920], [0.56, 0.888], [0.38, 0.858],
+		[0.62, 0.810], [0.41, 0.784], [0.63, 0.732], [0.43, 0.692], [0.45, 0.654],
+		[0.79, 0.620], [0.46, 0.594], [0.32, 0.562], [0.60, 0.534], [0.32, 0.486],
+		[0.64, 0.438], [0.26, 0.392], [0.68, 0.346], [0.59, 0.312], [0.27, 0.276],
+		[0.42, 0.240], [0.74, 0.208], [0.42, 0.184], [0.20, 0.172], [0.36, 0.140],
+		[0.35, 0.110],
+	],
+	"golden-oasis": [
+		[0.46, 0.976], [0.48, 0.950], [0.78, 0.914], [0.54, 0.878], [0.66, 0.822],
+		[0.38, 0.788], [0.64, 0.746], [0.52, 0.706], [0.37, 0.688], [0.76, 0.630],
+		[0.52, 0.600], [0.26, 0.570], [0.58, 0.544], [0.64, 0.525], [0.40, 0.482],
+		[0.65, 0.446], [0.26, 0.396], [0.81, 0.346], [0.64, 0.314], [0.24, 0.286],
+		[0.42, 0.252], [0.76, 0.218], [0.44, 0.188], [0.20, 0.176], [0.36, 0.142],
+		[0.36, 0.110],
+	],
+	"sugarshire": [
+		[0.44, 0.978], [0.71, 0.946], [0.45, 0.910], [0.31, 0.892], [0.59, 0.858],
+		[0.72, 0.838], [0.32, 0.788], [0.54, 0.748], [0.35, 0.708], [0.27, 0.688],
+		[0.72, 0.632], [0.34, 0.600], [0.44, 0.564], [0.72, 0.528], [0.30, 0.498],
+		[0.64, 0.446], [0.28, 0.392], [0.76, 0.338], [0.48, 0.304], [0.26, 0.288],
+		[0.48, 0.252], [0.74, 0.216], [0.36, 0.188], [0.22, 0.172], [0.40, 0.140],
+	],
+}
+
+
+static func _ensure_dirs() -> void:
+	DirAccess.make_dir_recursive_absolute(LESSONS_DIR)
+	DirAccess.make_dir_recursive_absolute(PROGRESS_DIR)
+
+
+static func get_server_url() -> String:
+	if FileAccess.file_exists(CONFIG_PATH):
+		var txt := FileAccess.get_file_as_string(CONFIG_PATH)
+		var parsed: Variant = JSON.parse_string(txt)
+		if parsed is Dictionary and not str(parsed.get("server_url", "")).strip_edges().is_empty():
+			return str(parsed.get("server_url")).strip_edges().trim_suffix("/")
+	return DEFAULT_SERVER_URL
+
+
+static func set_server_url(url: String) -> void:
+	var clean := url.strip_edges().trim_suffix("/")
+	if clean.is_empty():
+		clean = DEFAULT_SERVER_URL
+	var f := FileAccess.open(CONFIG_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"server_url": clean}))
+
+
+static func compute_anchors(map_id: String, level_count: int) -> Array:
+	var road: Array = MAP_ROADS.get(map_id, MAP_ROADS["emerald-meadows"])
+	var aspect := 8.0 if map_id == "emerald-meadows" else 6.0
+	var n := clampi(level_count, 1, 30)
+	var dists: Array[float] = [0.0]
+	var total := 0.0
+	for i in range(1, road.size()):
+		var dx := float(road[i][0]) - float(road[i - 1][0])
+		var dy := (float(road[i][1]) - float(road[i - 1][1])) * aspect
+		total += sqrt(dx * dx + dy * dy)
+		dists.append(total)
+
+	var out: Array = []
+	for i in range(n):
+		var target := total * 0.5 if n == 1 else (float(i) / float(n - 1)) * total
+		out.append(_sample_road(road, dists, target))
+	return out
+
+
+static func _sample_road(road: Array, dists: Array[float], target: float) -> Array:
+	if target <= 0.0:
+		return [float(road[0][0]), float(road[0][1])]
+	var last := road.size() - 1
+	if target >= dists[last]:
+		return [float(road[last][0]), float(road[last][1])]
+	for i in range(last):
+		if dists[i + 1] >= target:
+			var seg := dists[i + 1] - dists[i]
+			var t := (target - dists[i]) / seg if seg > 0.0001 else 0.0
+			var x := lerpf(float(road[i][0]), float(road[i + 1][0]), t)
+			var y := lerpf(float(road[i][1]), float(road[i + 1][1]), t)
+			return [snappedf(x, 0.0001), snappedf(y, 0.0001)]
+	return [float(road[last][0]), float(road[last][1])]
+
+
+static func normalize_lesson(raw: Dictionary) -> Dictionary:
+	var lid := str(raw.get("lesson_id", raw.get("id", ""))).strip_edges()
+	if lid.is_empty():
+		lid = "curated-" + str(Time.get_unix_time_from_system())
+	var levels_arr: Array = raw.get("levels", []) if raw.get("levels") is Array else []
+	var settings_in: Dictionary = raw.get("settings", {}) if raw.get("settings") is Dictionary else {}
+	var map_id := str(settings_in.get("map_id", raw.get("mapId", "emerald-meadows")))
+	var level_count := int(settings_in.get("level_count", raw.get("levelCount", maxi(1, levels_arr.size()))))
+	var anchors: Array = settings_in.get("map_anchor_points", []) if settings_in.get("map_anchor_points") is Array else []
+	if anchors.size() != maxi(1, levels_arr.size()):
+		anchors = compute_anchors(map_id, maxi(1, levels_arr.size()))
+
+	var media_in: Dictionary = raw.get("media", {}) if raw.get("media") is Dictionary else {}
+	var media_url := str(media_in.get("url", raw.get("mediaUrl", ""))).strip_edges()
+	var media_type := str(media_in.get("type", raw.get("mediaType", "none")))
+	var media_title := str(media_in.get("title", raw.get("mediaTitle", "")))
+
+	return {
+		"format": "syntaxtiles_curated_lesson",
+		"lesson_id": lid,
+		"lesson_version": 1,
+		"status": "approved",
+		"title": str(raw.get("title", "Curated Lesson")),
+		"subject": str(raw.get("subject", "Grade 7 English")),
+		"grade_level": str(raw.get("grade_level", raw.get("gradeLevel", "Grade 7"))),
+		"teacher_name": str(raw.get("teacher_name", raw.get("teacherName", "Teacher"))),
+		"description": str(raw.get("description", "")),
+		"visibility": str(raw.get("visibility", "public")),
+		"access_code": str(raw.get("access_code", raw.get("accessCode", ""))),
+		"media": {
+			"type": media_type,
+			"title": media_title,
+			"url": media_url,
+		},
+		"settings": {
+			"map_id": map_id,
+			"level_count": level_count,
+			"map_anchor_points": anchors,
+		},
+		"levels": levels_arr,
+	}
+
+
+static func save_lesson(raw: Dictionary) -> Dictionary:
+	_ensure_dirs()
+	var lesson := normalize_lesson(raw)
+	var path := LESSONS_DIR.path_join(_safe_filename(str(lesson.lesson_id)) + ".json")
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return {}
+	f.store_string(JSON.stringify(lesson))
+	return lesson
+
+
+static func list_downloaded() -> Array:
+	_ensure_dirs()
+	var out: Array = []
+	var d := DirAccess.open(LESSONS_DIR)
+	if d == null:
+		return out
+	for fname in d.get_files():
+		if not fname.ends_with(".json"):
+			continue
+		var txt := FileAccess.get_file_as_string(LESSONS_DIR.path_join(fname))
+		var parsed: Variant = JSON.parse_string(txt)
+		if parsed is Dictionary:
+			out.append(normalize_lesson(parsed))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a.title).naturalnocasecmp_to(str(b.title)) < 0)
+	return out
+
+
+static func load_progress(lesson_id: String) -> Dictionary:
+	_ensure_dirs()
+	var path := PROGRESS_DIR.path_join(_safe_filename(lesson_id) + ".json")
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return parsed if parsed is Dictionary else {}
+
+
+static func save_level_result(lesson_id: String, level_index: int, stars: int, points: int) -> void:
+	_ensure_dirs()
+	var data := load_progress(lesson_id)
+	var key := str(level_index)
+	var prev: Dictionary = data.get(key, {}) if data.get(key) is Dictionary else {}
+	data[key] = {
+		"completed": true,
+		"stars": maxi(int(prev.get("stars", 0)), clampi(stars, 1, 3)),
+		"best_points": maxi(int(prev.get("best_points", 0)), points),
+	}
+	var path := PROGRESS_DIR.path_join(_safe_filename(lesson_id) + ".json")
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(data))
+
+
+static func build_level_states(lesson: Dictionary) -> Array:
+	var levels: Array = lesson.get("levels", [])
+	var prog := load_progress(str(lesson.get("lesson_id", "")))
+	var states: Array = []
+	var found_current := false
+	for i in range(levels.size()):
+		var lvl: Dictionary = levels[i] if levels[i] is Dictionary else {}
+		var lid := str(lvl.get("id", "curated-lvl-%d" % (i + 1)))
+		var p: Dictionary = prog.get(str(i), {}) if prog.get(str(i)) is Dictionary else {}
+		var completed := bool(p.get("completed", false))
+		var stars := int(p.get("stars", 0))
+		var prev_done := i == 0 or bool((prog.get(str(i - 1), {}) if prog.get(str(i - 1)) is Dictionary else {}).get("completed", false))
+		var unlocked := prev_done or completed
+		var is_current := false
+		if unlocked and not completed and not found_current:
+			is_current = true
+			found_current = true
+		states.append({
+			"level_id": lid,
+			"exercise_id": lid,
+			"level_index": i,
+			"title": str(lvl.get("title", "Level %d" % (i + 1))),
+			"unlocked": unlocked,
+			"completed": completed,
+			"mastered": stars >= 3,
+			"current": is_current,
+			"stars": stars,
+			"best_points": int(p.get("best_points", 0)),
+		})
+	if not found_current and not states.is_empty():
+		states[states.size() - 1]["current"] = true
+	return states
+
+
+static func playable_media_url(raw_url: String) -> String:
+	var url := raw_url.strip_edges()
+	if url.is_empty():
+		return ""
+	# Convert Google Drive /view link into direct /preview player link
+	var idx := url.find("drive.google.com/file/d/")
+	if idx >= 0:
+		var rest := url.substr(idx + "drive.google.com/file/d/".length())
+		var slash := rest.find("/")
+		var fid := rest.substr(0, slash) if slash > 0 else rest
+		return "https://drive.google.com/file/d/%s/preview" % fid
+	return url
+
+
+static func _safe_filename(id: String) -> String:
+	var clean := ""
+	for ch in id:
+		if (ch >= "a" and ch <= "z") or (ch >= "A" and ch <= "Z") or (ch >= "0" and ch <= "9") or ch == "_" or ch == "-":
+			clean += ch
+		else:
+			clean += "_"
+	return clean if not clean.is_empty() else "lesson"

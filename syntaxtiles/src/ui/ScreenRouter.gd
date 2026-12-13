@@ -23,6 +23,7 @@ const BOARD = preload("res://assets/boards/board.png")
 const STAR = preload("res://assets/rewards/star_yellow1.png")
 const STYLE = preload("res://src/ui/components/GameStyle.gd")
 const SFX = preload("res://src/ui/components/SfxPlayer.gd")
+const CURATED = preload("res://src/infrastructure/CuratedLessonStore.gd")
 const MUSIC = preload("res://src/ui/components/MusicPlayer.gd")
 const MALE_ICON = preload("res://assets/characters/male_avatar.png")
 const FEMALE_ICON = preload("res://assets/characters/female_avatar.png")
@@ -317,21 +318,174 @@ func _tutorial() -> void:
 
 
 func _lessons() -> void:
-	_title("Choose a Lesson")
+	_title("Lessons Corner")
+
+	# 1. Local & Downloaded Lessons
+	var local_box := _framed_box(_content)
+	_panel_text(local_box, "MY & APPROVED LESSONS")
 	if not service or service.lessons.is_empty():
-		var empty_box := _framed_box(_content)
-		_panel_text(empty_box, "No approved lessons are available yet.")
+		_panel_text(local_box, "No local lessons yet. Browse public lessons or enter a secret code below!")
 	else:
 		for lesson in service.lessons:
-			var name: String = lesson.title
-			if lesson.lesson_id == service.settings.active_lesson_id: name += " • Active"
+			var name: String = str(lesson.title)
+			if str(lesson.lesson_id) == str(service.settings.active_lesson_id):
+				name += " • Active"
 			_button(name, func() -> void:
 				var result: Dictionary = service.select_lesson(lesson.lesson_id)
 				if result.ok: route_requested.emit(NAV.Route.LEVEL_MAP)
 				else: show_message("Unable to save", str(result.error)), "gold")
+			var media_url := str(lesson.get("media", {}).get("url", "")).strip_edges()
+			if not media_url.is_empty():
+				var m_type := str(lesson.get("media", {}).get("type", "video"))
+				var m_lbl := "Open PowerPoint / Slides" if m_type == "ppt" else "Watch Lesson Video"
+				_button(m_lbl, func() -> void:
+					OS.shell_open(CURATED.playable_media_url(media_url)), "parchment")
+
+	# 2. Enter Secret Lesson Code & Password (Private Class Lessons)
+	var code_box := _framed_box(_content)
+	_panel_text(code_box, "ENTER SECRET LESSON CODE")
+	var code_in := LineEdit.new()
+	code_in.placeholder_text = "Lesson Code (e.g. STX-7EMR)"
+	code_in.custom_minimum_size = Vector2(0, 42)
+	code_box.add_child(code_in)
+
+	var pass_in := LineEdit.new()
+	pass_in.placeholder_text = "Password (for private lessons)"
+	pass_in.secret = true
+	pass_in.custom_minimum_size = Vector2(0, 42)
+	code_box.add_child(pass_in)
+
+	var unlock_status := Label.new()
+	unlock_status.text = ""
+	unlock_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	unlock_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	unlock_status.add_theme_color_override("font_color", Color("7f1d1d"))
+	code_box.add_child(unlock_status)
+
+	var unlock_btn = BUTTON.instantiate()
+	unlock_btn.label = "Unlock Private Lesson"
+	unlock_btn.custom_minimum_size = Vector2(0, 44)
+	_apply_svg_skin(unlock_btn, "emerald")
+	unlock_btn.pressed.connect(func() -> void:
+		var c := code_in.text.strip_edges().to_upper()
+		var p := pass_in.text.strip_edges()
+		if c.is_empty():
+			unlock_status.text = "Please enter a lesson code."
+			return
+		unlock_status.text = "Checking code..."
+		_fetch_unlock_lesson(c, p, unlock_status)
+	)
+	code_box.add_child(unlock_btn)
+
+	# 3. Public Curated Lessons from Lesson Maker Server
+	var online_box := _framed_box(_content)
+	_panel_text(online_box, "PUBLIC LESSONS (ONLINE)")
+	var url_row := HBoxContainer.new()
+	url_row.add_theme_constant_override("separation", 6)
+	online_box.add_child(url_row)
+	var url_in := LineEdit.new()
+	url_in.text = CURATED.get_server_url()
+	url_in.placeholder_text = "https://your-render-app.onrender.com"
+	url_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	url_in.custom_minimum_size = Vector2(0, 38)
+	url_row.add_child(url_in)
+
+	var online_list := VBoxContainer.new()
+	online_list.add_theme_constant_override("separation", 8)
+	online_box.add_child(online_list)
+
+	var refresh_btn = BUTTON.instantiate()
+	refresh_btn.label = "Sync"
+	refresh_btn.custom_minimum_size = Vector2(78, 38)
+	_apply_svg_skin(refresh_btn, "wood")
+	refresh_btn.pressed.connect(func() -> void:
+		CURATED.set_server_url(url_in.text)
+		_fetch_public_lessons(online_list)
+	)
+	url_row.add_child(refresh_btn)
+
+	if DisplayServer.get_name() != "headless":
+		_fetch_public_lessons(online_list)
+	else:
+		_panel_text(online_list, "Connect online to browse teacher-curated public lessons.")
+
 	var back := _button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.custom_minimum_size = Vector2(180, 48)
+
+
+func _fetch_public_lessons(list_host: VBoxContainer) -> void:
+	for c in list_host.get_children():
+		c.queue_free()
+	_panel_text(list_host, "Loading public lessons...")
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.timeout = 8.0
+	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
+		http.queue_free()
+		if not is_instance_valid(list_host):
+			return
+		for c in list_host.get_children():
+			c.queue_free()
+		if code != 200:
+			_panel_text(list_host, "Offline or server unavailable. Check URL & tap Sync.")
+			return
+		var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
+		if not parsed is Array or parsed.is_empty():
+			_panel_text(list_host, "No public lessons published yet.")
+			return
+		for raw_item in parsed:
+			if not raw_item is Dictionary:
+				continue
+			var item: Dictionary = raw_item
+			var title := "%s (%d lvls)" % [str(item.get("title", "Lesson")), int(item.get("levelCount", 1))]
+			var btn = BUTTON.instantiate()
+			btn.label = title
+			btn.custom_minimum_size = Vector2(0, 46)
+			_apply_svg_skin(btn, "gold")
+			btn.pressed.connect(func() -> void:
+				if service:
+					var imp: Dictionary = service.import_curated_lesson(item)
+					if imp.ok:
+						route_requested.emit(NAV.Route.LEVEL_MAP)
+					else:
+						show_message("Download Failed", str(imp.error))
+			)
+			list_host.add_child(btn)
+	)
+	var err := http.request(CURATED.get_server_url() + "/api/lessons?scope=public")
+	if err != OK:
+		http.queue_free()
+		for c in list_host.get_children(): c.queue_free()
+		_panel_text(list_host, "Could not start network request.")
+
+
+func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label) -> void:
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.timeout = 8.0
+	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
+		http.queue_free()
+		if not is_instance_valid(status_lbl):
+			return
+		var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
+		if code != 200 or not parsed is Dictionary:
+			var detail := str(parsed.get("detail", "Invalid code or password.")) if parsed is Dictionary else "Could not reach Lesson Maker server."
+			status_lbl.text = detail
+			return
+		if service:
+			var imp: Dictionary = service.import_curated_lesson(parsed)
+			if imp.ok:
+				route_requested.emit(NAV.Route.LEVEL_MAP)
+			else:
+				status_lbl.text = str(imp.error)
+	)
+	var payload := JSON.stringify({"code": code_str, "password": pass_str})
+	var headers := PackedStringArray(["Content-Type: application/json"])
+	var err := http.request(CURATED.get_server_url() + "/api/lessons/unlock", headers, HTTPClient.METHOD_POST, payload)
+	if err != OK:
+		http.queue_free()
+		status_lbl.text = "Could not connect to server."
 
 
 func _progress() -> void:

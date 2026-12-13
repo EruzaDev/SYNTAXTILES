@@ -6,6 +6,7 @@ const VALIDATOR = preload("res://src/domain/ContentValidator.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
 const BADGES = preload("res://src/domain/BadgeProgression.gd")
+const CURATED = preload("res://src/infrastructure/CuratedLessonStore.gd")
 const BUSINESS_DRAFTS := [
 	"res://data/lessons/business_letters/lesson-request.json",
 	"res://data/lessons/business_letters/lesson-inquiry.json",
@@ -64,9 +65,33 @@ func load_all() -> void:
 		for id in ids:
 			var loaded: Dictionary = repo.load_custom(id)
 			if loaded.ok: _offer(loaded.data)
+	for curated in CURATED.list_downloaded():
+		_offer_curated(curated)
 	lessons.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a.title).naturalnocasecmp_to(str(b.title)) < 0)
 	if active().is_empty() and not lessons.is_empty(): settings.active_lesson_id = lessons[0].lesson_id
 	_apply_preferences()
+
+
+func _offer_curated(lesson: Dictionary) -> void:
+	for entry in lessons:
+		if str(entry.get("lesson_id", "")) == str(lesson.get("lesson_id", "")):
+			lessons.erase(entry)
+			break
+	lessons.append(lesson.duplicate(true))
+
+
+func import_curated_lesson(raw: Dictionary) -> Dictionary:
+	var saved := CURATED.save_lesson(raw)
+	if saved.is_empty():
+		return {"ok": false, "error": "Could not save curated lesson locally"}
+	_offer_curated(saved)
+	settings.active_lesson_id = str(saved.lesson_id)
+	save_settings()
+	return {"ok": true, "lesson": saved}
+
+
+func is_active_curated() -> bool:
+	return str(active().get("format", "")) == "syntaxtiles_curated_lesson"
 
 
 func _offer(lesson: Dictionary) -> void:
@@ -213,6 +238,8 @@ func progress() -> Dictionary:
 
 
 func level_states() -> Dictionary:
+	if is_active_curated():
+		return {"ok": true, "data": CURATED.build_level_states(active())}
 	var result := progress()
 	if not result.ok: return result
 	return {"ok": true, "data": PROGRESSION.levels(active(), result.data)}

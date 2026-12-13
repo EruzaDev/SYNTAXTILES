@@ -7,6 +7,7 @@ const NavigationStateScript := preload("res://src/core/navigation/NavigationStat
 const DevelopmentPreview := preload("res://tools/preview/Stage1Preview.tscn")
 const StudentService := preload("res://src/application/StudentService.gd")
 const GameplayBoard := preload("res://src/ui/gameplay/GameplayBoard.tscn")
+const CuratedGameplayBoard := preload("res://src/ui/gameplay/CuratedGameplayBoard.gd")
 const LoadingScreenScene := preload("res://src/ui/student/LoadingScreen.tscn")
 const CloudTransitionScript := preload("res://src/ui/student/CloudTransition.gd")
 const MUSIC := preload("res://src/ui/components/MusicPlayer.gd")
@@ -114,6 +115,27 @@ func _start_level(level_id: String) -> void:
 		return
 	var launch_board := func() -> void:
 		if is_instance_valid(_gameplay): return
+		if student.is_active_curated():
+			var states_res: Dictionary = student.level_states()
+			var lvl_idx := 0
+			if states_res.ok:
+				for i in range(states_res.data.size()):
+					if str(states_res.data[i].level_id) == str(choice.level_id):
+						lvl_idx = i
+						break
+			_gameplay = CuratedGameplayBoard.new()
+			_gameplay.exit_requested.connect(_close_gameplay)
+			_gameplay.restart_requested.connect(_restart_level)
+			add_child(_gameplay)
+			var c_res: Dictionary = _gameplay.start_curated(student.active(), lvl_idx)
+			if not c_res.ok:
+				_gameplay.queue_free()
+				_gameplay = null
+				screen_router.show_message("Unable to start", str(c_res.error))
+				return
+			screen_router.visible = false
+			MUSIC.play_track(self, "gameplay")
+			return
 		_gameplay = GameplayBoard.instantiate()
 		_gameplay.storage_base = student.base
 		_gameplay.exit_requested.connect(_close_gameplay)
