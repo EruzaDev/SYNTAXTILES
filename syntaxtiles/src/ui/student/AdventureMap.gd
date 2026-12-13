@@ -558,7 +558,7 @@ func walk_to_level(target_idx: int, on_arrived: Callable = Callable()) -> void:
 
 func _anchor_for_index(i: int, authored: Variant) -> Vector2:
 	if authored is Array and i < authored.size() and authored[i] is Array and authored[i].size() == 2:
-		return Vector2(clampf(float(authored[i][0]), 0.1, 0.9), clampf(float(authored[i][1]), 0.08, 0.96))
+		return Vector2(clampf(float(authored[i][0]), 0.06, 0.94), clampf(float(authored[i][1]), 0.05, 0.985))
 	if i < PATH_ANCHORS.size():
 		return PATH_ANCHORS[i]
 	return PATH_ANCHORS[PATH_ANCHORS.size() - 1]
