@@ -5,6 +5,7 @@ const REPO = preload("res://src/infrastructure/LessonRepository.gd")
 const VALIDATOR = preload("res://src/domain/ContentValidator.gd")
 const PROGRESSION = preload("res://src/domain/StudentProgression.gd")
 const ARCHIVE = preload("res://src/infrastructure/RoundArchive.gd")
+const BADGES = preload("res://src/domain/BadgeProgression.gd")
 var base: String
 var store
 var repo
@@ -157,6 +158,14 @@ func level_states() -> Dictionary:
 	var result := progress()
 	if not result.ok: return result
 	return {"ok": true, "data": PROGRESSION.levels(active(), result.data)}
+
+
+func badges() -> Dictionary:
+	var result := progress()
+	if not result.ok: return result
+	var entries := BADGES.evaluate(active(), result.data)
+	if entries.is_empty(): return {"ok": false, "error": "Badge catalog is unavailable or invalid"}
+	return {"ok": true, "data": entries}
 
 
 func playable(level_id: String = "") -> Dictionary:

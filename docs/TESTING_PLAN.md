@@ -20,7 +20,7 @@ Phase 03's `Phase03Test.gd` exercises the Stage 1 development preview using synt
 
 `Phase06Test.gd` covers the publication gate, synthetic approval metadata in an isolated test store, lesson selection, settings reload, stable-ID progress, score-gated unlock/replay, multi-exercise progression, extensible maps, level previews, modal navigation, synthetic Android-back actions, timeout, and tutorial drag/tap interactions. `tools/preview/CaptureStudent.gd` renders student screens and overlays at 320×568 and 390×844; no capture is evidence of physical-device or adviser acceptance.
 
-Phase 06.5 adds `tests/VisualLayoutTest.gd` to the suite. It checks primary controls, tile/socket separation, Stage 1 and Stage 3 sentence-board and caption containment, long and unbroken sentence text, large text, scroll-to-end, and scrollable long justification text at 320×568, 360×720, 360×800, 390×844, 390×884 and 412×915. `tools/visual/CaptureVisual.gd` renders before/after states; `render_stitch_cdp.cjs` renders the original HTML with Chrome device metrics and records broken image dependencies. `package_evidence.py` makes clearly labeled, quality-92 WebP comparisons; the PNG source captures are retained in the local Godot user data directory. Captures and checks do not prove pixel fidelity or device acceptance.
+Phase 06.5 adds `tests/VisualLayoutTest.gd` to the suite. It checks primary controls, tile/socket separation, Stage 1 and Stage 3 non-scrolling sentence-board and caption containment, all 20 source sentences at 320×568, long and unbroken text, the large-text preference, and scrollable long justification text across six portrait sizes through 412×915. `Phase05Test.gd` and `Phase06Test.gd` cover badge awards, persistence, recovery, replay and lesson extension. `tools/visual/CaptureVisual.gd` renders before/after states; `render_stitch_cdp.cjs` renders the original HTML with Chrome device metrics and records broken image dependencies. Captures and checks do not prove pixel fidelity or device acceptance.
 
 ## Later automated coverage
 
@@ -43,5 +43,6 @@ Phase 06.5 adds `tests/VisualLayoutTest.gd` to the suite. It checks primary cont
 - Android install/offline/restart/background/device performance checks after toolchain setup.
 - Confirm on desktop and Android that the timer stops on Final Review, stays stopped while the app is backgrounded, and saved elapsed time excludes review time.
 - Listen for the loss and finish result sounds with SFX enabled, disabled, and volume adjusted on desktop and Android; check tile fit with touch and mouse at Stage 1 and Stage 3 sockets.
+- Check that fitted long sentences remain legible on physical Android devices and that earned and locked badge art and criteria are readable.
 
 Never record a manual or automated test as passed without the command, device, or evidence actually used.

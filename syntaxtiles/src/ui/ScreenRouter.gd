@@ -352,6 +352,10 @@ func _progress() -> void:
 				if state.completed: completed += 1
 				stars += int(state.stars)
 			_panel_text(summary, "%s\nCompleted levels: %d / %d     Total stars: %d / %d" % [service.active().title, completed, result.data.size(), stars, result.data.size() * 3])
+			var badge_result: Dictionary = service.badges()
+			var badge_box := _framed_box(_content)
+			if badge_result.ok: _badge_gallery(badge_box, badge_result.data)
+			else: _panel_text(badge_box, str(badge_result.error))
 			var rewards := _framed_box(_content)
 			_panel_text(rewards, "EARNED STARS  •  %d" % stars)
 			for i in range(result.data.size()):
@@ -377,6 +381,62 @@ func _progress() -> void:
 	var back := _button("Back to Map", func() -> void: route_requested.emit(NAV.Route.LEVEL_MAP), "wood")
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.custom_minimum_size = Vector2(200, 48)
+
+
+func _badge_gallery(parent: Control, badges: Array) -> void:
+	var earned := 0
+	for badge in badges:
+		if badge.earned: earned += 1
+	_panel_text(parent, "EARNED BADGES  •  %d / %d" % [earned, badges.size()])
+	var row := HBoxContainer.new()
+	row.name = "BadgeGallery"
+	row.add_theme_constant_override("separation", 4)
+	parent.add_child(row)
+	for badge in badges:
+		var frame := PanelContainer.new()
+		frame.name = str(badge.id)
+		frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		frame.add_theme_stylebox_override("panel", STYLE.parchment(4))
+		row.add_child(frame)
+		var column := VBoxContainer.new()
+		column.alignment = BoxContainer.ALIGNMENT_BEGIN
+		column.add_theme_constant_override("separation", 3)
+		frame.add_child(column)
+		var image := TextureRect.new()
+		image.name = "Icon"
+		image.texture = load(str(badge.icon)) as Texture2D
+		image.custom_minimum_size = Vector2(48, 48)
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if not badge.earned: image.modulate = Color(0.40, 0.40, 0.40, 0.65)
+		column.add_child(image)
+		for value in [[str(badge.title), 10, 30], ["Earned" if badge.earned else "Locked", 10, 15]]:
+			var label := Label.new()
+			label.text = value[0]
+			label.custom_minimum_size.y = value[2]
+			label.add_theme_font_override("font", STYLE.body_font())
+			label.add_theme_font_size_override("font_size", value[1])
+			label.add_theme_color_override("font_color", Color("33190b"))
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			label.clip_text = true
+			column.add_child(label)
+	var detail_margin := MarginContainer.new()
+	detail_margin.add_theme_constant_override("margin_left", 10)
+	detail_margin.add_theme_constant_override("margin_right", 10)
+	detail_margin.add_theme_constant_override("margin_bottom", 8)
+	parent.add_child(detail_margin)
+	var details := VBoxContainer.new()
+	details.add_theme_constant_override("separation", 3)
+	detail_margin.add_child(details)
+	for badge in badges:
+		var detail := Label.new()
+		detail.text = "%s: %s" % [str(badge.title), str(badge.description)]
+		detail.add_theme_font_override("font", STYLE.body_font())
+		detail.add_theme_font_size_override("font_size", 12)
+		detail.add_theme_color_override("font_color", Color("33190b"))
+		detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		details.add_child(detail)
 
 
 func _framed_box(parent: Control) -> VBoxContainer:

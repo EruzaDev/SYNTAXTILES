@@ -44,27 +44,35 @@ func run() -> void:
 			check(_inside(tile, bounds), "%s stage 1 %s visible" % [dimensions, tile.tile_id])
 		check(board._sentence.get_visible_line_count() >= board._sentence.get_line_count(), "%s stage 1 sentence text fits its board" % dimensions)
 		var original_sentence: String = board._sentence.text
-		board._sentence.text = "A deliberately long synthetic sentence for responsive wrapping and scrolling. ".repeat(6)
+		board._sentence.text = "A deliberately long synthetic sentence for responsive text fitting. ".repeat(6)
+		board._fit_sentence_view()
 		await _settle()
-		var sentence_scroll: ScrollContainer = board._sentence.get_parent()
-		check(sentence_scroll.get_v_scroll_bar().max_value > sentence_scroll.get_v_scroll_bar().page, "%s long sentence scrolls" % dimensions)
+		check(_sentence_fits(board), "%s long stage 1 sentence fits without scrolling" % dimensions)
 		board._sentence.text = original_sentence
+		board._fit_sentence_view()
 		await _settle()
 		check(_inside(board._socket, bounds) and not board._socket.get_global_rect().intersects(board._clause_bank.get_global_rect()), "%s stage 1 socket separate" % dimensions)
 		board._sentence.text = source.exercises[0].sentence
+		board._fit_sentence_view()
 		await _settle()
 		check(_sentence_inside_board(board), "%s stage 1 sentence view stays inside parchment" % dimensions)
 		check(_badges_fit(board), "%s stage 1 progress labels fit their placeholders" % dimensions)
 		check(_hint_fits(board), "%s stage 1 drop prompt fits its socket" % dimensions)
-		if sentence_scroll.get_v_scroll_bar().max_value > sentence_scroll.get_v_scroll_bar().page:
-			sentence_scroll.scroll_vertical = int(sentence_scroll.get_v_scroll_bar().max_value - sentence_scroll.get_v_scroll_bar().page)
-			await _settle()
-			check(board._sentence.get_global_rect().end.y <= sentence_scroll.get_global_rect().end.y + 1.0, "%s stage 1 sentence can be read through the final line" % dimensions)
-			sentence_scroll.scroll_vertical = 0
+		check(_sentence_fits(board), "%s stage 1 source sentence is fully visible" % dimensions)
+		if dimensions == Vector2i(320, 568):
+			for name in ["request", "inquiry", "complaint", "application"]:
+				var draft: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lessons/source_drafts/lesson-%s.json" % name))
+				for exercise in draft.exercises:
+					board._sentence.text = exercise.sentence
+					board._fit_sentence_view()
+					await _settle()
+					check(_sentence_fits(board), "%s source sentence %s fits without scrolling" % [dimensions, exercise.exercise_id])
 		board._sentence.text = "UnbrokenDevelopmentWord".repeat(12)
+		board._fit_sentence_view()
 		await _settle()
-		check(board._sentence.get_line_count() > 1 and board._sentence.size.x <= sentence_scroll.size.x, "%s long unbroken stage 1 text wraps without horizontal overflow" % dimensions)
+		check(board._sentence.get_line_count() > 1 and _sentence_fits(board), "%s long unbroken stage 1 text wraps and fits" % dimensions)
 		board._sentence.text = original_sentence
+		board._fit_sentence_view()
 		await _settle()
 		board._on_drop(board._tiles[2], board._socket)
 		await _settle()
@@ -88,21 +96,18 @@ func run() -> void:
 		for tile in board._structure_tiles: check(_inside(tile, bounds), "%s stage 3 %s visible" % [dimensions, tile.tile_id])
 		check(_inside(board._socket, bounds) and not board._socket.get_global_rect().intersects(board._structure_bank.get_global_rect()), "%s stage 3 socket separate" % dimensions)
 		board._sentence.text = source.exercises[4].sentence
+		board._fit_sentence_view()
 		await _settle()
 		check(_sentence_inside_board(board) and _badges_fit(board), "%s stage 3 sentence and progress labels stay inside placeholders" % dimensions)
 		check(_hint_fits(board), "%s stage 3 drop prompt fits its socket" % dimensions)
-		check(sentence_scroll.get_v_scroll_bar().max_value > sentence_scroll.get_v_scroll_bar().page, "%s long stage 3 sentence can scroll" % dimensions)
-		sentence_scroll.scroll_vertical = int(sentence_scroll.get_v_scroll_bar().max_value - sentence_scroll.get_v_scroll_bar().page)
-		await _settle()
-		check(board._sentence.get_global_rect().end.y <= sentence_scroll.get_global_rect().end.y + 1.0, "%s stage 3 sentence can be read through the final line" % dimensions)
-		board._sentence.add_theme_font_size_override("font_size", 22)
+		check(_sentence_fits(board), "%s long stage 3 sentence is fully visible without scrolling" % dimensions)
+		Engine.set_meta("syntaxtiles_large_text", true)
 		board._fit_sentence_view()
 		await _settle()
-		check(_sentence_inside_board(board) and sentence_scroll.get_v_scroll_bar().max_value > sentence_scroll.get_v_scroll_bar().page, "%s large sentence text stays inside and scrolls" % dimensions)
-		board._sentence.add_theme_font_size_override("font_size", 17)
+		check(_sentence_inside_board(board) and _sentence_fits(board), "%s large text preference fits the complete stage 3 sentence" % dimensions)
+		Engine.set_meta("syntaxtiles_large_text", false)
 		board._sentence.text = original_sentence
 		board._fit_sentence_view()
-		sentence_scroll.scroll_vertical = 0
 		await _settle()
 		board._on_drop(board._structure_tiles[2], board._socket)
 		await _settle()
@@ -148,13 +153,17 @@ func _inside(control: Control, viewport: Rect2) -> bool:
 
 func _sentence_inside_board(board: Control) -> bool:
 	var board_rect: Rect2 = board._board.get_global_rect()
-	var scroll: ScrollContainer = board._sentence.get_parent()
+	var scroll: Control = board._sentence.get_parent()
 	var text_rect := scroll.get_global_rect()
-	var line_height: int = board._sentence.get_line_height()
-	var spacing: int = board._sentence.get_theme_constant("line_spacing")
-	var lines := floorf((scroll.size.y + spacing) / (line_height + spacing))
-	var whole_line_height := lines * line_height + maxf(0.0, lines - 1.0) * spacing
-	return scroll.clip_contents and absf(scroll.size.y - whole_line_height) < 1.0 and text_rect.position.x >= board_rect.position.x + 40.0 and text_rect.end.x <= board_rect.end.x - 40.0 and text_rect.position.y >= board_rect.position.y + 46.0 and text_rect.end.y <= board_rect.end.y - 35.0
+	return scroll.clip_contents and text_rect.position.x >= board_rect.position.x + 40.0 and text_rect.end.x <= board_rect.end.x - 40.0 and text_rect.position.y >= board_rect.position.y + 50.0 and text_rect.end.y <= board_rect.end.y - 45.0
+
+
+func _sentence_fits(board: Control) -> bool:
+	var label: Label = board._sentence
+	var viewport: Control = label.get_parent()
+	var lines := label.get_line_count()
+	var text_height := lines * label.get_line_height() + maxi(0, lines - 1) * label.get_theme_constant("line_spacing")
+	return not viewport is ScrollContainer and label.size.x <= viewport.size.x + 1.0 and text_height <= viewport.size.y + 1.0 and label.get_visible_line_count() >= lines
 
 
 func _hint_fits(board: Control) -> bool:

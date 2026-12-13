@@ -1,5 +1,11 @@
 # Development Status
 
+## Fitted sentences and provisional progress badges
+
+On `feat/non-scrolling-sentences-badges`, Stage 1 and Stage 3 show the whole sentence without scrolling. The board adjusts text size and line spacing to the available parchment and respects the large-text preference when space permits. The selected provisional badge rules award First Steps on first level completion, Lesson Complete on completing every level in a lesson, and Level Master on earning three stars on every exercise in a level. Supplied badge icons appear on Progress & Badges and newly earned icons on Results. Badge IDs are persisted per lesson with progress and survive replay, recovery and lesson extensions; old progress can derive badges. Rules in `data/rewards/badges.json` are provisional and do not imply client/adviser approval.
+
+Verification on Windows with Godot 4.6: `syntaxtiles/scripts/run-tests.ps1` passed smoke, Phase 01 (38), Phase 02 (44), Phase 03 (21), Phase 04 (54), Phase 05 (57), Phase 06 (61), and visual layout (356) checks. The layout checks include all 20 source sentences at 320×568. Four Python tests passed with `python -m unittest discover -s syntaxtiles/tests -p 'test_*.py' -v`. Actual Windows OpenGL renders of sentences and badges at 320×568 and 390×844 were inspected. No physical Android test was performed; long sentences can become very small on small screens and require device readability review. An earlier visual test crashed when the host ran out of virtual memory; the full suite passed after memory became available.
+
 ## Stage 1 and Stage 3 sentence containment
 
 On `fix/stage-text-containment`, the shared sentence board keeps its scrollable text within the parchment at both stages, displays whole lines at rest, and wraps long unbroken words. The board adapts to the large-text setting; long sentences retain a scrollbar and can be read through the last line. Stage-progress captions and drop prompts also fit their frames at tested sizes. No sentence wording or answer keys were changed.

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "rules_status": "provisional",
+  "badges": [
+    {
+      "id": "first_completion",
+      "title": "First Steps",
+      "description": "Complete your first level in this lesson.",
+      "icon": "res://assets/rewards/shield_badge1.png",
+      "rule": "first_completion"
+    },
+    {
+      "id": "lesson_completion",
+      "title": "Lesson Complete",
+      "description": "Complete every level in this lesson.",
+      "icon": "res://assets/rewards/puzzle_badge3.png",
+      "rule": "lesson_completion"
+    },
+    {
+      "id": "mastery",
+      "title": "Level Master",
+      "description": "Earn three stars on every exercise in a level.",
+      "icon": "res://assets/rewards/lightning_badge2.png",
+      "rule": "mastery"
+    }
+  ]
+}
