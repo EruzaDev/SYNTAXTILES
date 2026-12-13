@@ -77,6 +77,16 @@ var _check_btn: Button
 var _next_btn: Button
 var _evaluate_fn: Callable = Callable()
 var _svg_tex_cache := {}
+var _drag_active: bool = false
+var _drag_moved: bool = false
+var _drag_start: Vector2 = Vector2.ZERO
+var _drag_source: Control = null
+var _drag_ghost: Control = null
+var _drag_targets: Array = []
+var _drag_on_drop: Callable = Callable()
+var _drag_on_tap: Callable = Callable()
+var _drag_payload: Variant = null
+var _active_socket: Control = null
 
 
 func start_curated(lesson: Dictionary, level_index: int) -> Dictionary:
@@ -173,7 +183,126 @@ func _update_hud() -> void:
 	_score_lbl.text = "★ %d" % _points
 
 
+func _clear_drag() -> void:
+	if is_instance_valid(_drag_ghost):
+		_drag_ghost.queue_free()
+	_drag_ghost = null
+	if is_instance_valid(_drag_source):
+		_drag_source.modulate.a = 1.0
+	for t in _drag_targets:
+		if is_instance_valid(t) and t.has_method("set_highlight"):
+			t.set_highlight(false)
+		elif is_instance_valid(t):
+			t.modulate = Color.WHITE
+	_drag_active = false
+	_drag_moved = false
+	_drag_source = null
+	_drag_targets = []
+	_drag_on_drop = Callable()
+	_drag_on_tap = Callable()
+	_drag_payload = null
+
+
+func _input(event: InputEvent) -> void:
+	if not _drag_active:
+		return
+	var pos := Vector2.ZERO
+	var is_move := false
+	var is_release := false
+	if event is InputEventMouseMotion:
+		pos = event.position
+		is_move = true
+	elif event is InputEventScreenDrag:
+		pos = event.position
+		is_move = true
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		pos = event.position
+		is_release = true
+	elif event is InputEventScreenTouch and not event.pressed:
+		pos = event.position
+		is_release = true
+	else:
+		return
+
+	if is_move:
+		if not _drag_moved and pos.distance_to(_drag_start) > 8.0:
+			_drag_moved = true
+			if is_instance_valid(_drag_source):
+				_drag_source.modulate.a = 0.35
+				var ghost := _drag_source.duplicate() as Control
+				if ghost != null:
+					ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					ghost.z_index = 95
+					ghost.modulate.a = 0.96
+					ghost.scale = Vector2(1.08, 1.08)
+					ghost.size = _drag_source.size
+					ghost.pivot_offset = ghost.size * 0.5
+					add_child(ghost)
+					_drag_ghost = ghost
+		if _drag_moved and is_instance_valid(_drag_ghost):
+			_drag_ghost.global_position = pos - _drag_ghost.size * 0.5
+			for t in _drag_targets:
+				if not is_instance_valid(t):
+					continue
+				var r: Rect2 = t.get_global_rect().grow(18.0)
+				var over := r.has_point(pos)
+				if t.has_method("set_highlight"):
+					t.set_highlight(over)
+				else:
+					t.modulate = Color(1.16, 1.12, 0.86, 1.0) if over else Color.WHITE
+	elif is_release:
+		var moved := _drag_moved
+		var payload = _drag_payload
+		var on_drop := _drag_on_drop
+		var on_tap := _drag_on_tap
+		var hit_idx := -1
+		if moved:
+			for i in range(_drag_targets.size()):
+				var t = _drag_targets[i]
+				if is_instance_valid(t) and t.get_global_rect().grow(22.0).has_point(pos):
+					hit_idx = i
+					break
+		_clear_drag()
+		if _locked:
+			return
+		if moved:
+			if hit_idx >= 0 and on_drop.is_valid():
+				SFX.play(self, "click", 0.06)
+				on_drop.call(hit_idx, payload)
+		elif on_tap.is_valid():
+			SFX.play(self, "click", 0.06)
+			on_tap.call()
+
+
+func _attach_drag(btn: Button, payload: Variant, targets: Array, on_drop: Callable, on_tap: Callable) -> void:
+	btn.gui_input.connect(func(ev: InputEvent) -> void:
+		if _locked:
+			return
+		var pressed := false
+		var p := Vector2.ZERO
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
+			pressed = true
+			p = ev.global_position
+		elif ev is InputEventScreenTouch and ev.pressed:
+			pressed = true
+			p = ev.position
+		if pressed:
+			_clear_drag()
+			_drag_active = true
+			_drag_moved = false
+			_drag_start = p
+			_drag_source = btn
+			_drag_targets = targets
+			_drag_on_drop = on_drop
+			_drag_on_tap = on_tap
+			_drag_payload = payload
+			btn.accept_event()
+	)
+
+
 func _render_question() -> void:
+	_clear_drag()
+	_active_socket = null
 	for c in _stage_host.get_children():
 		c.queue_free()
 	_locked = false
@@ -406,7 +535,7 @@ func _nearest_blank_tile_key(col: Color) -> String:
 	return best_key
 
 
-func _tile_button(text: String, tex_val: Variant, selected: bool = false, compact: bool = false) -> Button:
+func _tile_button(text: String, tex_val: Variant, selected: bool = false, compact: bool = false, icon_val: Variant = "none") -> Button:
 	var btn := Button.new()
 	var raw_tex := str(tex_val).strip_edges().to_lower()
 	var is_official := OFFICIAL_TILE_PNGS.has(raw_tex)
@@ -445,7 +574,19 @@ func _tile_button(text: String, tex_val: Variant, selected: bool = false, compac
 	btn.add_theme_color_override("font_hover_color", ink_col.darkened(0.15))
 	btn.add_theme_color_override("font_pressed_color", ink_col)
 	btn.add_theme_constant_override("outline_size", 0)
-	btn.pressed.connect(func() -> void: SFX.play(self, "click", 0.06))
+	var icon_str := str(icon_val).strip_edges()
+	if icon_str.begins_with("data:image/"):
+		var itex := _decode_data_url_texture(icon_str)
+		if itex != null:
+			var badge := TextureRect.new()
+			badge.texture = itex
+			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			badge.custom_minimum_size = Vector2(24, 24)
+			badge.size = Vector2(24, 24)
+			badge.position = Vector2(btn.custom_minimum_size.x * 0.5 - 12.0, -8.0)
+			btn.add_child(badge)
 	return btn
 
 
@@ -495,12 +636,13 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 	var state := {"selected": -1}
 	var buttons: Array[Button] = []
 
-	# Official square wooden dashed DROP TILE socket right below the sentence board (identical to Stage 1!)
+	# Official square wooden dashed DROP TILE socket right below the sentence board (drag OR tap!)
 	var socket = SOCKET.instantiate()
 	socket.wooden_frame = true
 	socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	socket.custom_minimum_size = Vector2(104, 104)
+	socket.custom_minimum_size = Vector2(110, 110)
 	host.add_child(socket)
+	_active_socket = socket
 
 	var slot_lbl := Label.new()
 	slot_lbl.text = "DROP\nTILE"
@@ -515,6 +657,10 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 	slot_lbl.add_theme_color_override("font_color", Color("ffe88a"))
 	socket.add_child(slot_lbl)
 
+	var snapped_holder := CenterContainer.new()
+	snapped_holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	socket.add_child(snapped_holder)
+
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	host.add_child(spacer)
@@ -525,37 +671,45 @@ func _build_mc(host: VBoxContainer, q: Dictionary) -> void:
 	bank.add_theme_constant_override("v_separation", 10)
 	host.add_child(bank)
 
+	var redraw_ref: Array[Callable] = []
 	var redraw := func() -> void:
+		for c in snapped_holder.get_children():
+			c.queue_free()
 		for i in range(buttons.size()):
-			var is_sel: bool = state["selected"] == i
-			var sb: StyleBox = buttons[i].get_theme_stylebox("normal").duplicate()
-			if sb is StyleBoxTexture:
-				sb.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if is_sel else Color.WHITE
-			buttons[i].add_theme_stylebox_override("normal", sb)
-			buttons[i].add_theme_stylebox_override("hover", sb)
+			buttons[i].visible = state["selected"] != i
 		if state["selected"] >= 0:
-			slot_lbl.text = str(options[state["selected"]].get("text", ""))
+			var sel_opt: Dictionary = options[state["selected"]]
+			slot_lbl.visible = false
+			var placed := _tile_button(str(sel_opt.get("text", "")), sel_opt.get("texture", "blue"), false, true, sel_opt.get("icon", "none"))
+			placed.pressed.connect(func() -> void:
+				if _locked: return
+				SFX.play(self, "click", 0.06)
+				state["selected"] = -1
+				redraw_ref[0].call()
+			)
+			snapped_holder.add_child(placed)
 			socket.set_highlight(true)
 		else:
-			slot_lbl.text = "DROP\nTILE"
+			slot_lbl.visible = true
 			socket.set_highlight(false)
+	redraw_ref.append(redraw)
 
 	for i in range(options.size()):
 		var opt: Dictionary = options[i]
-		var btn := _tile_button(str(opt.get("text", "Option")), opt.get("texture", "blue"))
+		var btn := _tile_button(str(opt.get("text", "Option")), opt.get("texture", "blue"), false, false, opt.get("icon", "none"))
 		var idx := i
-		btn.pressed.connect(func() -> void:
+		var choose_fn := func() -> void:
 			if _locked: return
 			state["selected"] = idx
-			redraw.call()
-		)
+			redraw_ref[0].call()
+		_attach_drag(btn, idx, [socket], func(_t_idx: int, _p: Variant) -> void: choose_fn.call(), choose_fn)
 		bank.add_child(btn)
 		buttons.append(btn)
 
 	_evaluate_fn = func() -> Dictionary:
 		var sel: int = state["selected"]
 		if sel < 0:
-			return {"incomplete": true, "msg": "Tap a tile to choose your answer!"}
+			return {"incomplete": true, "msg": "Drag or tap a tile into DROP TILE first!"}
 		var chosen: Dictionary = options[sel]
 		var correct_text := ""
 		for o in options:
@@ -580,6 +734,10 @@ func _build_identification(host: VBoxContainer, q: Dictionary) -> void:
 	input.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	input.custom_minimum_size = Vector2(0, 48)
 	input.add_theme_font_size_override("font_size", 17)
+	input.text_submitted.connect(func(_txt: String) -> void:
+		if not _locked:
+			_on_check(q)
+	)
 	v.add_child(input)
 
 	var hint := str(q.get("hint", "")).strip_edges()
@@ -610,8 +768,9 @@ func _build_true_false(host: VBoxContainer, q: Dictionary) -> void:
 	var socket = SOCKET.instantiate()
 	socket.wooden_frame = true
 	socket.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	socket.custom_minimum_size = Vector2(104, 104)
+	socket.custom_minimum_size = Vector2(110, 110)
 	host.add_child(socket)
+	_active_socket = socket
 
 	var slot_lbl := Label.new()
 	slot_lbl.text = "DROP\nTILE"
@@ -626,6 +785,10 @@ func _build_true_false(host: VBoxContainer, q: Dictionary) -> void:
 	slot_lbl.add_theme_color_override("font_color", Color("ffe88a"))
 	socket.add_child(slot_lbl)
 
+	var snapped_holder := CenterContainer.new()
+	snapped_holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	socket.add_child(snapped_holder)
+
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	host.add_child(spacer)
@@ -639,44 +802,49 @@ func _build_true_false(host: VBoxContainer, q: Dictionary) -> void:
 	var f_tile: Dictionary = q.get("falseTile", {"text": "FALSE", "texture": "pink"})
 	var t_text := str(t_tile.get("text", "TRUE"))
 	var f_text := str(f_tile.get("text", "FALSE"))
-	var btn_t := _tile_button(t_text, t_tile.get("texture", "emerald"))
-	var btn_f := _tile_button(f_text, f_tile.get("texture", "pink"))
+	var btn_t := _tile_button(t_text, t_tile.get("texture", "emerald"), false, false, t_tile.get("icon", "none"))
+	var btn_f := _tile_button(f_text, f_tile.get("texture", "pink"), false, false, f_tile.get("icon", "none"))
 	row.add_child(btn_t)
 	row.add_child(btn_f)
 
+	var redraw_ref: Array[Callable] = []
 	var redraw := func() -> void:
-		var sbt: StyleBox = btn_t.get_theme_stylebox("normal").duplicate()
-		if sbt is StyleBoxTexture: sbt.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if state["choice"] == 1 else Color.WHITE
-		btn_t.add_theme_stylebox_override("normal", sbt)
-		btn_t.add_theme_stylebox_override("hover", sbt)
-		var sbf: StyleBox = btn_f.get_theme_stylebox("normal").duplicate()
-		if sbf is StyleBoxTexture: sbf.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if state["choice"] == 0 else Color.WHITE
-		btn_f.add_theme_stylebox_override("normal", sbf)
-		btn_f.add_theme_stylebox_override("hover", sbf)
-		if state["choice"] == 1:
-			slot_lbl.text = t_text
-			socket.set_highlight(true)
-		elif state["choice"] == 0:
-			slot_lbl.text = f_text
+		for c in snapped_holder.get_children():
+			c.queue_free()
+		btn_t.visible = state["choice"] != 1
+		btn_f.visible = state["choice"] != 0
+		if state["choice"] >= 0:
+			var sel_tile: Dictionary = t_tile if state["choice"] == 1 else f_tile
+			var sel_txt := t_text if state["choice"] == 1 else f_text
+			slot_lbl.visible = false
+			var placed := _tile_button(sel_txt, sel_tile.get("texture", "emerald"), false, true, sel_tile.get("icon", "none"))
+			placed.pressed.connect(func() -> void:
+				if _locked: return
+				SFX.play(self, "click", 0.06)
+				state["choice"] = -1
+				redraw_ref[0].call()
+			)
+			snapped_holder.add_child(placed)
 			socket.set_highlight(true)
 		else:
-			slot_lbl.text = "DROP\nTILE"
+			slot_lbl.visible = true
 			socket.set_highlight(false)
+	redraw_ref.append(redraw)
 
-	btn_t.pressed.connect(func() -> void:
+	var pick_t := func() -> void:
 		if _locked: return
 		state["choice"] = 1
-		redraw.call()
-	)
-	btn_f.pressed.connect(func() -> void:
+		redraw_ref[0].call()
+	var pick_f := func() -> void:
 		if _locked: return
 		state["choice"] = 0
-		redraw.call()
-	)
+		redraw_ref[0].call()
+	_attach_drag(btn_t, 1, [socket], func(_t_idx: int, _p: Variant) -> void: pick_t.call(), pick_t)
+	_attach_drag(btn_f, 0, [socket], func(_t_idx: int, _p: Variant) -> void: pick_f.call(), pick_f)
 
 	_evaluate_fn = func() -> Dictionary:
 		if state["choice"] < 0:
-			return {"incomplete": true, "msg": "Choose TRUE or FALSE first!"}
+			return {"incomplete": true, "msg": "Drag or tap TRUE or FALSE into DROP TILE first!"}
 		var expected: bool = bool(q.get("correctBool", true))
 		var ok: bool = (int(state["choice"]) == 1) == expected
 		if ok:
@@ -695,7 +863,7 @@ func _build_drag_drop(host: VBoxContainer, q: Dictionary) -> void:
 	host.add_child(slots_box)
 
 	var bank_lbl := Label.new()
-	bank_lbl.text = "Tap a tile below, then tap a slot above:"
+	bank_lbl.text = "Drag a tile into a slot above (or tap tile then slot):"
 	bank_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bank_lbl.add_theme_color_override("font_color", Color("fff6dc"))
 	bank_lbl.add_theme_constant_override("outline_size", 4)
@@ -714,6 +882,7 @@ func _build_drag_drop(host: VBoxContainer, q: Dictionary) -> void:
 		for c in bank_box.get_children(): c.queue_free()
 		var used := {}
 		for k in placements: used[placements[k]] = true
+		var slot_targets: Array = []
 
 		for s_idx in range(slots.size()):
 			var sl: Dictionary = slots[s_idx]
@@ -722,7 +891,7 @@ func _build_drag_drop(host: VBoxContainer, q: Dictionary) -> void:
 				assigned_txt = "[ %s ]" % str(tiles[placements[s_idx]].get("text", "Tile"))
 			var sbtn := Button.new()
 			sbtn.text = "%s  →  %s" % [str(sl.get("label", "Slot")), assigned_txt]
-			sbtn.custom_minimum_size = Vector2(0, 48)
+			sbtn.custom_minimum_size = Vector2(0, 50)
 			sbtn.add_theme_stylebox_override("normal", _drop_box_style())
 			sbtn.add_theme_stylebox_override("hover", _drop_box_style())
 			sbtn.add_theme_color_override("font_color", Color("ffe88a"))
@@ -730,23 +899,33 @@ func _build_drag_drop(host: VBoxContainer, q: Dictionary) -> void:
 			sbtn.pressed.connect(func() -> void:
 				if _locked: return
 				if picked["tile"] >= 0:
+					SFX.play(self, "click", 0.06)
 					placements[idx] = picked["tile"]
 					picked["tile"] = -1
 				elif placements.has(idx):
+					SFX.play(self, "click", 0.06)
 					placements.erase(idx)
 				rebuild_ref[0].call()
 			)
 			slots_box.add_child(sbtn)
+			slot_targets.append(sbtn)
 
 		for t_idx in range(tiles.size()):
 			if used.has(t_idx): continue
 			var t: Dictionary = tiles[t_idx]
-			var tbtn := _tile_button(str(t.get("text", "Tile")), t.get("texture", "blue"), picked["tile"] == t_idx, true)
+			var tbtn := _tile_button(str(t.get("text", "Tile")), t.get("texture", "blue"), picked["tile"] == t_idx, true, t.get("icon", "none"))
 			var ti := t_idx
-			tbtn.pressed.connect(func() -> void:
-				if _locked: return
-				picked["tile"] = -1 if picked["tile"] == ti else ti
-				rebuild_ref[0].call()
+			_attach_drag(
+				tbtn,
+				ti,
+				slot_targets,
+				func(hit_slot: int, tile_i: Variant) -> void:
+					placements[hit_slot] = int(tile_i)
+					picked["tile"] = -1
+					rebuild_ref[0].call(),
+				func() -> void:
+					picked["tile"] = -1 if picked["tile"] == ti else ti
+					rebuild_ref[0].call()
 			)
 			bank_box.add_child(tbtn)
 
@@ -809,10 +988,11 @@ func _build_tile_order(host: VBoxContainer, q: Dictionary) -> void:
 		for c in bank.get_children(): c.queue_free()
 		for pos in range(chosen.size()):
 			var t: Dictionary = tiles[chosen[pos]]
-			var b := _tile_button(str(t.get("text", "")), t.get("texture", "blue"), false, true)
+			var b := _tile_button(str(t.get("text", "")), t.get("texture", "blue"), false, true, t.get("icon", "none"))
 			var p := pos
 			b.pressed.connect(func() -> void:
 				if _locked: return
+				SFX.play(self, "click", 0.06)
 				chosen.remove_at(p)
 				rebuild_ref[0].call()
 			)
@@ -820,13 +1000,13 @@ func _build_tile_order(host: VBoxContainer, q: Dictionary) -> void:
 		for idx in shuffled:
 			if chosen.has(idx): continue
 			var t: Dictionary = tiles[idx]
-			var b := _tile_button(str(t.get("text", "")), t.get("texture", "gold"), false, true)
+			var b := _tile_button(str(t.get("text", "")), t.get("texture", "gold"), false, true, t.get("icon", "none"))
 			var ti := idx
-			b.pressed.connect(func() -> void:
+			var add_fn := func() -> void:
 				if _locked: return
 				chosen.append(ti)
 				rebuild_ref[0].call()
-			)
+			_attach_drag(b, ti, [drop_panel], func(_t_idx: int, _p: Variant) -> void: add_fn.call(), add_fn)
 			bank.add_child(b)
 
 	rebuild_ref.append(rebuild)
@@ -867,11 +1047,17 @@ func _on_check(q: Dictionary) -> void:
 
 	var txt := str(res.get("msg", ""))
 	if not bool(res.get("incomplete", false)):
+		_clear_drag()
 		_locked = true
+		if is_instance_valid(_active_socket) and _active_socket.has_method("set_feedback_state"):
+			_active_socket.set_feedback_state("correct" if is_ok else "incorrect")
 		if is_ok:
+			SFX.play(self, "correct", 0.05)
 			_correct_count += 1
 			_points += int(q.get("points", 10))
 			_update_hud()
+		else:
+			SFX.play(self, "wrong", 0.05)
 		var explain := str(q.get("explanation", "")).strip_edges()
 		if not explain.is_empty():
 			txt += "\nWhy: " + explain
@@ -887,6 +1073,7 @@ func _on_check(q: Dictionary) -> void:
 
 
 func _render_summary() -> void:
+	SFX.play(self, "game_finish", 0.0)
 	var total := maxi(1, _questions.size())
 	var ratio := float(_correct_count) / float(total)
 	var stars := 3 if ratio >= 0.9 else (2 if ratio >= 0.6 else 1)
