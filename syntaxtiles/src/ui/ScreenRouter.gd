@@ -967,29 +967,34 @@ func _add_online_lesson_card(list_host: VBoxContainer, raw_item: Dictionary) -> 
 		act_row.add_child(dl_btn)
 
 
-func _fetch_public_lessons(list_host: VBoxContainer) -> void:
+func _fetch_public_lessons(list_host: VBoxContainer, attempt: int = 1) -> void:
 	for c in list_host.get_children():
 		c.queue_free()
 	var loading_card := _card_shell(list_host)
-	_panel_text(loading_card, "Loading available lessons from SYNTAXTILES...")
+	_panel_text(loading_card, "Loading available lessons from SYNTAXTILES..." if attempt == 1 else "Waking up SYNTAXTILES server... please wait a moment.")
 
 	var http := HTTPRequest.new()
 	add_child(http)
-	http.timeout = 8.0
+	http.timeout = 45.0
 	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
 		http.queue_free()
 		if not is_instance_valid(list_host):
 			return
+		if code != 200:
+			if attempt < 2 and (code == 0 or code == 502 or code == 503 or code == 504):
+				_fetch_public_lessons(list_host, attempt + 1)
+				return
+			for c in list_host.get_children():
+				c.queue_free()
+			var err_card := _card_shell(list_host)
+			_panel_text(err_card, "Could not reach SYNTAXTILES website (HTTP %d).\nTap Sync to retry, or tap Start Game to play the classic adventure!" % code)
+			return
 		for c in list_host.get_children():
 			c.queue_free()
-		if code != 200:
-			var err_card := _card_shell(list_host)
-			_panel_text(err_card, "Could not reach SYNTAXTILES website.\nTap Sync to retry, or tap Start Game to play your offline lessons!")
-			return
 		var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
 		if not parsed is Array or parsed.is_empty():
 			var empty_card := _card_shell(list_host)
-			_panel_text(empty_card, "No public lessons published on SYNTAXTILES yet.")
+			_panel_text(empty_card, "No public lessons uploaded on SYNTAXTILES yet.\nTeachers can publish public lessons at SYNTAXTILES Lesson Maker — tap Sync to refresh!")
 			return
 		for raw_item in parsed:
 			if raw_item is Dictionary:
@@ -1000,13 +1005,13 @@ func _fetch_public_lessons(list_host: VBoxContainer) -> void:
 		http.queue_free()
 		for c in list_host.get_children(): c.queue_free()
 		var fail_card := _card_shell(list_host)
-		_panel_text(fail_card, "Network unavailable. Play your downloaded lessons in Start Game!")
+		_panel_text(fail_card, "Network unavailable. Tap Start Game to play offline!")
 
 
 func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label) -> void:
 	var http := HTTPRequest.new()
 	add_child(http)
-	http.timeout = 8.0
+	http.timeout = 45.0
 	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
 		http.queue_free()
 		if not is_instance_valid(status_lbl):
