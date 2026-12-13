@@ -23,6 +23,30 @@ const STAR_TEX := preload("res://assets/rewards/star_yellow1.png")
 const MENU_FONT := preload("res://assets/fonts/MatchaBlock.otf")
 const CURATED := preload("res://src/infrastructure/CuratedLessonStore.gd")
 
+const BLANK_TILE_PNGS := {
+	"blue": "res://assets/tiles_blank/tile_blue.png",
+	"gold": "res://assets/tiles_blank/tile_gold.png",
+	"purple": "res://assets/tiles_blank/tile_purple.png",
+	"pink": "res://assets/tiles_blank/tile_pink.png",
+	"emerald": "res://assets/tiles_blank/tile_emerald.png",
+	"teal": "res://assets/tiles_blank/tile_teal.png",
+}
+
+const OFFICIAL_TILE_PNGS := {
+	"official_ic": "res://assets/clauses/glossy_independent_clause_tile.png",
+	"official_dc": "res://assets/clauses/glossy_purple_dependent_clause_tile.png",
+	"official_ic_dc": "res://assets/clauses/ic_dc_both_tile.png",
+	"official_subject": "res://assets/components/glossy_blue_subject_tile.png",
+	"official_verb": "res://assets/components/glossy_golden_verb_tile.png",
+	"official_object": "res://assets/components/glossy_purple_object_tile.png",
+	"official_complement": "res://assets/components/glossy_pink_complement_tile.png",
+	"official_adverbial": "res://assets/components/glossy_teal_adverbial_grammar_tile.png",
+	"official_simple": "res://assets/structures/glossy_sapphire_simple_syntax_tile.png",
+	"official_compound": "res://assets/structures/glossy_compound_puzzle_tile.png",
+	"official_complex": "res://assets/structures/complex_sentence_structure_badge.png",
+	"official_compound_complex": "res://assets/structures/glossy_compound_complex_puzzle_tile.png",
+}
+
 const COLOR_MAP := {
 	"blue": "#2563EB",
 	"gold": "#EAB308",
@@ -367,35 +391,60 @@ func _build_svg_tile_texture(col: Color) -> Texture2D:
 	return null
 
 
+func _nearest_blank_tile_key(col: Color) -> String:
+	var best_key := "blue"
+	var best_dist := 999.0
+	for k in BLANK_TILE_PNGS:
+		var c := Color(COLOR_MAP[k])
+		var dr := col.r - c.r
+		var dg := col.g - c.g
+		var db := col.b - c.b
+		var dist := dr * dr + dg * dg + db * db
+		if dist < best_dist:
+			best_dist = dist
+			best_key = k
+	return best_key
+
+
 func _tile_button(text: String, tex_val: Variant, selected: bool = false, compact: bool = false) -> Button:
 	var btn := Button.new()
-	btn.text = text
+	var raw_tex := str(tex_val).strip_edges().to_lower()
+	var is_official := OFFICIAL_TILE_PNGS.has(raw_tex)
+	btn.text = "" if is_official else text
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	btn.custom_minimum_size = Vector2(106, 110) if not compact else Vector2(96, 100)
+	btn.custom_minimum_size = Vector2(104, 104) if not compact else Vector2(96, 96)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var col := _resolve_color(str(tex_val))
-	var outline_col := col.darkened(0.62)
-	var tex: Texture2D = _build_svg_tile_texture(col)
+	var col := _resolve_color(raw_tex)
+	var tex: Texture2D = null
+	if is_official:
+		var path: String = OFFICIAL_TILE_PNGS[raw_tex]
+		if ResourceLoader.exists(path):
+			tex = load(path)
+	else:
+		var key := raw_tex if BLANK_TILE_PNGS.has(raw_tex) else _nearest_blank_tile_key(col)
+		var bpath: String = BLANK_TILE_PNGS.get(key, BLANK_TILE_PNGS["blue"])
+		if ResourceLoader.exists(bpath):
+			tex = load(bpath)
 	if tex != null:
 		var normal := StyleBoxTexture.new()
 		normal.texture = tex
 		normal.content_margin_left = 10
 		normal.content_margin_right = 10
 		normal.content_margin_top = 8
-		normal.content_margin_bottom = 16
-		normal.modulate_color = Color(1.18, 1.12, 0.78, 1.0) if selected else Color.WHITE
+		normal.content_margin_bottom = 18
+		normal.modulate_color = Color(1.14, 1.10, 0.82, 1.0) if selected else Color.WHITE
 		var hover := normal.duplicate()
-		hover.modulate_color = Color(1.08, 1.08, 1.04, 1.0)
+		hover.modulate_color = Color(1.06, 1.06, 1.04, 1.0)
 		btn.add_theme_stylebox_override("normal", normal)
 		btn.add_theme_stylebox_override("hover", hover)
 		btn.add_theme_stylebox_override("pressed", normal)
+	var ink_col := col.darkened(0.38)
 	btn.add_theme_font_override("font", MENU_FONT)
-	btn.add_theme_font_size_override("font_size", 12 if text.length() > 14 else 15)
-	btn.add_theme_color_override("font_color", Color("ffffff"))
-	btn.add_theme_color_override("font_hover_color", Color("fff6dc"))
-	btn.add_theme_color_override("font_pressed_color", Color("ffe88a"))
-	btn.add_theme_constant_override("outline_size", 6)
-	btn.add_theme_color_override("font_outline_color", outline_col)
+	btn.add_theme_font_size_override("font_size", 12 if text.length() > 14 else 14)
+	btn.add_theme_color_override("font_color", ink_col)
+	btn.add_theme_color_override("font_hover_color", ink_col.darkened(0.15))
+	btn.add_theme_color_override("font_pressed_color", ink_col)
+	btn.add_theme_constant_override("outline_size", 0)
 	btn.pressed.connect(func() -> void: SFX.play(self, "click", 0.06))
 	return btn
 

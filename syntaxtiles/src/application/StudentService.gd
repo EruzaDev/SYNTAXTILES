@@ -75,44 +75,45 @@ func load_all() -> void:
 
 
 func _load_bundled_docx_lessons() -> void:
-	# Single default Classic 0.1.0 30-Level SYNTAXTILES Adventure (20 sentences.docx + 10 Business Letters = 30 playable levels)
-	var classic: Dictionary = {}
-	var seen_ids := {}
-	var s_loaded: Dictionary = repo.load_bundled("res://data/lessons/sentences_draft.json")
-	if s_loaded.ok and s_loaded.data is Dictionary:
-		classic = s_loaded.data.duplicate(true)
-		classic.lesson_id = BUSINESS_LESSON_ID
-		classic.title = "SYNTAXTILES Classic (30 Levels)"
-		var merged_levels: Array = []
-		var seen_ex := {}
-		for lvl in classic.get("levels", []):
+	# Default 0.1.0 SYNTAXTILES Adventure: starts with the simple progressive 0.1.0 starter levels
+	# ("Birds sing songs." -> Compound -> Complex -> Compound-Complex), followed by sentences_draft.json
+	# ordered from simplest to hardest.
+	var starter_loaded: Dictionary = repo.load_bundled("res://data/lessons/development_fixture.json")
+	var sent_loaded: Dictionary = repo.load_bundled("res://data/lessons/sentences_draft.json")
+	if not starter_loaded.ok or not (starter_loaded.data is Dictionary):
+		return
+	var classic: Dictionary = starter_loaded.data.duplicate(true)
+	classic.lesson_id = BUSINESS_LESSON_ID
+	classic.title = "SYNTAXTILES Classic"
+	var merged_levels: Array = []
+	for lvl in classic.get("levels", []):
+		if lvl is Dictionary:
+			merged_levels.append(lvl.duplicate(true))
+	if sent_loaded.ok and sent_loaded.data is Dictionary:
+		var extra: Array = []
+		for lvl in sent_loaded.data.get("levels", []):
 			if lvl is Dictionary:
-				var copy: Dictionary = lvl.duplicate(true)
-				var lid := str(copy.get("level_id", ""))
-				if not lid.is_empty():
-					seen_ids[lid] = true
-				for ex in copy.get("exercises", []):
-					if ex is Dictionary:
-						var eid := str(ex.get("exercise_id", ""))
-						if not eid.is_empty():
-							seen_ex[eid] = true
-				merged_levels.append(copy)
-		for path in BUSINESS_DRAFTS:
-			if merged_levels.size() >= 30:
-				break
-			var b_loaded: Dictionary = repo.load_bundled(path)
-			if b_loaded.ok and b_loaded.data is Dictionary:
-				for lvl in b_loaded.data.get("levels", []):
-					if merged_levels.size() >= 30:
-						break
-					if lvl is Dictionary:
-						var copy: Dictionary = _prefix_nested_ids(lvl.duplicate(true), "bl-%d-" % (merged_levels.size() + 1))
-						merged_levels.append(copy)
-		classic.levels = merged_levels
-		_migrate_business_progress(classic)
-		_offer_curated(classic)
-		if CURATED.list_downloaded().is_empty():
-			settings.active_lesson_id = BUSINESS_LESSON_ID
+				extra.append(lvl.duplicate(true))
+		var order_rank := {"simple": 0, "compound": 1, "complex": 2, "compound_complex": 3}
+		extra.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			var ea: Array = a.get("exercises", [])
+			var eb: Array = b.get("exercises", [])
+			var sa: Dictionary = ea[0] if not ea.is_empty() and ea[0] is Dictionary else {}
+			var sb: Dictionary = eb[0] if not eb.is_empty() and eb[0] is Dictionary else {}
+			var ra: int = int(order_rank.get(str(sa.get("structure", "simple")), 4))
+			var rb: int = int(order_rank.get(str(sb.get("structure", "simple")), 4))
+			if ra != rb:
+				return ra < rb
+			return str(sa.get("sentence", "")).length() < str(sb.get("sentence", "")).length()
+		)
+		for lvl in extra:
+			var copy: Dictionary = _prefix_nested_ids(lvl, "s-%d-" % (merged_levels.size() + 1))
+			merged_levels.append(copy)
+	classic.levels = merged_levels
+	_migrate_business_progress(classic)
+	_offer_curated(classic)
+	if CURATED.list_downloaded().is_empty():
+		settings.active_lesson_id = BUSINESS_LESSON_ID
 
 
 func _prefix_nested_ids(val: Variant, prefix: String) -> Variant:
