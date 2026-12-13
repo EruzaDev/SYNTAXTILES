@@ -209,15 +209,13 @@ func _render_question() -> void:
 	actions.add_theme_constant_override("separation", 10)
 	vbox.add_child(actions)
 
-	_check_btn = BUTTON.instantiate()
-	_check_btn.label = "Check Answer"
-	_check_btn.custom_minimum_size = Vector2(180, 48)
+	_check_btn = _tile_button("Check Answer", "emerald")
+	_check_btn.custom_minimum_size = Vector2(170, 46)
 	_check_btn.pressed.connect(func() -> void: _on_check(q))
 	actions.add_child(_check_btn)
 
-	_next_btn = BUTTON.instantiate()
-	_next_btn.label = "Next Question" if _q_idx + 1 < _questions.size() else "Finish Level"
-	_next_btn.custom_minimum_size = Vector2(180, 48)
+	_next_btn = _tile_button("Next Question →" if _q_idx + 1 < _questions.size() else "Finish Level ★", "gold")
+	_next_btn.custom_minimum_size = Vector2(170, 46)
 	_next_btn.visible = false
 	_next_btn.pressed.connect(func() -> void:
 		_q_idx += 1
@@ -229,6 +227,7 @@ func _render_question() -> void:
 func _tile_button(text: String, tex_val: Variant, selected: bool = false) -> Button:
 	var btn := Button.new()
 	btn.text = text
+	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.custom_minimum_size = Vector2(110, 52)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var col := _resolve_color(str(tex_val))
@@ -587,14 +586,12 @@ func _render_summary() -> void:
 	info.add_theme_color_override("font_color", Color("231910"))
 	vbox.add_child(info)
 
-	var replay := BUTTON.instantiate()
-	replay.label = "Replay Level"
+	var replay := _tile_button("Replay Level", "gold")
 	replay.custom_minimum_size = Vector2(0, 48)
 	replay.pressed.connect(func() -> void: restart_requested.emit(_level_id))
 	vbox.add_child(replay)
 
-	var done_btn := BUTTON.instantiate()
-	done_btn.label = "Back to Adventure Map"
+	var done_btn := _tile_button("Back to Adventure Map", "emerald")
 	done_btn.custom_minimum_size = Vector2(0, 48)
 	done_btn.pressed.connect(func() -> void: exit_requested.emit())
 	vbox.add_child(done_btn)

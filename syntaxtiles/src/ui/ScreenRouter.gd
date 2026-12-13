@@ -326,10 +326,13 @@ func _show_start_game_hub() -> void:
 		child.queue_free()
 	_content.add_theme_constant_override("separation", 12)
 
-	# Clean Header Row
+	# Consistent Wooden Top Header Bar (matches Welcome & Map)
+	var top_frame := PanelContainer.new()
+	top_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 10, 6))
+	_content.add_child(top_frame)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 8)
-	_content.add_child(top)
+	top_frame.add_child(top)
 	_header_button(top, "Back", func() -> void: present(NAV.Route.WELCOME), "parchment", true)
 	var title_lbl := Label.new()
 	title_lbl.text = "PLAY & PROGRESS"
@@ -337,26 +340,27 @@ func _show_start_game_hub() -> void:
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title_lbl.add_theme_font_override("font", MENU_FONT)
-	title_lbl.add_theme_font_size_override("font_size", 18)
+	title_lbl.add_theme_font_size_override("font_size", 15)
 	title_lbl.add_theme_color_override("font_color", Color("fff6dc"))
-	title_lbl.add_theme_constant_override("outline_size", 5)
+	title_lbl.add_theme_constant_override("outline_size", 4)
 	title_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
 	top.add_child(title_lbl)
 
 	if not service or service.lessons.is_empty():
-		var empty_box := _framed_box(_content)
+		var empty_box := _card_shell(_content)
 		_panel_text(empty_box, "No lessons downloaded yet!\nOpen Lessons Corner to download curated adventures for offline play.")
-		var go_corner := _button("Open Lessons Corner", func() -> void: route_requested.emit(NAV.Route.LESSONS), "emerald")
-		go_corner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		go_corner.custom_minimum_size = Vector2(240, 48)
+		var go_corner := _compact_action_btn("Open Lessons Corner", Color("006030"), Color("ffffff"))
+		go_corner.pressed.connect(func() -> void: route_requested.emit(NAV.Route.LESSONS))
+		_content.add_child(go_corner)
 		return
 
 	for lesson in service.lessons:
 		_add_play_progress_card(_content, lesson)
 
-	var more_btn := _button("Get More Lessons Online", func() -> void: route_requested.emit(NAV.Route.LESSONS), "gold")
-	more_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	more_btn.custom_minimum_size = Vector2(240, 46)
+	var more_btn := _compact_action_btn("Browse More Lessons Online  →", Color("f59e0b"), Color("2b1404"))
+	more_btn.custom_minimum_size = Vector2(0, 46)
+	more_btn.pressed.connect(func() -> void: route_requested.emit(NAV.Route.LESSONS))
+	_content.add_child(more_btn)
 
 
 func _add_play_progress_card(parent: Control, lesson: Dictionary) -> void:
@@ -459,10 +463,13 @@ func _add_play_progress_card(parent: Control, lesson: Dictionary) -> void:
 func _lessons() -> void:
 	_content.add_theme_constant_override("separation", 12)
 
-	# Clean Header Bar: Back | Lessons Corner | Sync
+	# Consistent Wooden Top Header Bar: Back | Lessons Corner | Sync
+	var top_frame := PanelContainer.new()
+	top_frame.add_theme_stylebox_override("panel", STYLE.svg_frame("top", 10, 6))
+	_content.add_child(top_frame)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 8)
-	_content.add_child(top)
+	top_frame.add_child(top)
 	_header_button(top, "Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "parchment", true)
 
 	var title_lbl := Label.new()
@@ -471,9 +478,9 @@ func _lessons() -> void:
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title_lbl.add_theme_font_override("font", MENU_FONT)
-	title_lbl.add_theme_font_size_override("font_size", 17)
+	title_lbl.add_theme_font_size_override("font_size", 15)
 	title_lbl.add_theme_color_override("font_color", Color("fff6dc"))
-	title_lbl.add_theme_constant_override("outline_size", 5)
+	title_lbl.add_theme_constant_override("outline_size", 4)
 	title_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
 	top.add_child(title_lbl)
 
@@ -684,18 +691,22 @@ func _add_media_preview_strip(parent: VBoxContainer, media: Dictionary) -> void:
 	row.add_child(thumb_frame)
 
 	var thumb_img := TextureRect.new()
+	thumb_img.texture = preload("res://assets/rewards/book.png") if m_type == "ppt" else preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
+	thumb_img.modulate = Color(0.55, 0.62, 0.72, 0.85)
 	thumb_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	thumb_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	thumb_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	thumb_frame.add_child(thumb_img)
 
 	var play_icon := Label.new()
-	play_icon.text = "▶" if m_type != "ppt" else "PPT"
+	play_icon.text = "▶" if m_type != "ppt" else "SLIDES"
 	play_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	play_icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	play_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	play_icon.add_theme_font_size_override("font_size", 18 if m_type != "ppt" else 13)
+	play_icon.add_theme_font_size_override("font_size", 20 if m_type != "ppt" else 12)
 	play_icon.add_theme_color_override("font_color", Color("ffe88a"))
+	play_icon.add_theme_constant_override("outline_size", 4)
+	play_icon.add_theme_color_override("font_outline_color", Color("0f172a"))
 	thumb_frame.add_child(play_icon)
 
 	var yt_thumb := CURATED.youtube_thumbnail_url(url)
@@ -717,8 +728,134 @@ func _add_media_preview_strip(parent: VBoxContainer, media: Dictionary) -> void:
 
 	var open_btn := _compact_action_btn("Watch Video ▶" if m_type != "ppt" else "Open Slides ▶", Color("f59e0b"), Color("2b1404"))
 	open_btn.custom_minimum_size = Vector2(0, 32)
-	open_btn.pressed.connect(func() -> void: OS.shell_open(CURATED.playable_media_url(url)))
+	open_btn.pressed.connect(func() -> void: _open_in_app_media_viewer(media))
 	info.add_child(open_btn)
+
+
+func _open_in_app_media_viewer(media: Dictionary) -> void:
+	close_modal()
+	var url := str(media.get("url", "")).strip_edges()
+	var playable := CURATED.playable_media_url(url)
+	var m_type := str(media.get("type", "video"))
+	var m_title := str(media.get("title", "Lesson Presentation" if m_type == "ppt" else "Lesson Video"))
+	var is_ppt := m_type == "ppt"
+
+	var layer := CanvasLayer.new()
+	layer.name = "MediaViewerModal"
+	layer.layer = 30
+	add_child(layer)
+	_modal = layer
+
+	var overlay := ColorRect.new()
+	overlay.color = Color(0.04, 0.08, 0.06, 0.78)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(overlay)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(340, 0)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("faf3e0")
+	sb.border_color = Color("6e4423")
+	sb.border_width_top = 4
+	sb.border_width_left = 4
+	sb.border_width_right = 4
+	sb.border_width_bottom = 7
+	sb.set_corner_radius_all(18)
+	sb.set_content_margin_all(14)
+	card.add_theme_stylebox_override("panel", sb)
+	center.add_child(card)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 10)
+	card.add_child(vbox)
+
+	var hdr := Label.new()
+	hdr.text = "LESSON SLIDES" if is_ppt else "LESSON VIDEO PLAYER"
+	hdr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hdr.add_theme_font_override("font", MENU_FONT)
+	hdr.add_theme_font_size_override("font_size", 17)
+	hdr.add_theme_color_override("font_color", Color("006030"))
+	vbox.add_child(hdr)
+
+	var title_l := Label.new()
+	title_l.text = m_title
+	title_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_l.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	title_l.add_theme_font_size_override("font_size", 14)
+	title_l.add_theme_color_override("font_color", Color("231910"))
+	vbox.add_child(title_l)
+
+	# 16:9 Preview / Native Player Frame
+	var screen := PanelContainer.new()
+	screen.custom_minimum_size = Vector2(308, 174)
+	screen.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	var ssb := StyleBoxFlat.new()
+	ssb.bg_color = Color("0f172a")
+	ssb.set_corner_radius_all(12)
+	screen.add_theme_stylebox_override("panel", ssb)
+	vbox.add_child(screen)
+
+	if url.to_lower().ends_with(".ogv") and ResourceLoader.exists(url):
+		var vsp := VideoStreamPlayer.new()
+		vsp.stream = load(url)
+		vsp.expand = true
+		vsp.autoplay = true
+		vsp.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		screen.add_child(vsp)
+	else:
+		var preview := TextureRect.new()
+		preview.texture = preload("res://assets/rewards/book.png") if is_ppt else preload("res://assets/backgrounds/emerald_meadows_at_morning_light.png")
+		preview.modulate = Color(0.65, 0.72, 0.80, 0.90)
+		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		screen.add_child(preview)
+		var yt_thumb := CURATED.youtube_thumbnail_url(url)
+		if not yt_thumb.is_empty() and DisplayServer.get_name() != "headless":
+			_preload_remote_image(yt_thumb, preview)
+
+		var play_badge := Label.new()
+		play_badge.text = "▶" if not is_ppt else "SLIDES"
+		play_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		play_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		play_badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		play_badge.add_theme_font_size_override("font_size", 42 if not is_ppt else 22)
+		play_badge.add_theme_color_override("font_color", Color("ffe88a"))
+		play_badge.add_theme_constant_override("outline_size", 6)
+		play_badge.add_theme_color_override("font_outline_color", Color("0f172a"))
+		screen.add_child(play_badge)
+
+	var note := Label.new()
+	note.text = "Streamed directly (zero device storage used)."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	note.add_theme_font_size_override("font_size", 11)
+	note.add_theme_color_override("font_color", Color("5b4b3a"))
+	vbox.add_child(note)
+
+	var watch_btn := _compact_action_btn("Play Fullscreen ▶" if not is_ppt else "View Presentation ▶", Color("006030"), Color("ffffff"))
+	watch_btn.pressed.connect(func() -> void: OS.shell_open(playable))
+	vbox.add_child(watch_btn)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	vbox.add_child(row)
+
+	var copy_btn := _compact_action_btn("Copy Link", Color("f59e0b"), Color("2b1404"))
+	copy_btn.pressed.connect(func() -> void:
+		DisplayServer.clipboard_set(playable)
+		copy_btn.text = "✓ Copied!"
+	)
+	row.add_child(copy_btn)
+
+	var close_btn := _compact_action_btn("Close", Color("6e4423"), Color("fff6dc"))
+	close_btn.pressed.connect(func() -> void: close_modal())
+	row.add_child(close_btn)
 
 
 func _preload_remote_image(url: String, target: TextureRect) -> void:
@@ -734,6 +871,7 @@ func _preload_remote_image(url: String, target: TextureRect) -> void:
 		if err != OK:
 			err = img.load_png_from_buffer(body)
 		if err == OK:
+			target.modulate = Color.WHITE
 			target.texture = ImageTexture.create_from_image(img)
 	)
 	if http.request(url) != OK:
