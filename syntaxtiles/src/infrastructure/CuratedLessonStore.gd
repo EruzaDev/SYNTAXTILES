@@ -9,6 +9,24 @@ const CONFIG_PATH := "user://curated_config.json"
 const LESSONS_DIR := "user://curated_lessons"
 const PROGRESS_DIR := "user://curated_progress"
 
+const MAP_NAMES := {
+	"emerald-meadows": "Emerald Meadows",
+	"enchanted-forest": "Enchanted Forest",
+	"tropical-ruins": "Tropical Ruins",
+	"frostpeak-kingdom": "Frostpeak Kingdom",
+	"golden-oasis": "Golden Oasis",
+	"sugarshire": "Sugarshire",
+}
+
+const MAP_TEXTURES := {
+	"emerald-meadows": "res://assets/level_map/background_levels.jpeg",
+	"enchanted-forest": "res://assets/level_map/map_enchanted_forest.webp",
+	"tropical-ruins": "res://assets/level_map/map_tropical_ruins.webp",
+	"frostpeak-kingdom": "res://assets/level_map/map_frostpeak_kingdom.webp",
+	"golden-oasis": "res://assets/level_map/map_golden_oasis.webp",
+	"sugarshire": "res://assets/level_map/map_sugarshire.webp",
+}
+
 const MAP_ROADS := {
 	"emerald-meadows": [
 		[0.53, 0.968], [0.54, 0.946], [0.42, 0.926], [0.44, 0.905], [0.61, 0.888],
@@ -260,6 +278,48 @@ static func playable_media_url(raw_url: String) -> String:
 		var fid := rest.substr(0, slash) if slash > 0 else rest
 		return "https://drive.google.com/file/d/%s/preview" % fid
 	return url
+
+
+static func youtube_thumbnail_url(raw_url: String) -> String:
+	var url := raw_url.strip_edges()
+	var vid := ""
+	for marker in ["watch?v=", "youtu.be/", "/embed/", "/shorts/"]:
+		var pos := url.find(marker)
+		if pos >= 0:
+			var tail := url.substr(pos + marker.length())
+			vid = tail.substr(0, 11)
+			break
+	if vid.length() == 11:
+		return "https://img.youtube.com/vi/%s/hqdefault.jpg" % vid
+	return ""
+
+
+static func map_display_name(map_id: String) -> String:
+	return str(MAP_NAMES.get(map_id, "Emerald Meadows"))
+
+
+static func map_texture_path(map_id: String) -> String:
+	return str(MAP_TEXTURES.get(map_id, "res://assets/level_map/background_levels.jpeg"))
+
+
+static func format_lesson_size(raw: Dictionary) -> String:
+	var bytes := JSON.stringify(raw).to_utf8_buffer().size()
+	if bytes >= 1048576:
+		return "%.1f MB" % (float(bytes) / 1048576.0)
+	var kb := maxf(1.0, float(bytes) / 1024.0)
+	return "%.0f KB" % kb
+
+
+static func is_downloaded(lesson_id: String) -> bool:
+	_ensure_dirs()
+	return FileAccess.file_exists(LESSONS_DIR.path_join(_safe_filename(lesson_id) + ".json"))
+
+
+static func delete_downloaded(lesson_id: String) -> void:
+	_ensure_dirs()
+	var path := LESSONS_DIR.path_join(_safe_filename(lesson_id) + ".json")
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
 
 
 static func _safe_filename(id: String) -> String:

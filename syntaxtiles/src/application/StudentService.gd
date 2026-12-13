@@ -94,6 +94,17 @@ func is_active_curated() -> bool:
 	return str(active().get("format", "")) == "syntaxtiles_curated_lesson"
 
 
+func remove_curated_lesson(lesson_id: String) -> void:
+	CURATED.delete_downloaded(lesson_id)
+	for entry in lessons:
+		if str(entry.get("lesson_id", "")) == lesson_id:
+			lessons.erase(entry)
+			break
+	if str(settings.get("active_lesson_id", "")) == lesson_id:
+		settings["active_lesson_id"] = str(lessons[0].lesson_id) if not lessons.is_empty() else ""
+		save_settings()
+
+
 func _offer(lesson: Dictionary) -> void:
 	if not VALIDATOR.new().validate(lesson, true).is_empty(): return
 	for entry in lessons:

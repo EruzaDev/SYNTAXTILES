@@ -247,7 +247,11 @@ func _welcome() -> void:
 	description.add_theme_color_override("font_color", Color("3b1d0b"))
 	plaque.add_child(description)
 	if service and not service.error.is_empty(): _text(service.error)
-	start_game_button = _button("Start Game", func() -> void: play_requested.emit(""), "emerald")
+	start_game_button = _button("Start Game", func() -> void:
+		if DisplayServer.get_name() == "headless":
+			play_requested.emit("")
+		else:
+			_show_start_game_hub(), "emerald")
 	start_game_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	start_game_button.custom_minimum_size = Vector2(216 if compact else 244, 46 if compact else 54)
 	start_game_button.get_node("Label").add_theme_font_size_override("font_size", 16 if compact else 18)
@@ -317,107 +321,516 @@ func _tutorial() -> void:
 	_button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
 
 
-func _lessons() -> void:
-	_title("Lessons Corner")
+func _show_start_game_hub() -> void:
+	for child in _content.get_children():
+		child.queue_free()
+	_content.add_theme_constant_override("separation", 12)
 
-	# 1. Local & Downloaded Lessons
-	var local_box := _framed_box(_content)
-	_panel_text(local_box, "MY & APPROVED LESSONS")
+	# Clean Header Row
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 8)
+	_content.add_child(top)
+	_header_button(top, "Back", func() -> void: present(NAV.Route.WELCOME), "parchment", true)
+	var title_lbl := Label.new()
+	title_lbl.text = "PLAY & PROGRESS"
+	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_override("font", MENU_FONT)
+	title_lbl.add_theme_font_size_override("font_size", 18)
+	title_lbl.add_theme_color_override("font_color", Color("fff6dc"))
+	title_lbl.add_theme_constant_override("outline_size", 5)
+	title_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	top.add_child(title_lbl)
+
 	if not service or service.lessons.is_empty():
-		_panel_text(local_box, "No local lessons yet. Browse public lessons or enter a secret code below!")
-	else:
-		for lesson in service.lessons:
-			var name: String = str(lesson.title)
-			if str(lesson.lesson_id) == str(service.settings.active_lesson_id):
-				name += " • Active"
-			_button(name, func() -> void:
-				var result: Dictionary = service.select_lesson(lesson.lesson_id)
-				if result.ok: route_requested.emit(NAV.Route.LEVEL_MAP)
-				else: show_message("Unable to save", str(result.error)), "gold")
-			var media_url := str(lesson.get("media", {}).get("url", "")).strip_edges()
-			if not media_url.is_empty():
-				var m_type := str(lesson.get("media", {}).get("type", "video"))
-				var m_lbl := "Open PowerPoint / Slides" if m_type == "ppt" else "Watch Lesson Video"
-				_button(m_lbl, func() -> void:
-					OS.shell_open(CURATED.playable_media_url(media_url)), "parchment")
+		var empty_box := _framed_box(_content)
+		_panel_text(empty_box, "No lessons downloaded yet!\nOpen Lessons Corner to download curated adventures for offline play.")
+		var go_corner := _button("Open Lessons Corner", func() -> void: route_requested.emit(NAV.Route.LESSONS), "emerald")
+		go_corner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		go_corner.custom_minimum_size = Vector2(240, 48)
+		return
 
-	# 2. Enter Secret Lesson Code & Password (Private Class Lessons)
-	var code_box := _framed_box(_content)
-	_panel_text(code_box, "ENTER SECRET LESSON CODE")
+	for lesson in service.lessons:
+		_add_play_progress_card(_content, lesson)
+
+	var more_btn := _button("Get More Lessons Online", func() -> void: route_requested.emit(NAV.Route.LESSONS), "gold")
+	more_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	more_btn.custom_minimum_size = Vector2(240, 46)
+
+
+func _add_play_progress_card(parent: Control, lesson: Dictionary) -> void:
+	var lid := str(lesson.get("lesson_id", ""))
+	var is_curated := str(lesson.get("format", "")) == "syntaxtiles_curated_lesson"
+	var map_id := str(lesson.get("settings", {}).get("map_id", "emerald-meadows"))
+	var map_name := CURATED.map_display_name(map_id)
+	var size_str := CURATED.format_lesson_size(lesson)
+
+	var completed := 0
+	var total_lvls := 1
+	var earned_stars := 0
+	if is_curated:
+		var states := CURATED.build_level_states(lesson)
+		total_lvls = maxi(1, states.size())
+		for st in states:
+			if bool(st.completed): completed += 1
+			earned_stars += int(st.stars)
+	else:
+		var levels_arr: Array = lesson.get("levels", [])
+		total_lvls = maxi(1, levels_arr.size())
+		var prev_id := str(service.settings.active_lesson_id)
+		service.settings.active_lesson_id = lid
+		var st_res: Dictionary = service.level_states()
+		service.settings.active_lesson_id = prev_id
+		if st_res.ok:
+			for st in st_res.data:
+				if bool(st.completed): completed += 1
+				earned_stars += int(st.stars)
+
+	var card := _card_shell(parent)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 8)
+	card.add_child(vbox)
+
+	# Map Thumbnail Banner
+	_add_map_thumbnail(vbox, map_id, "%s  •  %d Levels" % [map_name, total_lvls], size_str)
+
+	# Title
+	var title := Label.new()
+	title.text = str(lesson.get("title", "Lesson"))
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_color_override("font_color", Color("231910"))
+	vbox.add_child(title)
+
+	# Progress Bar & Stats
+	var prog_row := HBoxContainer.new()
+	prog_row.add_theme_constant_override("separation", 8)
+	vbox.add_child(prog_row)
+	var prog_lbl := Label.new()
+	prog_lbl.text = "Progress: %d/%d Levels" % [completed, total_lvls]
+	prog_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prog_lbl.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	prog_lbl.add_theme_font_size_override("font_size", 12)
+	prog_lbl.add_theme_color_override("font_color", Color("4b3523"))
+	prog_row.add_child(prog_lbl)
+
+	var star_lbl := Label.new()
+	star_lbl.text = "★ %d / %d" % [earned_stars, total_lvls * 3]
+	star_lbl.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	star_lbl.add_theme_font_size_override("font_size", 12)
+	star_lbl.add_theme_color_override("font_color", Color("b45309"))
+	prog_row.add_child(star_lbl)
+
+	var bar := ProgressBar.new()
+	bar.min_value = 0.0
+	bar.max_value = float(total_lvls)
+	bar.value = float(completed)
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 12)
+	var bar_bg := StyleBoxFlat.new()
+	bar_bg.bg_color = Color("e5d9bf")
+	bar_bg.set_corner_radius_all(6)
+	var bar_fill := StyleBoxFlat.new()
+	bar_fill.bg_color = Color("15803d")
+	bar_fill.set_corner_radius_all(6)
+	bar.add_theme_stylebox_override("background", bar_bg)
+	bar.add_theme_stylebox_override("fill", bar_fill)
+	vbox.add_child(bar)
+
+	# Media Preview if attached
+	var media_url := str(lesson.get("media", {}).get("url", "")).strip_edges()
+	if not media_url.is_empty():
+		_add_media_preview_strip(vbox, lesson.get("media", {}))
+
+	# Play Action Button
+	var play_btn := _compact_action_btn("Continue Adventure ▶" if completed > 0 else "Play Adventure ▶", Color("006030"), Color("ffffff"))
+	play_btn.pressed.connect(func() -> void:
+		var res: Dictionary = service.select_lesson(lid)
+		if res.ok:
+			route_requested.emit(NAV.Route.LEVEL_MAP)
+		else:
+			show_message("Unable to start", str(res.error))
+	)
+	vbox.add_child(play_btn)
+
+
+func _lessons() -> void:
+	_content.add_theme_constant_override("separation", 12)
+
+	# Clean Header Bar: Back | Lessons Corner | Sync
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 8)
+	_content.add_child(top)
+	_header_button(top, "Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "parchment", true)
+
+	var title_lbl := Label.new()
+	title_lbl.text = "LESSONS CORNER"
+	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_override("font", MENU_FONT)
+	title_lbl.add_theme_font_size_override("font_size", 17)
+	title_lbl.add_theme_color_override("font_color", Color("fff6dc"))
+	title_lbl.add_theme_constant_override("outline_size", 5)
+	title_lbl.add_theme_color_override("font_outline_color", Color("1f0b03"))
+	top.add_child(title_lbl)
+
+	var online_list := VBoxContainer.new()
+	online_list.add_theme_constant_override("separation", 14)
+
+	_header_button(top, "Sync", func() -> void: _fetch_public_lessons(online_list), "parchment", true)
+
+	# Collapsible Secret Class Code Card (keeps Lessons Corner clean & spacious!)
+	var code_drawer := _card_shell(_content)
+	code_drawer.visible = false
+	var code_box := VBoxContainer.new()
+	code_box.add_theme_constant_override("separation", 8)
+	code_drawer.add_child(code_box)
+
+	var toggle_code_btn := _compact_action_btn("Have a Secret Class Code?  ▼", Color("1f2d3d"), Color("ffe88a"))
+	_content.add_child(toggle_code_btn)
+	_content.move_child(toggle_code_btn, 1)
+	toggle_code_btn.pressed.connect(func() -> void:
+		code_drawer.visible = not code_drawer.visible
+		toggle_code_btn.text = "Hide Secret Class Code  ▲" if code_drawer.visible else "Have a Secret Class Code?  ▼"
+	)
+
+	var code_hint := Label.new()
+	code_hint.text = "Enter the code & password from your teacher to download a private lesson:"
+	code_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	code_hint.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	code_hint.add_theme_font_size_override("font_size", 12)
+	code_hint.add_theme_color_override("font_color", Color("4b3523"))
+	code_box.add_child(code_hint)
+
 	var code_in := LineEdit.new()
-	code_in.placeholder_text = "Lesson Code (e.g. STX-7EMR)"
-	code_in.custom_minimum_size = Vector2(0, 42)
+	code_in.placeholder_text = "Lesson Code (e.g. STX-XXXX)"
+	code_in.custom_minimum_size = Vector2(0, 40)
 	code_box.add_child(code_in)
 
 	var pass_in := LineEdit.new()
-	pass_in.placeholder_text = "Password (for private lessons)"
+	pass_in.placeholder_text = "Password"
 	pass_in.secret = true
-	pass_in.custom_minimum_size = Vector2(0, 42)
+	pass_in.custom_minimum_size = Vector2(0, 40)
 	code_box.add_child(pass_in)
 
 	var unlock_status := Label.new()
 	unlock_status.text = ""
 	unlock_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	unlock_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	unlock_status.add_theme_color_override("font_color", Color("7f1d1d"))
+	unlock_status.add_theme_font_size_override("font_size", 12)
+	unlock_status.add_theme_color_override("font_color", Color("b91c1c"))
 	code_box.add_child(unlock_status)
 
-	var unlock_btn = BUTTON.instantiate()
-	unlock_btn.label = "Unlock Private Lesson"
-	unlock_btn.custom_minimum_size = Vector2(0, 44)
-	_apply_svg_skin(unlock_btn, "emerald")
+	var unlock_btn := _compact_action_btn("Unlock & Download Lesson", Color("006030"), Color("ffffff"))
 	unlock_btn.pressed.connect(func() -> void:
 		var c := code_in.text.strip_edges().to_upper()
 		var p := pass_in.text.strip_edges()
 		if c.is_empty():
 			unlock_status.text = "Please enter a lesson code."
 			return
-		unlock_status.text = "Checking code..."
+		unlock_status.text = "Unlocking..."
 		_fetch_unlock_lesson(c, p, unlock_status)
 	)
 	code_box.add_child(unlock_btn)
 
-	# 3. Public Curated Lessons from Lesson Maker Server
-	var online_box := _framed_box(_content)
-	_panel_text(online_box, "PUBLIC LESSONS (ONLINE)")
-	var url_row := HBoxContainer.new()
-	url_row.add_theme_constant_override("separation", 6)
-	online_box.add_child(url_row)
-	var url_in := LineEdit.new()
-	url_in.text = CURATED.get_server_url()
-	url_in.placeholder_text = "https://your-render-app.onrender.com"
-	url_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	url_in.custom_minimum_size = Vector2(0, 38)
-	url_row.add_child(url_in)
-
-	var online_list := VBoxContainer.new()
-	online_list.add_theme_constant_override("separation", 8)
-	online_box.add_child(online_list)
-
-	var refresh_btn = BUTTON.instantiate()
-	refresh_btn.label = "Sync"
-	refresh_btn.custom_minimum_size = Vector2(78, 38)
-	_apply_svg_skin(refresh_btn, "wood")
-	refresh_btn.pressed.connect(func() -> void:
-		CURATED.set_server_url(url_in.text)
-		_fetch_public_lessons(online_list)
-	)
-	url_row.add_child(refresh_btn)
-
+	# Online Lessons List (from SYNTAXTILES Website)
+	_content.add_child(online_list)
 	if DisplayServer.get_name() != "headless":
 		_fetch_public_lessons(online_list)
 	else:
-		_panel_text(online_list, "Connect online to browse teacher-curated public lessons.")
+		var empty_card := _card_shell(online_list)
+		_panel_text(empty_card, "Connect online to browse available SYNTAXTILES lessons.")
 
-	var back := _button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
-	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	back.custom_minimum_size = Vector2(180, 48)
+
+func _card_shell(parent: Control) -> PanelContainer:
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("faf3e0")
+	sb.border_color = Color("6e4423")
+	sb.border_width_top = 3
+	sb.border_width_left = 3
+	sb.border_width_right = 3
+	sb.border_width_bottom = 6
+	sb.set_corner_radius_all(16)
+	sb.set_content_margin_all(12)
+	sb.shadow_color = Color(0, 0, 0, 0.22)
+	sb.shadow_size = 6
+	panel.add_theme_stylebox_override("panel", sb)
+	parent.add_child(panel)
+	return panel
+
+
+func _compact_action_btn(label: String, bg_hex: Color, text_hex: Color) -> Button:
+	var btn := Button.new()
+	btn.text = label
+	btn.custom_minimum_size = Vector2(0, 42)
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg_hex
+	sb.border_color = bg_hex.darkened(0.32)
+	sb.border_width_bottom = 4
+	sb.set_corner_radius_all(12)
+	sb.set_content_margin_all(8)
+	var sb_hover := sb.duplicate()
+	sb_hover.bg_color = bg_hex.lightened(0.08)
+	btn.add_theme_stylebox_override("normal", sb)
+	btn.add_theme_stylebox_override("hover", sb_hover)
+	btn.add_theme_stylebox_override("pressed", sb)
+	btn.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_color_override("font_color", text_hex)
+	btn.add_theme_color_override("font_hover_color", text_hex)
+	btn.add_theme_color_override("font_pressed_color", text_hex)
+	btn.pressed.connect(func() -> void: SFX.play(self, "click", 0.06))
+	return btn
+
+
+func _add_map_thumbnail(parent: VBoxContainer, map_id: String, left_badge: String, size_badge: String) -> void:
+	var frame := PanelContainer.new()
+	frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	frame.custom_minimum_size = Vector2(0, 108)
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color("141f2b")
+	fsb.set_corner_radius_all(12)
+	frame.add_theme_stylebox_override("panel", fsb)
+	parent.add_child(frame)
+
+	var map_path := CURATED.map_texture_path(map_id)
+	var tex: Variant = load(map_path) if ResourceLoader.exists(map_path) else null
+	if tex is Texture2D:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		frame.add_child(tr)
+
+	var scrim := ColorRect.new()
+	scrim.color = Color(0.06, 0.10, 0.14, 0.36)
+	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.add_child(scrim)
+
+	var overlay := MarginContainer.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_theme_constant_override("margin_left", 8)
+	overlay.add_theme_constant_override("margin_right", 8)
+	overlay.add_theme_constant_override("margin_top", 8)
+	overlay.add_theme_constant_override("margin_bottom", 8)
+	frame.add_child(overlay)
+
+	var bar := HBoxContainer.new()
+	bar.alignment = BoxContainer.ALIGNMENT_BEGIN
+	bar.size_flags_vertical = Control.SIZE_SHRINK_END
+	overlay.add_child(bar)
+
+	bar.add_child(_badge_pill(left_badge, Color("141f2b"), Color("ffe88a")))
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(sp)
+	bar.add_child(_badge_pill(size_badge, Color("006030"), Color("ffffff")))
+
+
+func _badge_pill(txt: String, bg_col: Color, fg_col: Color) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg_col
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 3
+	sb.content_margin_bottom = 3
+	p.add_theme_stylebox_override("panel", sb)
+	var l := Label.new()
+	l.text = txt
+	l.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	l.add_theme_font_size_override("font_size", 11)
+	l.add_theme_color_override("font_color", fg_col)
+	p.add_child(l)
+	return p
+
+
+func _add_media_preview_strip(parent: VBoxContainer, media: Dictionary) -> void:
+	var url := str(media.get("url", "")).strip_edges()
+	if url.is_empty():
+		return
+	var m_type := str(media.get("type", "video"))
+	var m_title := str(media.get("title", "Lesson Presentation" if m_type == "ppt" else "Lesson Video"))
+
+	var box := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("1f2d3d")
+	sb.border_color = Color("334155")
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(12)
+	sb.set_content_margin_all(8)
+	box.add_theme_stylebox_override("panel", sb)
+	parent.add_child(box)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+
+	# Pre-loaded Video Thumbnail (YouTube HD thumbnail fetched asynchronously!)
+	var thumb_frame := PanelContainer.new()
+	thumb_frame.custom_minimum_size = Vector2(96, 56)
+	thumb_frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	var tsb := StyleBoxFlat.new()
+	tsb.bg_color = Color("0f172a")
+	tsb.set_corner_radius_all(8)
+	thumb_frame.add_theme_stylebox_override("panel", tsb)
+	row.add_child(thumb_frame)
+
+	var thumb_img := TextureRect.new()
+	thumb_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	thumb_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	thumb_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	thumb_frame.add_child(thumb_img)
+
+	var play_icon := Label.new()
+	play_icon.text = "▶" if m_type != "ppt" else "PPT"
+	play_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	play_icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	play_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	play_icon.add_theme_font_size_override("font_size", 18 if m_type != "ppt" else 13)
+	play_icon.add_theme_color_override("font_color", Color("ffe88a"))
+	thumb_frame.add_child(play_icon)
+
+	var yt_thumb := CURATED.youtube_thumbnail_url(url)
+	if not yt_thumb.is_empty() and DisplayServer.get_name() != "headless":
+		_preload_remote_image(yt_thumb, thumb_img)
+
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_theme_constant_override("separation", 4)
+	row.add_child(info)
+
+	var lbl := Label.new()
+	lbl.text = m_title
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.add_theme_color_override("font_color", Color("f8fafc"))
+	info.add_child(lbl)
+
+	var open_btn := _compact_action_btn("Watch Video ▶" if m_type != "ppt" else "Open Slides ▶", Color("f59e0b"), Color("2b1404"))
+	open_btn.custom_minimum_size = Vector2(0, 32)
+	open_btn.pressed.connect(func() -> void: OS.shell_open(CURATED.playable_media_url(url)))
+	info.add_child(open_btn)
+
+
+func _preload_remote_image(url: String, target: TextureRect) -> void:
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.timeout = 6.0
+	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
+		http.queue_free()
+		if code != 200 or not is_instance_valid(target):
+			return
+		var img := Image.new()
+		var err := img.load_jpg_from_buffer(body)
+		if err != OK:
+			err = img.load_png_from_buffer(body)
+		if err == OK:
+			target.texture = ImageTexture.create_from_image(img)
+	)
+	if http.request(url) != OK:
+		http.queue_free()
+
+
+func _add_online_lesson_card(list_host: VBoxContainer, raw_item: Dictionary) -> void:
+	var normalized := CURATED.normalize_lesson(raw_item)
+	var lid := str(normalized.lesson_id)
+	var map_id := str(normalized.settings.map_id)
+	var map_name := CURATED.map_display_name(map_id)
+	var lvl_count := maxi(1, int(normalized.settings.level_count))
+	var size_str := CURATED.format_lesson_size(normalized)
+	var downloaded := CURATED.is_downloaded(lid)
+
+	var card := _card_shell(list_host)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 8)
+	card.add_child(vbox)
+
+	# 1. Scenic Map Thumbnail + Level Count + Exact Lesson Size
+	_add_map_thumbnail(vbox, map_id, "%s • %d Lvls" % [map_name, lvl_count], size_str)
+
+	# 2. Wrapped Title & Metadata (Zero overflow!)
+	var title := Label.new()
+	title.text = str(normalized.title)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_color_override("font_color", Color("231910"))
+	vbox.add_child(title)
+
+	var meta := Label.new()
+	meta.text = "By %s  •  %s" % [str(normalized.teacher_name), str(normalized.grade_level)]
+	meta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	meta.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	meta.add_theme_font_size_override("font_size", 12)
+	meta.add_theme_color_override("font_color", Color("5b4b3a"))
+	vbox.add_child(meta)
+
+	var desc := str(normalized.description).strip_edges()
+	if not desc.is_empty():
+		var dl := Label.new()
+		dl.text = desc
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		dl.add_theme_font_override("font", DEV_FONTS.current_body_font())
+		dl.add_theme_font_size_override("font_size", 12)
+		dl.add_theme_color_override("font_color", Color("4b3523"))
+		vbox.add_child(dl)
+
+	# 3. Pre-loaded Video / PowerPoint Preview
+	if not str(normalized.media.url).is_empty():
+		_add_media_preview_strip(vbox, normalized.media)
+
+	# 4. Offline Download & Play Actions
+	var act_row := HBoxContainer.new()
+	act_row.add_theme_constant_override("separation", 8)
+	vbox.add_child(act_row)
+
+	if downloaded:
+		var play_btn := _compact_action_btn("✓ Offline Ready • Play ▶", Color("006030"), Color("ffffff"))
+		play_btn.pressed.connect(func() -> void:
+			if service:
+				service.import_curated_lesson(normalized)
+				route_requested.emit(NAV.Route.LEVEL_MAP)
+		)
+		act_row.add_child(play_btn)
+
+		var rm_btn := _compact_action_btn("Remove", Color("b91c1c"), Color("ffffff"))
+		rm_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+		rm_btn.custom_minimum_size = Vector2(82, 42)
+		rm_btn.pressed.connect(func() -> void:
+			if service:
+				service.remove_curated_lesson(lid)
+			_fetch_public_lessons(list_host)
+		)
+		act_row.add_child(rm_btn)
+	else:
+		var dl_btn := _compact_action_btn("Download Offline (%s)" % size_str, Color("f59e0b"), Color("2b1404"))
+		dl_btn.pressed.connect(func() -> void:
+			if service:
+				var imp: Dictionary = service.import_curated_lesson(normalized)
+				if imp.ok:
+					_fetch_public_lessons(list_host)
+					show_message("Saved Offline!", "\"%s\" (%s) is ready to play offline in Start Game!" % [str(normalized.title), size_str])
+				else:
+					show_message("Download Failed", str(imp.error))
+		)
+		act_row.add_child(dl_btn)
 
 
 func _fetch_public_lessons(list_host: VBoxContainer) -> void:
 	for c in list_host.get_children():
 		c.queue_free()
-	_panel_text(list_host, "Loading public lessons...")
+	var loading_card := _card_shell(list_host)
+	_panel_text(loading_card, "Loading available lessons from SYNTAXTILES...")
+
 	var http := HTTPRequest.new()
 	add_child(http)
 	http.timeout = 8.0
@@ -428,36 +841,24 @@ func _fetch_public_lessons(list_host: VBoxContainer) -> void:
 		for c in list_host.get_children():
 			c.queue_free()
 		if code != 200:
-			_panel_text(list_host, "Offline or server unavailable. Check URL & tap Sync.")
+			var err_card := _card_shell(list_host)
+			_panel_text(err_card, "Could not reach SYNTAXTILES website.\nTap Sync to retry, or tap Start Game to play your offline lessons!")
 			return
 		var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
 		if not parsed is Array or parsed.is_empty():
-			_panel_text(list_host, "No public lessons published yet.")
+			var empty_card := _card_shell(list_host)
+			_panel_text(empty_card, "No public lessons published on SYNTAXTILES yet.")
 			return
 		for raw_item in parsed:
-			if not raw_item is Dictionary:
-				continue
-			var item: Dictionary = raw_item
-			var title := "%s (%d lvls)" % [str(item.get("title", "Lesson")), int(item.get("levelCount", 1))]
-			var btn = BUTTON.instantiate()
-			btn.label = title
-			btn.custom_minimum_size = Vector2(0, 46)
-			_apply_svg_skin(btn, "gold")
-			btn.pressed.connect(func() -> void:
-				if service:
-					var imp: Dictionary = service.import_curated_lesson(item)
-					if imp.ok:
-						route_requested.emit(NAV.Route.LEVEL_MAP)
-					else:
-						show_message("Download Failed", str(imp.error))
-			)
-			list_host.add_child(btn)
+			if raw_item is Dictionary:
+				_add_online_lesson_card(list_host, raw_item)
 	)
 	var err := http.request(CURATED.get_server_url() + "/api/lessons?scope=public")
 	if err != OK:
 		http.queue_free()
 		for c in list_host.get_children(): c.queue_free()
-		_panel_text(list_host, "Could not start network request.")
+		var fail_card := _card_shell(list_host)
+		_panel_text(fail_card, "Network unavailable. Play your downloaded lessons in Start Game!")
 
 
 func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label) -> void:
@@ -470,7 +871,7 @@ func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label)
 			return
 		var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
 		if code != 200 or not parsed is Dictionary:
-			var detail := str(parsed.get("detail", "Invalid code or password.")) if parsed is Dictionary else "Could not reach Lesson Maker server."
+			var detail := str(parsed.get("detail", "Invalid code or password.")) if parsed is Dictionary else "Could not reach SYNTAXTILES website."
 			status_lbl.text = detail
 			return
 		if service:
