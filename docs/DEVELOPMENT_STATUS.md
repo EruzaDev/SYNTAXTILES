@@ -1,5 +1,11 @@
 # Development Status
 
+## Teacher Mode panel linked to SYNTAXTILES Lesson Maker website (v1.1.5)
+
+Updated `NAV.Route.TEACHER_MODE` in `syntaxtiles/src/ui/ScreenRouter.gd` (`_teacher_mode()`) to replace the placeholder text with a direct link to the SYNTAXTILES Lesson Maker website (`CURATED.get_server_url()` / `https://syntaxtiles-lesson-maker.onrender.com`), including an **Open Lesson Maker Website** button (`OS.shell_open`) and a **Copy Website Link** button.
+
+Verification (Godot 4.6.stable Linux): `HeadlessSmokeTest.gd` (PASS) and `DownloadedClassicLessonTest.gd` (19/19). Physical Android, Windows, and Linux browser-launch verification remains pending.
+
 ## Android mobile connectivity fix (`INTERNET` permission & HTTP retry/diagnostics)
 
 Fixed the Android mobile issue where Lessons Corner and private-lesson unlock reported `"Could not reach SYNTAXTILES website"` on device. Inspecting the previously exported APK (`builds/v1.1.3/SYNTAXTILES.apk`) showed `AndroidManifest.xml` only requested `android.permission.VIBRATE` (and `DUMP`) without `android.permission.INTERNET`, causing all Android `HTTPRequest` calls to fail immediately with `HTTP 0`. Enabled `permissions/internet=true` and `permissions/access_network_state=true` in `syntaxtiles/export_presets.cfg`, added `_http_failure_reason(res, code)` in `syntaxtiles/src/ui/ScreenRouter.gd` so non-HTTP transport errors report actionable causes instead of `HTTP 0`, and added automatic cold-start retry to `_fetch_unlock_lesson()` to match `_fetch_public_lessons()`.

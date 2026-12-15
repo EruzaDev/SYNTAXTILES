@@ -117,13 +117,7 @@ func present(route: int) -> void:
 		NAV.Route.LESSONS: _lessons()
 		NAV.Route.PROGRESS: _progress()
 		NAV.Route.SETTINGS: _settings()
-		NAV.Route.TEACHER_MODE:
-			_title("Teacher Mode")
-			var box := _framed_box(_content)
-			_panel_text(box, "Teacher editing is not available yet.")
-			var back := _button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
-			back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			back.custom_minimum_size = Vector2(180, 48)
+		NAV.Route.TEACHER_MODE: _teacher_mode()
 		_: _welcome()
 
 
@@ -1059,6 +1053,52 @@ func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label,
 	if err != OK:
 		http.queue_free()
 		status_lbl.text = "Could not connect to server."
+
+
+func _teacher_mode() -> void:
+	_title("Teacher Mode")
+	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var upper := Control.new()
+	upper.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(upper)
+
+	var site_url := CURATED.get_server_url()
+	var box := _framed_box(_content)
+	_panel_text(box, "Create, manage, and publish public or private lessons on the SYNTAXTILES Lesson Maker website. Students can sync public lessons or unlock private ones in Lessons Corner.")
+
+	var url_label := Label.new()
+	url_label.text = site_url
+	url_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	url_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	url_label.add_theme_font_override("font", DEV_FONTS.current_body_font())
+	url_label.add_theme_font_size_override("font_size", 12)
+	url_label.add_theme_color_override("font_color", Color("006030"))
+	box.add_child(url_label)
+
+	var open_btn := _compact_action_btn("Open Lesson Maker Website ▶", Color("006030"), Color("ffffff"))
+	open_btn.custom_minimum_size = Vector2(0, 46)
+	open_btn.pressed.connect(func() -> void:
+		SFX.play(self, "click")
+		OS.shell_open(site_url)
+	)
+	box.add_child(open_btn)
+
+	var copy_btn := _compact_action_btn("Copy Website Link", Color("f59e0b"), Color("2b1404"))
+	copy_btn.custom_minimum_size = Vector2(0, 42)
+	copy_btn.pressed.connect(func() -> void:
+		SFX.play(self, "click")
+		DisplayServer.clipboard_set(site_url)
+		copy_btn.text = "✓ Link Copied!"
+	)
+	box.add_child(copy_btn)
+
+	var lower := Control.new()
+	lower.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(lower)
+
+	var back := _button("Back", func() -> void: route_requested.emit(NAV.Route.WELCOME), "wood")
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.custom_minimum_size = Vector2(180, 48)
 
 
 func _progress() -> void:
