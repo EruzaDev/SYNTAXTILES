@@ -967,6 +967,26 @@ func _add_online_lesson_card(list_host: VBoxContainer, raw_item: Dictionary) -> 
 		act_row.add_child(dl_btn)
 
 
+func _http_failure_reason(res: int, code: int) -> String:
+	if code > 0:
+		return "HTTP %d" % code
+	match res:
+		HTTPRequest.RESULT_CANT_RESOLVE:
+			return "cannot resolve host"
+		HTTPRequest.RESULT_CANT_CONNECT:
+			return "connection failed"
+		HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR:
+			return "TLS handshake failed"
+		HTTPRequest.RESULT_TIMEOUT:
+			return "request timed out"
+		HTTPRequest.RESULT_NO_RESPONSE:
+			return "no response from server"
+		HTTPRequest.RESULT_CONNECTION_ERROR:
+			return "connection error"
+		_:
+			return "network error %d" % res
+
+
 func _fetch_public_lessons(list_host: VBoxContainer, attempt: int = 1) -> void:
 	for c in list_host.get_children():
 		c.queue_free()
@@ -976,18 +996,18 @@ func _fetch_public_lessons(list_host: VBoxContainer, attempt: int = 1) -> void:
 	var http := HTTPRequest.new()
 	add_child(http)
 	http.timeout = 45.0
-	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
+	http.request_completed.connect(func(res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
 		http.queue_free()
 		if not is_instance_valid(list_host):
 			return
-		if code != 200:
-			if attempt < 2 and (code == 0 or code == 502 or code == 503 or code == 504):
+		if res != HTTPRequest.RESULT_SUCCESS or code != 200:
+			if attempt < 2 and (res != HTTPRequest.RESULT_SUCCESS or code == 0 or code == 502 or code == 503 or code == 504):
 				_fetch_public_lessons(list_host, attempt + 1)
 				return
 			for c in list_host.get_children():
 				c.queue_free()
 			var err_card := _card_shell(list_host)
-			_panel_text(err_card, "Could not reach SYNTAXTILES website (HTTP %d).\nTap Sync to retry, or tap Start Game to play the classic adventure!" % code)
+			_panel_text(err_card, "Could not reach SYNTAXTILES website (%s).\nTap Sync to retry, or tap Start Game to play the classic adventure!" % _http_failure_reason(res, code))
 			return
 		for c in list_host.get_children():
 			c.queue_free()
@@ -1008,17 +1028,22 @@ func _fetch_public_lessons(list_host: VBoxContainer, attempt: int = 1) -> void:
 		_panel_text(fail_card, "Network unavailable. Tap Start Game to play offline!")
 
 
-func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label) -> void:
+func _fetch_unlock_lesson(code_str: String, pass_str: String, status_lbl: Label, attempt: int = 1) -> void:
 	var http := HTTPRequest.new()
 	add_child(http)
 	http.timeout = 45.0
-	http.request_completed.connect(func(_res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
+	http.request_completed.connect(func(res: int, code: int, _hdrs: PackedStringArray, body: PackedByteArray) -> void:
 		http.queue_free()
 		if not is_instance_valid(status_lbl):
 			return
+		if res != HTTPRequest.RESULT_SUCCESS or (code != 200 and (code == 0 or code == 502 or code == 503 or code == 504)):
+			if attempt < 2:
+				status_lbl.text = "Waking up SYNTAXTILES server... please wait a moment."
+				_fetch_unlock_lesson(code_str, pass_str, status_lbl, attempt + 1)
+				return
 		var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
-		if code != 200 or not parsed is Dictionary:
-			var detail := str(parsed.get("detail", "Invalid code or password.")) if parsed is Dictionary else "Could not reach SYNTAXTILES website."
+		if res != HTTPRequest.RESULT_SUCCESS or code != 200 or not parsed is Dictionary:
+			var detail := str(parsed.get("detail", "Invalid code or password.")) if parsed is Dictionary else "Could not reach SYNTAXTILES website (%s)." % _http_failure_reason(res, code)
 			status_lbl.text = detail
 			return
 		if service:

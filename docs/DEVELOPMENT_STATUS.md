@@ -1,5 +1,11 @@
 # Development Status
 
+## Android mobile connectivity fix (`INTERNET` permission & HTTP retry/diagnostics)
+
+Fixed the Android mobile issue where Lessons Corner and private-lesson unlock reported `"Could not reach SYNTAXTILES website"` on device. Inspecting the previously exported APK (`builds/v1.1.3/SYNTAXTILES.apk`) showed `AndroidManifest.xml` only requested `android.permission.VIBRATE` (and `DUMP`) without `android.permission.INTERNET`, causing all Android `HTTPRequest` calls to fail immediately with `HTTP 0`. Enabled `permissions/internet=true` and `permissions/access_network_state=true` in `syntaxtiles/export_presets.cfg`, added `_http_failure_reason(res, code)` in `syntaxtiles/src/ui/ScreenRouter.gd` so non-HTTP transport errors report actionable causes instead of `HTTP 0`, and added automatic cold-start retry to `_fetch_unlock_lesson()` to match `_fetch_public_lessons()`.
+
+Verification (Godot 4.6.stable Linux): `HeadlessSmokeTest.gd` (PASS), `DownloadedClassicLessonTest.gd` (19/19 checks passed), and debug Android APK export (`syntaxtiles/build/android/SYNTAXTILES.apk`) succeeded, signed/verified cleanly, and confirmed `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` in `AndroidManifest.xml`. Physical Android device verification of syncing Lessons Corner and unlocking a private lesson with the rebuilt APK remains pending.
+
 ## Downloadable classic `sentences.docx` lesson on Lesson Maker API
 
 Uploaded the 20-level Business Letters corpus from `docs/content/source/sentences.docx` (`lesson-business-letters-docx`, combining Request 1–5, Inquiry 6–10, Complaint 11–15, and Application 16–20 in source order with `source_sha256: a9dbc420df85af84c18e8cba40feb1871b39687acc2de090ae6b1316e2c3940c` and `format: "syntaxtiles_classic_lesson"`) to `https://syntaxtiles-lesson-maker.onrender.com` as a public downloadable lesson (`GET /api/lessons?scope=public`). Updated `CuratedLessonStore.gd`, `AdventureMap.gd`, and `Boot.gd` so downloaded classic-format lessons preserve their full 3-stage SYNTAXTILES schema, open on the default 30-level Emerald Meadows map (20 playable levels + 10 upcoming slots), and launch the default `GameplayBoard` UI (Stage 1 Clauses, Stage 2 S/V/O/C/A Components, Stage 3 Sentence Structures, Justification Dialog, Final Review, and Results) rather than `CuratedGameplayBoard`.
